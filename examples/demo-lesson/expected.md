@@ -32,4 +32,4 @@ Run on 2026-11-28, Python 3.13, rule set v1.0.0. Numbers shift slightly when the
 
 ## What this fixture is *not*
 
-It is not a model for a real post. A shippable article has ≥1000 characters, an image slot every 200–300 characters, an explicit safety paragraph and an empty `实验总结` block for the teacher to fill. See `skill/beakerbeat/assets/pack-template.md`.
+It is not a model for a real post. A shippable article has ≥1000 characters, an image slot every 200–300 characters, an explicit safety paragraph and an empty `实验总结` block for the teacher to fill. See `skill/sciink/assets/pack-template.md`.

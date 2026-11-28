@@ -1,189 +1,160 @@
-# BeakerBeat
+# SciInk
 
-### Where a science lesson finds its beat.
+### A science lesson, written down properly.
+### 把一节科学课，写成值得留下的东西。
 
-**BeakerBeat turns any science class — slides, lab photos, a phone video, a department meeting — into publish-ready WeChat articles and Xiaohongshu notes, with two machine gates that decide whether it is safe to publish and whether it reads like a human wrote it.**
+A science class already contains a publishable story: a demo that worked, a titration that failed twice, a field trip with bad weather, a journal club argument. It rarely gets published, because the material is a 40-page deck, 60 phone photos and a video nobody has time to cut.
 
-> **中文一句话**：把任何一节科学课（课件、实验照片、课堂录像、教研会议记录）通过AI变成可以直接发的公众号长文和小红书笔记包（含图文），涵盖机器检查。
+SciInk takes those files and produces a checked publishing pack: one WeChat article, two to four Xiaohongshu notes, image prompts, a schedule, a manifest of where every figure came from, and a report from two rule engines. The engines are plain Python with no dependencies, and both return exit codes, so the same draft always gets the same verdict.
 
-BeakerBeat is not a prompt pack and not a text polisher. It is a small, auditable **pipeline**: extract media from courseware → draft in a fixed structure → map images to slots → run a 73-rule compliance linter and a 20-rule de-AI-tone linter → assemble a single Word delivery pack you can archive. Every step is a script with an exit code, so a teacher, a club officer or a CI job can all run the same thing and get the same verdict.
+一节科学课里本来就有可以写的东西：成功了的演示、失败了两次的滴定、下雨的野外考察、吵起来的文献讨论。它们很少被写出来，因为手头的材料是 40 页课件、60 张手机照片和一段没人有空剪的视频。
 
----
+SciInk 用 AI 把这些文件整理成一份可核查的发布包：一篇公众号长文、二到四篇小红书笔记（含图文位与图片提示词）、排期、记录每张图出处的素材清单，以及两条规则引擎给出的结论。两个引擎都是纯标准库 Python，都返回退出码，同一份稿子永远得到同一个判定。
 
-## Table of contents
-
-- [Why this exists](#why-this-exists)
-- [What you actually get](#what-you-actually-get)
-- [Two ways to run it](#two-ways-to-run-it)
-  - [A. As an AI skill](#a-as-an-ai-skill-recommended-for-teachers)
-  - [B. As a command line tool](#b-as-a-command-line-tool)
-- [The pipeline](#the-pipeline)
-- [Works for every science subject](#works-for-every-science-subject)
-- [The two gates](#the-two-gates)
-- [Engineering notes](#engineering-notes)
-- [How this differs from existing projects](#how-this-differs-from-existing-projects)
-- [What it deliberately refuses to do](#what-it-deliberately-refuses-to-do)
-- [Repository map](#repository-map)
-- [Quickstart](#quickstart)
-- [Releases and updates](#releases-and-updates)
-- [About this README](#about-this-readme)
-- [Credit and license](#credit-and-license)
-
----
-
-## Why this exists
-
-Science teachers already produce publishable material every week — a demo that worked, a titration that failed, a field trip, a journal club. Almost none of it gets published, because turning a 40-slide deck and 60 phone photos into a structured article is a second job.
-
-Generic AI writing tools solve the wrong half of that problem. They will happily produce fluent paragraphs, and then:
-
-- invent a concentration, a temperature, a success rate that was never measured;
-- write the conclusion of an experiment the model never attended;
-- flatten a lab session into five balanced paragraphs with a closing uplift;
-- and leave the teacher to manually check compliance, image placement and declarations afterwards.
-
-BeakerBeat was built the other way around. It started as the internal publishing standard of a real high-school biochemistry club (Guangzhou Foreign Language School, EBC · EcoBioChem Alliance, guideline by Hu Huixin, 2025–2026), where it ran for a full year of weekly posts. That is why the structure is opinionated: five fixed sections for a WeChat article, 2–4 standalone notes for Xiaohongshu, a mandatory lab-summary block left blank for the human who actually ran the experiment.
-
-**中文**：科学老师每周都在产出可发布的内容，但把 40 页课件和 60 张手机照片变成一篇结构完整的文章是第二份工作。通用 AI 写作工具只解决了一半：它们会写出流畅的段落，然后编造没测过的浓度、温度和成功率，替没上过这节课的模型写实验结论，把所有实验压成几段平衡的排比，最后把合规、配图、声明的检查全丢回给老师。BeakerBeat 反过来做：先定结构，再定素材位，最后用两条机器门禁卡住「合规」和「人味」。
-
----
-
-## What you actually get
-
-One run produces **one Word delivery pack**, not a chat transcript:
-
-| # | Section | Contents |
-|---|---|---|
-| 1 | WeChat article | Title options (≤64 chars), abstract, five-part body with inline `（图片：…）` slots, image-slot table, author + declaration block, publishing checklist |
-| 2 | Xiaohongshu note pack | 2–4 standalone notes: recommended title + 8 style-variant titles (≤20 chars), body 200–800 chars, cover direction, image order, 3–6 topic tags, author + declarations |
-| 3 | Image prompts | For every cover and key figure: how to shoot it for real, plus a generation prompt (subject, framing, light, palette, ratio, no text) |
-| 4 | Publishing schedule | Date / platform / piece / time / note — one note per day, spread out |
-| 5 | Gate report | Compliance verdict + tone verdict, with rule codes, evidence and fix suggestions |
-| 6 | Manifest | Every embedded figure traced to its source (`p001-1`, `ph-02`, `vd-01f1`), so an editor can audit the pack later |
-
-**中文**：一次运行产出**一份 Word 交付包**（而不是聊天记录）：公众号长文＋小红书笔记包＋图片提示词＋发布排期＋双门禁报告＋素材清单。第 6 项是关键——每张图的来源 ID 都记在 manifest 里，三个月后还能查这张图来自第几页课件。
-
-Two extra delivery shapes exist: a single article as `.docx` with figures embedded and captions numbered (`build_article_docx.py`), and a plain Markdown draft for people who only want text.
-
----
-
-## Two ways to run it
-
-### A. As an AI skill (recommended for teachers)
-
-The skill ships as a **release asset**, so every version hands you a ready-to-install folder.
-
-1. Open [Releases](https://github.com/KettyHu/BeakerBeat/releases) and download `beakerbeat-skill-v<version>.zip`.
-2. Unzip it. You get one folder: `beakerbeat/`, containing `SKILL.md` and everything it needs.
-3. Drop that folder into your agent's skills directory and restart the agent.
-
-| Runtime | Where the folder goes |
-|---|---|
-| Doubao / 豆包 office mode | `<User Data>\.doubao\agent_mode\workspace\.user_skills\beakerbeat` |
-| Claude Code | `~/.claude/skills/beakerbeat` |
-| Any runtime that reads `SKILL.md` folders | its `skills/` directory |
-
-Then talk to the agent in plain language: *"这是我这节课的课件和照片，出一份公众号＋小红书的发布包。"* The skill triggers on courseware, classroom records, meeting notes, "出推文", "拆小红书", "过一下规范", "去AI味".
-
-**中文**：技能以 **release 附件**形式发布。到 Releases 页下载 `beakerbeat-skill-v<版本>.zip`，解压得到一个 `beakerbeat/` 文件夹，整个丢进 agent 的技能目录（豆包 `.user_skills`、Claude Code `~/.claude/skills`）即可。之后直接说「这是这节课的课件，出一份发布包」。
-
-### B. As a command line tool
-
-No install, no API key, no `pip`. Requires Python 3.9+.
-
-```bash
-git clone https://github.com/KettyHu/BeakerBeat.git
-cd BeakerBeat
-
-python cli/beakerbeat.py doctor          # is everything in place?
-python cli/beakerbeat.py demo            # lint a sample article, no files needed
-python cli/beakerbeat.py selftest        # both linters self-test
+```
+courseware ─┐
+photos     ─┼─► media + manifest ─► draft ─► compliance gate ─► tone gate ─► pack.docx
+video      ─┘                                    73 rules         20 rules
 ```
 
-Six steps behind one entry point:
+**Contents · 目录**
+
+- [Who this is for · 适用对象](#who-this-is-for--适用对象)
+- [What one run gives you · 一次运行得到什么](#what-one-run-gives-you--一次运行得到什么)
+- [Two ways to run it · 两种用法](#two-ways-to-run-it--两种用法)
+- [The two gates · 两条门禁](#the-two-gates--两条门禁)
+- [Any science subject · 适用于所有科学学科](#any-science-subject--适用于所有科学学科)
+- [How it differs · 与同类项目的差别](#how-it-differs--与同类项目的差别)
+- [What it refuses to do · 它拒绝做的事](#what-it-refuses-to-do--它拒绝做的事)
+- [Repository map · 仓库结构](#repository-map--仓库结构)
+- [Quickstart · 快速开始](#quickstart--快速开始)
+- [Releases and updates · 发布与更新](#releases-and-updates--发布与更新)
+- [AI-generated, and reviewed · AI 生成与人工复核](#ai-generated-and-reviewed--ai-生成与人工复核)
+- [Disclaimer · 免责声明](#disclaimer--免责声明)
+- [Credit and license · 来源与授权](#credit-and-license--来源与授权)
+
+---
+
+## Who this is for · 适用对象
+
+Any teacher, teaching assistant, club officer or student who has to turn a real class into something readable. The inputs are the ones people actually have:
+
+| Input · 输入 | What it can be · 形式 | What SciInk does with it · 处理方式 |
+|---|---|---|
+| Courseware · 课件 | PDF or PPTX, 10 to 80 pages | pulls one figure per page, keeps the page ID, drafts the theory section from the deck |
+| Photos · 照片 | phone photos, mixed orientation | fixes EXIF rotation, drops near-duplicates, sorts into theory / procedure / result / candid |
+| Video · 录像 | a lab clip or a classroom recording | samples frames as stills, references the video by filename, never embeds it |
+| Written records · 文字记录 | meeting notes, teaching-research minutes, transcripts | condenses into what we did, what went wrong, what we changed |
+| Older posts · 旧稿 | past articles | used as a style reference, numbers never copied without a source |
+
+The meeting-notes row is the one people underrate. A department that meets every Thursday and keeps no minutes ends up with nothing to show at the end of term. One page of "we tried this, it failed because of that, next time we change this" is the cheapest institutional memory a science department can keep.
+
+表格里最容易被忽略的是「文字记录」。每周四开教研会、却从不留纪要的科组，学期末拿不出任何可查的东西。一页「我们试了什么、因为什么失败、下次改什么」，是最便宜的一份科组记忆。
+
+---
+
+## What one run gives you · 一次运行得到什么
+
+One Word file, not a chat log:
+
+| # | Section · 部分 | Contents · 内容 |
+|---|---|---|
+| 1 | WeChat article · 公众号长文 | title options under 64 characters, abstract, five-part body with inline `（图片：…）` slots, image-slot table, author line, declaration block, publishing checklist |
+| 2 | Xiaohongshu pack · 小红书笔记包 | 2–4 standalone notes: recommended title plus 8 style variants under 20 characters, body 200–800 characters, cover direction, image order, 3–6 topic tags, author and declarations |
+| 3 | Image prompts · 图片提示词 | for each cover and key figure: how to shoot it for real, plus a generation prompt with subject, framing, light, palette, ratio, no text |
+| 4 | Schedule · 排期 | date, platform, piece, time, note. One piece a day, not everything on the same evening |
+| 5 | Gate report · 门禁报告 | compliance verdict and tone verdict, with rule codes, evidence and suggested fixes |
+| 6 | Manifest · 素材清单 | every embedded figure traced to its source ID: `p001-1`, `ph-02`, `vd-01f1` |
+
+The manifest is the part that matters three months later. When someone asks where a diagram came from, the answer is a page number in a deck, not a guess.
+
+三个月后真正有用的是素材清单。有人问某张图哪来的，答案是课件第几页，而不是「大概是我拍的」。
+
+Two smaller outputs exist for people who do not want the whole pack: `build_article_docx.py` produces a single article with embedded figures and numbered captions, and a plain Markdown draft works if you only need text.
+
+---
+
+## Two ways to run it · 两种用法
+
+### A. As an AI skill · 作为 AI 技能
+
+The skill ships as a release asset. Every version hands you a folder that is already the right shape.
+
+```text
+1. Open Releases and download sciink-skill-v<version>.zip
+2. Unzip: one folder, sciink/, containing SKILL.md and everything it needs
+3. Drop that folder into your agent's skills directory, restart the agent
+```
+
+| Runtime · 运行环境 | Folder location · 放置位置 |
+|---|---|
+| Doubao / 豆包 office mode | `<User Data>\.doubao\agent_mode\workspace\.user_skills\sciink` |
+| Claude Code | `~/.claude/skills/sciink` |
+| Any runtime that reads `SKILL.md` folders | its own `skills/` directory |
+
+Then talk normally: 「这是这节课的课件和照片，出一份公众号＋小红书的发布包」. The skill also triggers on 教研会议记录, 出推文, 拆小红书, 过一下规范, 去 AI 味.
+
+之后直接说人话就行：「这份教研纪要整理成记录」「这篇稿子过一下规范」「看看像不像 AI 写的」。技能由课件、课堂记录、会议纪要、「出推文」「拆小红书」这类词触发。
+
+### B. As a command line tool · 作为命令行工具
+
+No install, no API key, no pip. Python 3.9 or newer.
 
 ```bash
-# 1. pull images and text out of the courseware
-python cli/beakerbeat.py media \
-  --course slides.pdf --course slides.pptx \
+git clone https://github.com/KettyHu/SciInk.git
+cd SciInk
+
+python cli/sciink.py doctor      # is everything in place
+python cli/sciink.py demo        # lint a bundled sample, no files needed
+python cli/sciink.py selftest    # both linters test themselves
+```
+
+Six steps, one entry point:
+
+```bash
+# 1. extract media from the courseware, photos and video
+python cli/sciink.py media --course slides.pdf --course slides.pptx \
   --photos ./class-photos --video ./lab-clip.mp4 --out ./media
 
-# 2. draft the pack (structure in skill/beakerbeat/assets/pack-template.md)
+# 2. draft the pack against skill/sciink/assets/pack-template.md
 
-# 3. compliance gate — 73 rules
-python cli/beakerbeat.py lint -p wechat -f article.md
-python cli/beakerbeat.py lint -p xhs -f notes.md --collection
+# 3. compliance gate, 73 rules
+python cli/sciink.py lint -p wechat -f article.md
+python cli/sciink.py lint -p xhs -f notes.md --collection
 
-# 4. tone gate — 20 rules
-python cli/beakerbeat.py tone -p wechat -f article.md
-python cli/beakerbeat.py tone -p xhs --dir ./notes
+# 4. tone gate, 20 rules
+python cli/sciink.py tone -p wechat -f article.md
+python cli/sciink.py tone -p xhs --dir ./notes
 
-# 5. build the Word pack with embedded figures; fail on missing media
-python cli/beakerbeat.py pack -f pack.md -o pack-week12.docx \
-  --author "Dr. Li" --manifest media/media_manifest.json --require-media --lint lint.txt
+# 5. build the Word pack, refusing to skip missing figures
+python cli/sciink.py pack -f pack.md -o pack-week12.docx \
+  --author "李老师" --manifest media/media_manifest.json --require-media
 
 # 6. or just one article
-python cli/beakerbeat.py article -f article.md -o article.docx
+python cli/sciink.py article -f article.md -o article.docx
 ```
 
-Every subcommand forwards its remaining flags to the underlying script, so `python cli/beakerbeat.py lint --help` prints the full linter contract. Exit codes are uniform: `0` pass, `1` warnings, `2` errors.
+Flags after the verb are forwarded to the underlying script, so `python cli/sciink.py lint --help` prints the linter's full contract. Exit codes are the same everywhere: `0` clean, `1` warnings, `2` errors.
+
+子命令把剩余参数原样转给底层脚本，所以 `lint --help` 看到的就是检查器自己的参数表。退出码统一：`0` 通过、`1` 有 warn、`2` 有 error。
 
 ---
 
-## The pipeline
+## The two gates · 两条门禁
 
-```
-courseware (PDF/PPTX) ─┐
-class photos          ─┼─► extract_media.py ─► media/ + media_manifest.json
-phone video           ─┘        │
-                                ▼
-                    draft in fixed structure (pack-template.md)
-                                │
-                                ▼
-        ┌─────────────► lint: 73 compliance rules ──► error≥1 ? stop
-        │                       │
-        │                       ▼
-        │               tone: 20 de-AI rules ──► error≥1 ? rewrite (max 2 passes)
-        │                       │
-        │                       ▼
-        └────────── build_content_pack.py ──► pack.docx (figures embedded, captions numbered)
-```
+Both are standard library only, deterministic, and callable from CI or a shell script.
 
-The order is not decorative. Tone rewriting happens **after** compliance, because rewriting for style is exactly where declarations, author lines and image slots get accidentally deleted. The linters run again on the rewritten text, and the pack builder refuses to embed a figure whose ID is missing from the manifest.
+**Gate 1: compliance** (`check_post.py`, 73 rules). Groups: `TXT` 24, `W` 19, `X` 18, `V` 4, `COL` 3. It checks title and body length red lines, declaration blocks, author identity, image-slot density, chemical subscripts and unit spacing, punctuation pairing, schedule collisions, duplicate tags, and the editing limits of the target format. `--fix` repairs mechanical problems only (subscripts, `mL`, punctuation, image brackets). `--report` writes a readable file. `--ignore CODE` suppresses one rule, and the reason belongs in the pack.
 
-**中文**：顺序不是装饰。去 AI 味放在合规之后，因为「为了不像模板」而改写时，最容易被误删的正是声明、作者身份和图片位；改写后重跑两条门禁；打包时 manifest 里查不到的图直接报错，而不是悄悄留空。
+**Gate 2: tone** (`check_tone.py`, 20 rules, `T-001` to `T-020`). It diagnoses and never rewrites. It flags template openers, abstract nouns standing in for content, fake depth, forced uplift, decorative metaphor, paragraphs that all have the same length, and drafts with no factual anchor. Output is a 0–100 human score plus an AI-tell density. A teacher's real rhetorical question is not counted as a template.
 
----
+**门禁一：合规**（`check_post.py`，73 条）。分组为 `TXT` 24、`W` 19、`X` 18、`V` 4、`COL` 3，管标题与正文字数红线、声明块、作者身份、图片位密度、化学式下标与单位空格、标点配对、排期撞车、标签重复、目标格式的编辑上限。`--fix` 只修机械错误，`--report` 出人读的报告，`--ignore CODE` 定点忽略一条并在报告里写理由。
 
-## Works for every science subject
+**门禁二：人感**（`check_tone.py`，20 条，`T-001`…`T-020`）。只诊断，不改写。它抓模板开场、拿抽象大词充内容、假深刻、强行升华、装饰性比喻、段落长度过于均匀、通篇没有事实锚点。输出是 0–100 的人感分与模板句密度。老师真会用的设问句不算模板。
 
-BeakerBeat is subject-agnostic by construction. The structure comes from the *shape of a class*, not from biology:
+A run on a real draft looks like this:
 
-| Input | Example | What BeakerBeat does with it |
-|---|---|---|
-| Courseware | PDF / PPTX, 10–80 pages | extracts figures per page, keeps page IDs, drafts the theory section from the deck |
-| Lab photos | phone photos, mixed orientation | corrects EXIF rotation, de-duplicates near-identical frames, classifies into theory / procedure / result / candid |
-| Video | lab clip, classroom recording | samples frames as stills; the video itself is referenced by filename, never embedded |
-| Written records | meeting notes, teaching-research minutes, transcripts | condensed into a "what we did / what went wrong / what we changed" block — the record most departments never keep |
-| Existing posts | past articles | reused as style reference; numbers are never copied without a source |
-
-Validated across biology, chemistry, physics, earth science and STEM club content. Nothing in the rules assumes a wet lab: a physics error analysis or a field-survey write-up passes the same 73 rules.
-
-**中文**：适用性来自「一节课的形状」，不来自学科。生物、化学、物理、地理、天文、环境、医学、工程社团的内容跑同一套规则；没有湿实验的课（物理误差分析、野外调查）同样能过 73 条门禁。会议记录、教研纪要会被整理成「做了什么／哪里没做好／下次怎么改」的记录块——这是多数教研组从来不留下的东西。
-
----
-
-## The two gates
-
-Both are plain Python, standard library only, deterministic, and callable from CI.
-
-**Gate 1 · compliance — `check_post.py`, 73 rules**
-Groups: `TXT` (24), `W` WeChat (19), `X` Xiaohongshu (18), `V` video (4), `COL` collection (3). Covers title/body length red lines, declaration blocks, author identity, image-slot density, chemistry subscripts and unit spacing, punctuation pairing, schedule collisions, tag duplication, and the platform's own editing limits. `--fix` repairs mechanical issues (subscripts, `mL`, punctuation, image brackets); `--report` writes a human-readable file; `--ignore CODE` suppresses one rule with a recorded reason.
-
-**Gate 2 · tone — `check_tone.py`, 20 rules** `T-001…T-020`
-Diagnose only, never rewrite. Flags boilerplate openers, abstract nouns used as content, fake depth, forced uplift, decorative metaphor, over-uniform paragraph structure, and drafts with no factual anchor. Reports a 0–100 human score plus AI-tell density, and understands that a teacher's genuine rhetorical question is not a template.
-
-```
+```text
 合规 · wechat · article.md
 2297 字 / 6 段 / 图片位 9 / 声明 3 类
 结论 PASS（error 0 / warn 2 / info 1）
@@ -193,130 +164,157 @@ Diagnose only, never rewrite. Flags boilerplate openers, abstract nouns used as 
 结论 WARN（T-015 全篇无第一人称）
 ```
 
-**中文**：两条门禁都是纯标准库、确定性、可在 CI 里跑。合规 73 条管「能不能发」——字数红线、声明、作者身份、图片位密度、化学式下标与单位空格、排期撞车、标签重复、平台自身的编辑限制；`--fix` 修机械错误，`--report` 出人读的报告。人感 20 条只诊断不改写——套话开场、抽象大词、假深刻、强行升华、装饰比喻、结构过匀、缺事实锚点，给出 0–100 的人感分与模板句密度，并且认得老师真会用的设问句。
+Order matters. Tone rewriting runs after compliance, because rewriting for style is exactly where declarations, author lines and image slots disappear. The linters run again on the rewritten text. The pack builder refuses to embed a figure whose ID is not in the manifest.
+
+顺序是有原因的。去 AI 味放在合规之后，因为「为了不像模板」而改写时，最先丢的往往是声明、作者身份和图片位。改写完再跑一遍两条门禁。打包时，manifest 里查不到的图直接报错，而不是留一个空位。
 
 ---
 
-## Engineering notes
+## Any science subject · 适用于所有科学学科
 
-- **Standard library only for the gates.** `check_post.py` and `check_tone.py` have zero third-party imports, so they run on a school laptop with a bare Python and inside any CI image.
-- **Optional extras, clearly scoped.** Only the builders need `python-docx` / `Pillow`; only PPTX extraction needs `python-pptx`. A missing extra stops with a clear message instead of producing half a pack.
-- **Stable rule codes.** Every finding carries an ID like `W-AUTH-001` or `T-013`, so a fix is auditable and an ignore is explicit.
-- **Self-tests in the repo.** `check_post.py --selftest` runs 7 cases / 28 assertions; `check_tone.py --selftest` runs 13 assertions. CI runs both on every push, together with a packaging check and a repo-policy check.
-- **Unified CLI.** `cli/beakerbeat.py` wraps six scripts behind one verb set and mirrors their exit codes, so shell scripts and GitHub Actions never need to know file names.
-- **Release assets built by script.** `tools/package_skill.py` zips `skill/beakerbeat/` into `dist/beakerbeat-skill-v<version>.zip`; the release workflow attaches it to every tag.
-- **Policy guard.** `tools/policy_check.py` fails the build if the skill shape breaks or if feed-manipulation wording enters shipped text. It is a lint on the project itself, not a promise in a README.
+The structure comes from the shape of a class, not from biology. Rules were written against courseware, photos, procedures and conclusions, so a physics error analysis and a field survey go through the same 73 checks as a titration.
 
-**中文**：两条门禁零第三方依赖，学校笔记本和任何 CI 镜像都能跑；只有出 Word 和抽课件图需要 `python-docx` / `Pillow` / `python-pptx`，缺了就明确报错而不是产出半成品；每条结论都有稳定 code，便于审计和定点忽略；仓库自带两套 selftest，CI 每次推送都跑，另外还跑打包检查和仓库政策检查；`cli/beakerbeat.py` 把六个脚本收成一个动词集；`tools/package_skill.py` 负责把技能打成 release 附件。
+| Subject · 学科 | Example input · 示例输入 | Works because · 为什么能跑 |
+|---|---|---|
+| Biology · 生物 | dissection photos, microscopy, genetics slides | procedure and result are separate slots, so a failed stain is still publishable |
+| Chemistry · 化学 | titration curves, synthesis, safety briefing | subscript and unit rules are in the checker, not in a prompt |
+| Physics · 物理 | error analysis, circuit builds, measurement labs | conclusions are allowed to be a table, not a narrative |
+| Earth science · 地理 | field surveys, weather logs, rock samples | photos sorted by location instead of by step |
+| Astronomy · 天文 | observation nights, long exposures | long-exposure images keep their own caption block |
+| Engineering and STEM clubs · 工程与科创 | builds, prototypes, competition logs | meeting-notes block fits design reviews |
+
+Validated across biology, chemistry, physics, earth science and STEM club material. A class with no wet lab still passes: the rules never ask for a bench, a reagent or a hypothesis.
+
+已验证的输入包括生物、化学、物理、地理与科创社团的课程材料。没有湿实验的课同样能过：规则从不要求实验台、试剂或假设，只要求「这节课发生了什么」写得清楚。
 
 ---
 
-## How this differs from existing projects
+## How it differs · 与同类项目的差别
 
-Open-source work around Chinese social platforms splits into three families. We looked at each and built for the gap.
+Around Chinese social platforms, open-source work mostly falls into three families. Each was checked on GitHub on 2026-11-28.
 
-| Family | Representative projects | What they optimise | What they leave to you |
+| Family · 类型 | Projects · 代表项目 | Good at · 擅长 | Leaves to you · 留给你的 |
 |---|---|---|---|
-| One-line generators | `HisMax/RedInk` — one sentence in, Xiaohongshu text + images out (≈5.7k stars); `whotto/Video_note_generator` — video in, note out (≈1.8k stars) | speed from a single prompt; image aesthetics | factual accuracy of a science claim, declarations, teacher voice, archiving |
-| Document converters | `hugohe3/ppt-master` — documents/topics → native PPTX (≈80k stars) | fidelity of layout and animation | it produces slides, not platform-ready copy |
-| Agent-skill collections | `agency-agents`, `awesome-agent-skills`, `baoyu-skills` | breadth: thousands of skills | none of them owns a single vertical end to end |
+| One-prompt generators · 一句话生成 | `HisMax/RedInk` (≈5.7k stars), `whotto/Video_note_generator` (≈1.8k) | speed, image polish | whether the science is right, declarations, teacher voice, archives |
+| Document converters · 文档转换 | `hugohe3/ppt-master` (≈80k) | layout fidelity, native shapes | it makes slides, not platform copy |
+| Skill collections · 技能合集 | `agency-agents`, `awesome-agent-skills`, `baoyu-skills` | breadth | no vertical owned end to end |
 
-BeakerBeat sits in a fourth position, and we could not find a project already occupying it:
+SciInk sits somewhere else, and no project was found already there:
 
-1. **Education-first, not generic.** The unit of work is *one class*, with courseware page IDs, lab photos, and the experiment summary only the person who ran it can write.
-2. **Two gates instead of one prompt.** Compliance and human-tone are separate rule engines with stable codes and exit codes — the same draft always gets the same verdict, and a reviewer can argue with a specific rule instead of a vibe.
-3. **A pack, not a post.** Output is a multi-section Word file plus a manifest of figure provenance — something a department can archive, hand over, or defend.
-4. **Distribution built in.** The same content ships twice: a CLI for power users and a versioned skill release for teachers who only talk to an agent.
-5. **Refuses the growth layer.** No reach optimisation, no engagement-bait patterns, no commentary on how feeds rank content. Structure, facts and compliance only.
+1. The unit of work is one class, with page IDs for figures and an experiment summary that stays blank until the person who ran it fills it in.
+2. Compliance and tone are two separate engines with stable codes and exit codes, so a reviewer can argue with rule `W-AUTH-001` instead of arguing about taste.
+3. The output is a multi-section Word file plus a provenance manifest, which a department can archive or hand to an editor.
+4. The same engine ships twice: a CLI, and a versioned skill release for teachers who only talk to an agent.
+5. There is no growth layer. No ranking advice, no engagement patterns, nothing about how a feed decides what to show.
 
-**中文**：现成的开源项目大致三类：一句话生成器（RedInk、Video_note_generator，快但不管科学事实与声明）、文档转换器（ppt-master，产出的是幻灯片不是平台文案）、技能合集（agency-agents 等，广度大但没有一个垂直闭环）。BeakerBeat 占第四类位置：以「一节课」为单位、两条独立规则引擎出可审计结论、产出可归档的 Word 包与素材清单、同一内容双形态分发（CLI＋release 技能）、明确不做增长层。
+SciInk 站在另一个位置：以「一节课」为单位，图片带页号，实验总结留给真正上课的人；合规与人感是两套独立引擎，各有稳定 code 与退出码，审稿时能指着 `W-AUTH-001` 讨论而不是凭感觉；产物是多章节 Word 加素材出处清单，科组可以归档、可以交给编辑；同一套引擎以 CLI 和按版本发布的技能两种形态分发；没有增长层，不写排序、不写互动套路。
 
-> Star counts are as observed on GitHub in November 2026 and will drift; they describe scale, not quality.
+Honest limits, since a comparison table usually hides them:
 
----
+- SciInk does not generate images. It writes prompts and places real photos. If you want illustrated posts, RedInk-style tools are better at that.
+- It does not publish. Posting stays a manual action in your own account.
+- It says nothing about reach, and that is a policy, not an oversight.
+- The rule set is tuned for Chinese-language education content. Other languages run through the structure, without the platform-specific checks.
 
-## What it deliberately refuses to do
+对照表通常会把短板藏起来，这里直接写出来：它不生成图片，只写提示词、放真实照片；它不发布，发布永远是在你自己的账号里手动完成；它对「有多少人会看到」没有任何说法，这是政策，不是疏漏；规则按中文教育内容调过，其他语言能走结构，但不含各平台特有检查。
 
-These are rules in the scripts, not slogans:
-
-1. **No invented facts.** Concentrations, temperatures, yields, success rates and quotations must come from the courseware or the teacher. A missing number is written as a gap, never estimated.
-2. **No ghost-written lab summary.** The "实验总结" block is emitted empty with a placeholder. The model does not write what the class learned.
-3. **No deletion of compliance furniture.** Greetings, declarations, author lines, image slots, tag lists and schedule rows survive every rewrite pass.
-4. **No platform-growth tactics.** The project carries no advice on how content is ranked or distributed, and `tools/policy_check.py` fails the build if such wording appears.
-5. **No silent degradation.** A missing figure, a missing manifest entry or a missing dependency stops the build with a message, instead of producing a pack with holes.
-
-**中文**：五条硬规则，都写进脚本里：不编数据（缺就留空，不估算）；不代写实验总结；改写不删声明／作者／图片位／标签／排期；不加任何平台分发技巧，政策检查会拦；缺图缺依赖就明确失败，不产出带洞的交付包。
+Star counts were observed on 2026-11-28 and will drift. They describe scale, not quality.
 
 ---
 
-## Repository map
+## What it refuses to do · 它拒绝做的事
 
-```
-BeakerBeat/
-├── cli/
-│   └── beakerbeat.py            # one entry point for all six steps (stdlib only)
-├── skill/
-│   └── beakerbeat/              # ← this folder is what the release zip contains
-│       ├── SKILL.md             # trigger words, structure rules, workflow
-│       ├── references/          # 10 docs: platforms, compliance, tone, media, prompts
-│       ├── scripts/             # 5 stdlib tools (2 linters + 3 builders)
-│       ├── assets/              # pack template
-│       └── agents/              # agent manifests
+These are enforced in code, not listed as values:
+
+1. Invent facts. Concentrations, temperatures, yields, success rates and quotations come from the courseware or from the teacher. A missing number is written as a gap.
+2. Write the lab summary. The `实验总结` block ships empty with a placeholder. The model did not run the experiment.
+3. Strip compliance furniture. Greetings, declarations, author lines, image slots, tags and schedule rows survive every rewrite pass.
+4. Add distribution advice. Any wording about ranking or promotion fails `tools/policy_check.py`.
+5. Degrade quietly. A missing figure, a missing manifest entry or a missing dependency stops the build with a message.
+
+第 2 条最容易被误读成「AI 偷懒」。它不是：一段被模型编出来的实验结论，会跟着这篇稿子被存档、被引用、被下一届学生当成事实。留空是唯一诚实的做法。
+
+---
+
+## Repository map · 仓库结构
+
+```text
+SciInk/
+├── cli/sciink.py              # one entry point for six steps
+├── skill/sciink/              # the release zip is exactly this folder
+│   ├── SKILL.md               # triggers, structure rules, workflow
+│   ├── references/            # 10 documents: platforms, compliance, tone, media, prompts
+│   ├── scripts/               # 5 scripts: 2 linters, 3 builders
+│   ├── assets/pack-template.md
+│   └── agents/                # agent manifests
 ├── docs/
-│   ├── quickstart.md            # 10-minute path from clone to first pack
-│   ├── pipeline.md              # stage-by-stage contract and failure modes
-│   └── comparison.md            # longer version of the table above
-├── examples/
-│   └── demo-lesson/             # a tiny sample article + expected verdicts
+│   ├── quickstart.md          # clone to first pack in ten minutes
+│   ├── pipeline.md            # what each stage promises and how it fails
+│   └── comparison.md          # the longer version of the table above
+├── examples/demo-lesson/      # a sample article with expected verdicts
 ├── tools/
-│   ├── package_skill.py         # builds the release zip
-│   └── policy_check.py          # skill shape + content policy guard
-├── .github/workflows/           # ci.yml (tests) and release.yml (asset on tag)
-├── VERSION                      # single source of version truth
+│   ├── package_skill.py       # builds the release zip
+│   └── policy_check.py        # skill shape and wording guard
+├── .github/workflows/         # ci.yml, release.yml
+├── VERSION
 ├── CHANGELOG.md
-└── README.md                    # you are here
+├── DISCLAIMER.md
+└── README.md
 ```
 
 ---
 
-## Quickstart
+## Quickstart · 快速开始
 
 ```bash
-git clone https://github.com/KettyHu/BeakerBeat.git && cd BeakerBeat
-python cli/beakerbeat.py doctor
-python cli/beakerbeat.py demo
+git clone https://github.com/KettyHu/SciInk.git && cd SciInk
+python cli/sciink.py doctor
+python cli/sciink.py demo
 ```
 
-Expected: `doctor` reports the skill folder and five scripts; `demo` prints a compliance verdict and a tone verdict for a bundled sample. Then follow `docs/quickstart.md` for the first full pack.
+`doctor` reports the skill folder, the five scripts and optional imports. `demo` runs both gates on a bundled sample. Then `docs/quickstart.md` walks through the first full pack.
 
-**中文**：三条命令验证环境——`doctor` 检查技能目录与五个脚本，`demo` 跑一篇内置样稿拿到两条门禁的结论，`selftest` 跑两套自测。之后按 `docs/quickstart.md` 走第一份发布包。
+`doctor` 检查技能目录、五个脚本和可选依赖；`demo` 用内置样稿跑完两条门禁；之后按 `docs/quickstart.md` 走第一份完整发布包。
 
 ---
 
-## Releases and updates
+## Releases and updates · 发布与更新
 
-- Version lives in `VERSION`; `CHANGELOG.md` records every change in Chinese and English.
-- Tag `vX.Y.Z` triggers `release.yml`, which rebuilds `beakerbeat-skill-vX.Y.Z.zip` from `skill/beakerbeat/` and attaches it to the release, so a download always matches the tagged source.
+- `VERSION` holds the only version number. `CHANGELOG.md` records every change in Chinese and English.
+- A `vX.Y.Z` tag triggers `release.yml`, which rebuilds `sciink-skill-vX.Y.Z.zip` from `skill/sciink/` and attaches it to the release, so a download matches the tagged source.
 - Commit messages follow `type(scope): 中文摘要 / English summary`, with a body listing what changed and which files moved.
-- The maintainer syncs local edits into `skill/beakerbeat/`, runs `selftest` + `policy_check` + `package_skill --check`, then tags.
+- Before tagging, the maintainer runs `selftest`, `policy_check` and `package_skill --check`.
 
-**中文**：版本号在 `VERSION`，`CHANGELOG.md` 中英双语记录每次改动；打 `vX.Y.Z` 标签会自动重建技能 zip 并挂到 release，保证下载包与标签源码一致；commit 用「类型(scope): 中文 / English」格式，正文写清改了哪些文件。
-
----
-
-## About this README
-
-**This README was generated by an AI assistant (Doubao)**, working from the maintainer's product requirements, the repository's actual files, and live GitHub search results for comparable projects — then reviewed and corrected by the maintainer. The comparison table and star counts reflect what was observable on 2026-11-28; behaviour claims are checked against the scripts in this repo, and anything that could not be verified that way was left out rather than guessed.
-
-**中文**：这份 README 由 AI 助手（豆包）根据维护者的需求、仓库真实文件、以及 GitHub 上同类项目的实时检索结果生成，再由维护者核对修改。对比表与 star 数为 2026-11-28 的可观测数据；所有功能描述都能在本仓库脚本里找到对应实现，无法核实的说法一律不写。
+版本号只写在 `VERSION`，双语改动记录在 `CHANGELOG.md`；打 `vX.Y.Z` 标签会触发 `release.yml` 重建 `sciink-skill-vX.Y.Z.zip` 并挂到 release，保证下载包与标签源码一致；commit 用「类型(scope): 中文 / English」，正文写清改了哪些文件；维护者打标签前先跑三套检查。
 
 ---
 
-## Credit and license
+## AI-generated, and reviewed · AI 生成与人工复核
 
-- Original publishing standard and first-year deployment: **EBC · EcoBioChem Alliance (生化社), Guangzhou Foreign Language School AP&AL**, guideline by Hu Huixin (2026-11-05). BeakerBeat is the generalized public edition of that internal standard; the school's name is not part of the runtime content, and every institutional string is a `{机构}` placeholder you fill in.
-- **Code** (`cli/`, `tools/`, `skill/beakerbeat/scripts/`): MIT — see [LICENSE](LICENSE).
-- **Text and rules** (`skill/beakerbeat/references/`, `assets/`, `docs/`): CC BY 4.0 — reuse with attribution.
-- Not affiliated with, endorsed by, or operated by ByteDance, Tencent or any platform named in the rules. Platform limits quoted here are the published, user-facing limits at the time of writing.
+This README was written by an AI assistant (Doubao) from the maintainer's requirements and the repository's actual files, then read and corrected by the maintainer. The same applies to `DISCLAIMER.md`, `docs/`, `CHANGELOG.md` and the release notes, and to most of `cli/`, `tools/`, the workflows and the skill package: drafted with an AI assistant, then run, tested and fixed by hand.
 
-**中文**：规范原文与首年落地来自广州外国语学校 AP&AL EBC 生化社（胡慧心，2026-11-05），BeakerBeat 是该内部规范的公开通用版；运行时不带校名，机构名一律用 `{机构}` 占位。代码 MIT，文本与规则 CC BY 4.0。与任何平台无隶属关系。
+Rule texts were rewritten from an internal editorial guideline that predates this repository. Claims about other projects come from their public repositories as observed on the dates above. Anything that could not be checked against the scripts or those sources was left out rather than filled in.
+
+这份 README 由 AI 助手（豆包）依据维护者提出的需求和仓库真实文件写成，再由维护者逐段核对修改。`DISCLAIMER.md`、`docs/`、`CHANGELOG.md`、发布说明，以及 `cli/`、`tools/`、工作流和技能包的大部分内容同样如此：AI 起草，人工运行、测试、修正。规则文本改自维护者早于本仓库存在的内部编辑规范；关于其他项目的数据来自其公开仓库在上文标注日期的观测。凡是无法用脚本或来源核实的说法，一律不写。
+
+---
+
+## Disclaimer · 免责声明
+
+SciInk is independent and unofficial. It has no affiliation with, and no authorisation, sponsorship or endorsement from, Tencent or WeChat, Xiaohongshu, ByteDance or Douyin, Bilibili, Weibo, Zhihu, any school, club, competition body or standards organisation. Platform names appear only to describe what an output is for. All trademarks belong to their owners.
+
+The project never logs in to a platform, never holds credentials, never calls a publishing API, never scrapes and never reads platform analytics. Anything published with SciInk is the user's own content, and the user is responsible for accuracy, image consent, privacy, copyright and for following the rules of whatever platform they use.
+
+Full text: [DISCLAIMER.md](DISCLAIMER.md).
+
+SciInk 是独立的非官方项目，与腾讯／微信公众号、小红书、字节跳动／抖音、哔哩哔哩、微博、知乎，以及任何学校、社团、竞赛组织或标准机构均无隶属、授权、赞助或背书关系；出现平台名称只为说明产物用途，商标归各自权利人。项目不登录平台、不保存凭据、不调用发布接口、不抓取页面、不读取平台数据。发布内容属于用户自己的内容，真实性、肖像同意、隐私、著作权与平台规则由发布者负责。完整声明见 [DISCLAIMER.md](DISCLAIMER.md)。
+
+---
+
+## Credit and license · 来源与授权
+
+SciInk grew out of the publishing standard of a high-school biochemistry club, EBC · EcoBioChem Alliance at Guangzhou Foreign Language School AP&AL, written by Hu Huixin in late 2025 and used for a year of weekly posts. The public edition generalises it: no school name in the runtime, institutional strings are `{机构}` placeholders, examples cover several subjects.
+
+Code (`cli/`, `tools/`, `skill/sciink/scripts/`, workflows) is MIT. Text and rules (`skill/sciink/references/`, `assets/`, `docs/`, prose) are CC BY 4.0 with attribution. Details in [LICENSE](LICENSE).
+
+项目源自广州外国语学校 AP&AL 的 EBC 生化社（EcoBioChem Alliance）内部发布规范（胡慧心，2025 年末起用于每周更新一年）。公开版做了通用化：运行时不带校名，机构名用 `{机构}` 占位，示例覆盖多个学科。代码 MIT，文本与规则 CC BY 4.0，注明出处即可复用，细则见 [LICENSE](LICENSE)。

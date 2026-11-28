@@ -19,7 +19,7 @@ jobs:
 
       - name: Verify gates before shipping
         run: |
-          python cli/beakerbeat.py selftest
+          python cli/sciink.py selftest
           python tools/policy_check.py
 
       - name: Build skill asset
@@ -33,6 +33,6 @@ jobs:
             gh release upload "${GITHUB_REF_NAME}" dist/*.zip --clobber
           else
             gh release create "${GITHUB_REF_NAME}" dist/*.zip \
-              --title "BeakerBeat ${GITHUB_REF_NAME}" \
-              --notes "Skill asset rebuilt from skill/beakerbeat at ${GITHUB_REF_NAME}. Unzip and drop the beakerbeat/ folder into your agent's skills directory."
+              --title "SciInk ${GITHUB_REF_NAME}" \
+              --notes "Skill asset rebuilt from skill/sciink at ${GITHUB_REF_NAME}. Unzip and drop the sciink/ folder into your agent's skills directory."
           fi

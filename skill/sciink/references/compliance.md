@@ -1,5 +1,7 @@
 # 声明、转载与评论回复
 
+**In English.** The declaration layer: originality statement, IP statement, promotional-disclosure statement, ready-made combinations to copy, rules for reposting someone else's article, how to answer comment-section questions about sourcing, how to handle an originality challenge, and the red lines that stop a draft.
+
 > 依据《科学课堂社媒发布规范》「声明与评论回复」章节及附件4真实案例。声明是发布前的必做项，不是可选项。
 
 ## 目录

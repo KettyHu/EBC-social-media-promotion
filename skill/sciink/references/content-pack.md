@@ -1,5 +1,7 @@
 # 社媒发布包（Word 交付）规格
 
+**In English.** Specification of the Word delivery pack: folder layout, the seven required blocks, how to write an image prompt (subject, framing, light, palette, ratio, no text), the length and structure red lines kept in step with the linter, the build and check commands, and the Markdown constraints that `build_content_pack.py` parses.
+
 用户说「社媒创作」「做一期内容」「课件给你，出推文和笔记」时，**默认交付一份 Word 发布包**，不是聊天里丢几段文字。公众号与小红书两个平台一次出齐，图片提示词、排期、自检结论一起给。
 
 ## 一、文件与目录

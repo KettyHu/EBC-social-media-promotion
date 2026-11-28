@@ -1,64 +1,87 @@
 # Pipeline · 流水线契约
 
-This document defines what each stage promises and how it fails. It is the contract between the scripts, the skill and any CI job.
+What each stage promises, and how it fails. This is the contract between the scripts, the skill and any CI job.
+每一阶段承诺什么、怎么失败。这是脚本、技能与 CI 之间的契约。
 
 ## Stage 1 · Extract (`extract_media.py`)
 
 **In:** `--course` (PDF/PPTX, repeatable), `--photos` (folder), `--video` (file), `--out`.
-**Out:** `media/` populated with page figures, corrected photos, sampled frames; `media_manifest.json` mapping id → file → source → caption hint.
+**Out:** `media/` with page figures, corrected photos and sampled frames; `media_manifest.json` mapping id → file → source → caption hint.
 
 Rules:
-- IDs are stable and derived from source (`p001-1` = page 1, figure 1; `ph-03` = third photo; `vd-01f1` = first frame of first clip).
-- Photos get EXIF rotation applied and near-duplicates dropped (`--min-px` filters thumbnails).
-- Text-only pages and vector charts produce **no** figure; the draft must describe what to shoot instead.
-- Missing optional dependency (`python-pptx`, `Pillow`) → clear error, exit 2.
+- IDs are stable and come from the source: `p001-1` is page 1, figure 1; `ph-03` is the third photo; `vd-01f1` is the first frame of the first clip.
+- Photos get EXIF rotation applied; near-duplicates are dropped; `--min-px` filters thumbnails.
+- A text-only page or a vector chart yields no figure. The draft has to say what to shoot instead.
+- A missing optional dependency (`python-pptx`, `Pillow`) stops with a clear message and exit 2.
+
+**输入**：`--course`（PDF/PPTX，可重复）、`--photos`（目录）、`--video`（文件）、`--out`。
+**输出**：`media/`（页图、校正照片、抽帧）与 `media_manifest.json`（id → 文件 → 来源 → 图注提示）。
+
+规则：ID 稳定且来自源文件（`p001-1` 第 1 页第 1 图、`ph-03` 第 3 张照片、`vd-01f1` 第 1 段视频第 1 帧）；照片按 EXIF 旋正、去近似重复、`--min-px` 过滤缩略图；纯文字页和矢量图表不产图，源稿要写「该拍什么」；缺可选依赖（`python-pptx`、`Pillow`）直接报错并以 2 退出。
 
 ## Stage 2 · Draft (agent + `assets/pack-template.md`)
 
 **In:** extracted media, courseware text, teacher notes.
-**Out:** `pack.md` with seven blocks: cover, WeChat article, Xiaohongshu notes, image prompts, schedule, gate report placeholder, manifest appendix.
+**Out:** `pack.md` with seven blocks: cover, WeChat article, Xiaohongshu notes, image prompts, schedule, gate-report placeholder, manifest appendix.
 
 Rules:
-- Theory content may be rewritten for readability but never re-derived: no new numbers, no new mechanism.
+- Theory content may be rewritten for readability, never re-derived. No new numbers, no new mechanism.
 - `实验总结` stays empty with a placeholder.
 - Every intended figure is `（图片：图注｜@id）`; every unshot figure is `（图片：要拍什么）`.
+
+**输入**：抽出的素材、课件文字、教师笔记。**输出**：七个区块的 `pack.md`（封面、公众号长文、小红书笔记、图片提示词、排期、门禁报告占位、素材清单附录）。
+
+规则：原理段可以为可读性改写，但不能重新推导，不加新数字、不加新机理；`实验总结` 留空占位；要嵌的图写 `（图片：图注｜@id）`，没拍的图写 `（图片：要拍什么）`。
 
 ## Stage 3 · Compliance gate (`check_post.py`, 73 rules)
 
 **In:** `-p wechat|xhs|video|auto`, `-f file|-` or `--title/--body`, `--collection`, `--dir`.
 **Out:** findings with stable codes; exit `0/1/2`.
 
-Failure behaviour:
-- `error` findings mean the draft cannot be published as-is (missing declaration, over length red line, missing author identity, duplicated titles in a collection).
-- `--fix` only touches mechanical classes (subscripts, `mL`, Chinese punctuation, image brackets) and writes a separate fixed file; it never edits prose.
+- An `error` finding means the draft cannot go out as written: missing declaration, length red line crossed, no author identity, duplicate titles inside a collection.
+- `--fix` touches mechanical classes only (subscripts, `mL`, Chinese punctuation, image brackets) and writes a separate file. It never edits prose.
 - `--ignore CODE` requires a stated reason in the pack's gate report.
+
+**输入**：`-p wechat|xhs|video|auto`、`-f 文件|-` 或 `--title/--body`、`--collection`、`--dir`。**输出**：带稳定 code 的结论，退出码 `0/1/2`。
+
+有 `error` 就不能按原样发：缺声明、越字数红线、没有作者身份、成组笔记标题重复。`--fix` 只修机械类（下标、`mL`、中文标点、图片括号），写新文件，不改散文；`--ignore CODE` 必须在门禁报告里写明理由。
 
 ## Stage 4 · Tone gate (`check_tone.py`, 20 rules)
 
-**In:** same targeting flags as stage 3, plus `--dir`, `--json`, `--strict`.
-**Out:** `human_score` 0–100, `ai_density`, findings `T-001…T-020`; exit `0/1/2`.
+**In:** the same targeting flags, plus `--dir`, `--json`, `--strict`.
+**Out:** `human_score` 0–100, `ai_density`, findings `T-001`…`T-020`; exit `0/1/2`.
 
-Failure behaviour:
-- Diagnose-only by design: the linter cannot rewrite, and the caller may run at most two rewrite passes.
-- Rewrite intensity is chosen from 1 (light) to 2 (medium); 3 (heavy) is allowed only when the draft has no factual anchor at all.
-- Protected content (greetings, declarations, author line, image slots, empty summary, tags, schedule) is never removed, even when a rule would score better without it.
+- Diagnose-only by design. The linter cannot rewrite, and the caller may run at most two rewrite passes.
+- Rewrite intensity 1 (light) and 2 (medium) are normal; 3 (heavy) only when the draft has no factual anchor at all.
+- Protected content survives every pass: greetings, declarations, author line, image slots, the empty summary, tags, schedule.
+
+**输入**：与第三阶段相同的定位参数，另有 `--dir`、`--json`、`--strict`。**输出**：`human_score` 0–100、`ai_density`、`T-001`…`T-020` 结论，退出码 `0/1/2`。
+
+按设计只诊断：检查器不会改写，调用方最多改两轮；强度 1（轻）与 2（中）常用，3（重）只在全篇没有事实锚点时允许；受保护内容（问好、声明、作者行、图片位、留空的总结、标签、排期）任何一轮都不能删。
 
 ## Stage 5 · Build (`build_content_pack.py` / `build_article_docx.py`)
 
 **In:** `pack.md` or `article.md`, plus optional `--manifest`, `--require-media`, `--lint`, `--author`.
-**Out:** `.docx` with cover, table of contents, page breaks, figure captions numbered `图 N｜…`, gate-report appendix, page numbers.
+**Out:** `.docx` with cover, contents, page breaks, captions numbered `图 N｜…`, gate-report appendix, page numbers.
 
-Failure behaviour:
-- `--require-media` + unresolved `@id` → exit 2, no partial pack written.
-- Caption without an id, or id without a caption → build warning listing the pair, so the editor fixes one of them.
-- Figures keep aspect ratio, capped to the text column width; no upscaling of small frames.
+- `--require-media` plus an unresolved `@id` gives exit 2 and no partial file.
+- A caption without an id, or an id without a caption, produces a build warning that names the pair.
+- Figures keep their aspect ratio, capped to the text column. Small frames are never upscaled.
+
+**输入**：`pack.md` 或 `article.md`，可选 `--manifest`、`--require-media`、`--lint`、`--author`。**输出**：带封面、目录、分页、`图 N｜…` 编号图注、门禁报告附录与页码的 `.docx`。
+
+`--require-media` 遇到查不到的 `@id` 以 2 退出，不写半成品；有图注没 id、或有 id 没图注，构建时提示成对缺项；图片保持比例、限制在正文栏宽，小图不做放大。
 
 ## Stage 6 · Verify (`selftest`, `policy_check`, `package_skill --check`)
 
-- `selftest`: 7 cases / 28 assertions (compliance) and 13 assertions (tone). Both must stay green after any rule change.
-- `policy_check`: skill shape + content policy. Adding a rule means adding a case; adding a term means updating the policy list.
-- `package_skill --check`: the release zip must contain `SKILL.md`, both linters and the reference set.
+- `selftest`: 7 cases / 28 assertions for compliance, 13 assertions for tone. Any rule change must keep both green.
+- `policy_check`: skill shape plus content policy. Adding a rule means adding a case; adding a term means updating the policy list.
+- `package_skill --check`: the release zip must contain `SKILL.md`, both linters and the full reference set.
 
-## Why this order
+**校验**：`selftest` 合规 7 个用例 / 28 条断言、人感 13 条断言，改规则后必须仍然全绿；`policy_check` 校验技能结构与内容政策，加规则要加用例，加词要更新清单；`package_skill --check` 确认 zip 内含 `SKILL.md`、两个检查器与全部参考文件。
 
-Rewriting for tone before checking compliance loses declarations; checking tone before facts exist produces "human-sounding" fiction. Extraction first, facts second, style third, packaging last — each stage can only consume what the previous stage proved.
+## Why this order · 为什么是这个顺序
+
+Rewriting for tone before checking compliance loses declarations. Checking tone before the facts exist produces well-written fiction. Extraction first, facts second, style third, packaging last, so each stage consumes only what the previous one proved.
+
+先做去 AI 味再查合规，声明一定会丢；事实还没确定就查人感，只会产出「写得很顺的虚构」。先抽素材，再定事实，然后调风格，最后打包，每一段只消费上一段已经证明过的东西。

@@ -1,5 +1,7 @@
 # check_post.py v2.1 调用说明（给其他 AI / Agent / CI）
 
+**In English.** Interface note for other agents and CI wanting to call `check_post.py` from outside the skill: the minimum invocation, the full flag table, what `--fix` will and will not touch, the JSON schema, exit codes, the 73 rules grouped, and the recommended way an agent should call it (run first, read the report, never claim a pass the linter did not return).
+
 `scripts/check_post.py` 是《《科学课堂社媒发布规范》》的机器执行版。**纯 Python 标准库**，无第三方依赖，可直接复制到别的项目里用；规则、阈值、声明模板全部写在脚本内，不依赖本技能的对话上下文。
 
 ## 一、最小调用
@@ -42,7 +44,7 @@ cat note.txt | python3 check_post.py -p xhs -f -
 
 ```json
 {
-  "tool": "beakerbeat-check-post", "version": "2.1",
+  "tool": "sciink-check-post", "version": "2.1",
   "platform": "wechat", "source": "推文.md",
   "stats": {"title":"…","title_len":11,"body_len":2497,"cjk":0,"latin_words":0,
             "paragraphs":80,"sections":6,"image_slots":15,"video_slots":3,

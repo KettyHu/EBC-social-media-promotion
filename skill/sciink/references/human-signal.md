@@ -1,5 +1,7 @@
 # 去 AI 味（本课程 版 Human Signal）
 
+**In English.** The de-AI-tone guide: when to use it and when not, four non-negotiable rules (facts, numbers, protected furniture, no invented experience), six causes of template feel, the high-risk list mapped to `T-*` codes, three rewrite intensities, per-format expectations, the S1–S6 rewrite pass, the internal release score, the exemptions where a machine hit should be kept, and how this layer divides work with `check_post.py`.
+
 本文件把通用「去 AI 味」方法收进 本课程 的具体场景：公众号课堂记录、小红书课堂笔记、视频号口播、发布包自检。核心来自两套外部方法（Human Signal 的六层诊断与平台适配、avoid-ai-writing 的保真契约），但只保留 本课程 用得上、且不会破坏科学内容的部分。
 
 定位一句话：**去 AI 味只改「怎么说」，不改「说什么」。**

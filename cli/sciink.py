@@ -1,22 +1,22 @@
 #!/usr/bin/env python3
-"""BeakerBeat CLI — one entry point for the science-classroom content engine.
+"""SciInk CLI — one entry point for the science-classroom content engine.
 
 Wraps the skill scripts so a teacher never has to remember six different
 filenames. Everything here is standard library only; no install step.
 
 Usage
 -----
-    python cli/beakerbeat.py doctor
-    python cli/beakerbeat.py lint -p wechat -f article.md
-    python cli/beakerbeat.py tone -p wechat -f article.md --json
-    python cli/beakerbeat.py media --course slides.pdf --photos ./photos --video ./clip.mp4 --out ./media
-    python cli/beakerbeat.py pack -f pack.md -o pack.docx --author "Dr. Li" --manifest media/media_manifest.json --require-media
-    python cli/beakerbeat.py article -f article.md -o article.docx
-    python cli/beakerbeat.py demo
-    python cli/beakerbeat.py selftest
+    python cli/sciink.py doctor
+    python cli/sciink.py lint -p wechat -f article.md
+    python cli/sciink.py tone -p wechat -f article.md --json
+    python cli/sciink.py media --course slides.pdf --photos ./photos --video ./clip.mp4 --out ./media
+    python cli/sciink.py pack -f pack.md -o pack.docx --author "Dr. Li" --manifest media/media_manifest.json --require-media
+    python cli/sciink.py article -f article.md -o article.docx
+    python cli/sciink.py demo
+    python cli/sciink.py selftest
 
 Every command forwards its remaining flags to the underlying script, so
-`python cli/beakerbeat.py lint --help` shows the full linter contract.
+`python cli/sciink.py lint --help` shows the full linter contract.
 
 Exit codes: 0 pass, 1 warnings, 2 errors (same as the underlying scripts).
 """
@@ -30,7 +30,7 @@ import sys
 import tempfile
 from pathlib import Path
 
-SKILL_DIR_ENV = "BEAKERBEAT_HOME"
+SKILL_DIR_ENV = "SCIINK_HOME"
 
 # command -> script file, one-line purpose
 COMMANDS = {
@@ -73,12 +73,12 @@ def skill_dir() -> Path:
         raise SystemExit(f"{SKILL_DIR_ENV} points to a folder without SKILL.md: {p}")
 
     here = Path(__file__).resolve().parent
-    for candidate in (here.parent / "skill" / "beakerbeat", here.parent.parent / "skill" / "beakerbeat"):
+    for candidate in (here.parent / "skill" / "sciink", here.parent.parent / "skill" / "sciink"):
         if (candidate / "SKILL.md").exists():
             return candidate
 
     raise SystemExit(
-        "skill/beakerbeat not found next to cli/. "
+        "skill/sciink not found next to cli/. "
         f"Set {SKILL_DIR_ENV} to the skill folder, or run from the repo root."
     )
 
@@ -151,9 +151,9 @@ def cmd_demo() -> int:
 
 def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(
-        prog="beakerbeat",
-        description="BeakerBeat — turn a science lesson into publish-ready posts.",
-        epilog="Run `beakerbeat <command> --help` for the full flag list of each step.",
+        prog="sciink",
+        description="SciInk — turn a science lesson into publish-ready posts.",
+        epilog="Run `sciink <command> --help` for the full flag list of each step.",
     )
     sub = parser.add_subparsers(dest="command")
 
@@ -174,7 +174,7 @@ def main(argv: list[str] | None = None) -> int:
         build_parser().print_help()
         return 0
     if argv[0] in {"-v", "--version"}:
-        print("beakerbeat 1.0.0")
+        print("sciink 1.0.0")
         return 0
 
     command, rest = argv[0], argv[1:]

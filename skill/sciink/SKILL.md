@@ -1,15 +1,33 @@
 ---
-name: beakerbeat
+name: sciink
 metadata:
-  display_name: "BeakerBeat 科学课堂内容引擎"
-description: 把任意科学学科（生物 / 化学 / 物理 / 地理 / 天文 / 环境 / 医学 / 工程等）的课件、实验照片、课堂录像、教研会议记录，一次生成「公众号长文 + 小红书笔记包 + 图片提示词 + 发布排期 + 双自检」的 Word 发布包；并从 PDF/PPTX 逐页抽图、把照片与视频帧落到「（图片：…）」位置直接嵌进 Word。内置两道机器门禁：合规 73 条（check_post.py）＋去 AI 味 20 条（check_tone.py），只改说法、不动科学事实。也用于单平台改写、只起标题、发布前双检、把一节课整理成可复用的教学记录。触发词：社媒创作、做一期内容、出推文、公众号/微信推文/群发/长文、小红书/笔记/笔记包/起个标题/拆小红书、封面/标签/图片提示词、课件抽图/配图/素材对应、课堂记录/教研记录/会议记录转内容、能不能发/过一下规范、去AI味/太像AI/太空泛/不像老师写的。规范原文提示词已内嵌，直接执行、不要求粘贴；要 Word 交付用 build_content_pack.py，单篇公众号用 build_article_docx.py，命令行统一入口见仓库根目录 cli/beakerbeat.py。
+  display_name: "SciInk 科学课堂内容引擎"
+description: 把任意科学学科（生物 / 化学 / 物理 / 地理 / 天文 / 环境 / 医学 / 工程等）的课件、实验照片、课堂录像、教研会议记录，一次生成「公众号长文 + 小红书笔记包 + 图片提示词 + 发布排期 + 双自检」的 Word 发布包；并从 PDF/PPTX 逐页抽图、把照片与视频帧落到「（图片：…）」位置直接嵌进 Word。内置两道机器门禁：合规 73 条（check_post.py）＋去 AI 味 20 条（check_tone.py），只改说法、不动科学事实。也用于单平台改写、只起标题、发布前双检、把一节课整理成可复用的教学记录。触发词：社媒创作、做一期内容、出推文、公众号/微信推文/群发/长文、小红书/笔记/笔记包/起个标题/拆小红书、封面/标签/图片提示词、课件抽图/配图/素材对应、课堂记录/教研记录/会议记录转内容、能不能发/过一下规范、去AI味/太像AI/太空泛/不像老师写的。规范原文提示词已内嵌，直接执行、不要求粘贴；要 Word 交付用 build_content_pack.py，单篇公众号用 build_article_docx.py，命令行统一入口见仓库根目录 cli/sciink.py。
 ---
 
-# BeakerBeat 科学课堂内容引擎
+# SciInk 科学课堂内容引擎
 
 把任何一节科学课的原始材料——课件、实验照片、录像、教研会议记录——变成能直接发布的公众号长文和小红书笔记包，并保证两件事：**内容合规**、**读起来像人写的**。
 
 这个技能最早是为广州外国语学校 EBC 生化社的《社媒运营规范》做的（胡慧心，2026-11-05），流程和规则在真实课堂里跑过一整年。现在把校名、单一学科和单一社团的绑定去掉，改成任何科学课堂都能用的版本：换掉机构名、署名、课程名即可，判断逻辑、字数红线、双门禁、抽图嵌图一条都不动。唯一不改的是**理论部分必须忠于课件**——这条不是风格问题，是科学传播的底线。
+
+## English overview
+
+SciInk turns the raw material of one science class into a publishable pack: a WeChat long-form article, two to four Xiaohongshu notes, image prompts, a publishing schedule, and a report from two rule engines. Input can be any subject (biology, chemistry, physics, earth science, astronomy, environment, medicine, engineering) and any shape of material: courseware, lab photos, a classroom video, or a teaching-research meeting record.
+
+Triggers: "make a post for this lesson", "turn these slides into an article", "split this into Xiaohongshu notes", "check this before publishing", "does this read like AI", "turn the meeting minutes into a record".
+
+Fixed structure: for WeChat, greeting → topic summary → theory by chapter → experiment (procedure, cautions, results with figures, lab summary) → closing. The lab summary stays empty for the person who ran the experiment to write.
+
+Two machine gates:
+- `scripts/check_post.py`, 73 compliance rules, exit 0/1/2 (length red lines, declarations, author identity, image slots, chemistry subscripts, units, punctuation, schedule, tags).
+- `scripts/check_tone.py`, 20 tone rules `T-001`…`T-020`, diagnose only, 0–100 human score.
+
+Deliverables are written into `assets/pack-template.md` and built with `scripts/build_content_pack.py` (full pack) or `scripts/build_article_docx.py` (single article). The repo-level entry point is `cli/sciink.py`.
+
+Hard limits, enforced rather than suggested: no invented concentrations, temperatures, yields or quotations; no AI-written lab summary; declarations, author lines and image slots survive every rewrite pass; no advice about how platforms rank or distribute content. This skill is independent of every platform and holds no account credentials. See `DISCLAIMER.md` in the repository.
+
+Chinese output is the default because the target formats are Chinese-language. The rule text itself stays Chinese; this overview exists so an English-speaking maintainer can see what the skill does without reading all of it.
 
 
 ## 先判断三件事
@@ -196,7 +214,7 @@ python scripts/check_tone.py -p wechat -f 推文.md --json --strict
 
 ## 变更记录
 
-- **2026-11-28（BeakerBeat 1.0.0 · 公开通用版）**：把原 EBC 内部技能改造为面向所有科学学科的公开项目版——技能改名 `beakerbeat`、机构与校名统一为 `{机构}` 占位、作者身份放宽到「任课教师/助教/学生作者」、示例不再默认生物化学；新增统一命令行 `cli/beakerbeat.py`（doctor/demo/selftest/lint/tone/pack/article/media）与 release 打包脚本；清理所有平台分发技巧类表述，并由 `tools/policy_check.py` 长期拦截；规则自测全绿。
+- **2026-11-28（SciInk 1.0.0 · 公开通用版）**：把原 EBC 内部技能改造为面向所有科学学科的公开项目版——技能改名 `sciink`、机构与校名统一为 `{机构}` 占位、作者身份放宽到「任课教师/助教/学生作者」、示例不再默认生物化学；新增统一命令行 `cli/sciink.py`（doctor/demo/selftest/lint/tone/pack/article/media）与 release 打包脚本；清理所有平台分发技巧类表述，并由 `tools/policy_check.py` 长期拦截；规则自测全绿。
 - **2026-11-28（去 AI 味内嵌）**：并入 Human Signal 与 avoid-ai-writing 的方法，新增 `references/human-signal.md`（六层诊断、本课程高危清单、三档强度、平台口径、五维准出与一票否决）与 `scripts/check_tone.py`（20 条 T-* 规则、稳定性证据/改法、`--dir` 批量、JSON schema、selftest）；SKILL.md 增加「去 AI 味」章节、生成流程第 6 步与「合规 + 人感」双检；硬约束速查补平台口径；发布包「五、合规自检」改为双检结论。
 
 - **2026-11-28（单篇文章 docx）**：新增 `scripts/build_article_docx.py`，把一篇公众号 md 直接构建成整篇文章 docx（支持「（图片：图注｜@素材id）」嵌图、图注编号、居中按比例定宽、`--manifest`/`--require-media` 缺图拦截），补上「只要整篇文章、不要七块发布包」的交付形态。

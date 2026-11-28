@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 """
-BeakerBeat 社媒发布前自检 / 本课程 social-media pre-publish linter  v2.1
+SciInk 社媒发布前自检 / 本课程 social-media pre-publish linter  v2.1
 ================================================================
 
 《{机构}社媒运营规范》（胡慧心，2026-11-05）的机器执行版。
@@ -83,7 +83,7 @@ JSON schema（v2.1，给其他 AI / CI 的调用契约）
     1  存在 error（--strict 时存在 warning 同样返回 1）
     2  参数错误、文件不存在、无法解码
 
-作者：BeakerBeat 社媒工具（团队内部文件，禁止外传）
+作者：SciInk 社媒工具（团队内部文件，禁止外传）
 """
 
 from __future__ import annotations
@@ -97,7 +97,7 @@ from dataclasses import dataclass, field, asdict
 from typing import Dict, Iterable, List, Optional, Tuple
 
 VERSION = "2.1"
-TOOL = "beakerbeat-check-post"
+TOOL = "sciink-check-post"
 
 # ---------------------------------------------------------------------------
 # 平台常量
@@ -1287,7 +1287,7 @@ def cmd_selftest() -> int:
 def main(argv: Optional[List[str]] = None) -> int:
     parser = argparse.ArgumentParser(
         prog="check_post.py",
-        description="BeakerBeat 社媒发布前自检（公众号 / 小红书 / 视频号 / B站）",
+        description="SciInk 社媒发布前自检（公众号 / 小红书 / 视频号 / B站）",
         formatter_class=argparse.RawDescriptionHelpFormatter,
         epilog="示例：\n"
                "  python check_post.py --platform wechat --file article.md\n"

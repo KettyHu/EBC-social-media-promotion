@@ -3,10 +3,10 @@
 
 Two things are enforced on every push:
 
-1. Skill shape: skill/beakerbeat/ must contain SKILL.md with valid frontmatter
+1. Skill shape: skill/sciink/ must contain SKILL.md with valid frontmatter
    plus the reference / script / asset folders the pipeline depends on.
 2. Content policy: no platform-growth tactics in any shipped text or code.
-   BeakerBeat teaches structure, compliance and readability — never how to
+   SciInk teaches structure, compliance and readability — never how to
    game a feed.
 
 Exit code 0 = clean, 1 = violation.
@@ -19,7 +19,7 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-SKILL = ROOT / "skill" / "beakerbeat"
+SKILL = ROOT / "skill" / "sciink"
 
 REQUIRED = [
     "SKILL.md",
@@ -61,7 +61,7 @@ def check_skill_shape(errors: list[str]) -> None:
 
     for rel in REQUIRED:
         if not (SKILL / rel).exists():
-            errors.append(f"missing required file: skill/beakerbeat/{rel}")
+            errors.append(f"missing required file: skill/sciink/{rel}")
 
     skill_md = SKILL / "SKILL.md"
     if skill_md.exists():
@@ -69,8 +69,8 @@ def check_skill_shape(errors: list[str]) -> None:
         if not text.startswith("---"):
             errors.append("SKILL.md must start with YAML frontmatter")
         fm = text.split("---", 2)[1] if text.count("---") >= 2 else ""
-        if "name: beakerbeat" not in fm:
-            errors.append("SKILL.md frontmatter must declare name: beakerbeat")
+        if "name: sciink" not in fm:
+            errors.append("SKILL.md frontmatter must declare name: sciink")
         if "description:" not in fm:
             errors.append("SKILL.md frontmatter must declare a description")
         if "display_name" not in fm:

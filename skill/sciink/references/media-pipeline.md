@@ -1,5 +1,7 @@
 # 图片/视频素材流水线（课件抽图 → 笔记配图 → Word 嵌图）
 
+**In English.** The media pipeline: what extraction can and cannot do, one-time dependencies, the `extract_media.py` invocation, how the model assigns figures to slots by looking at them, the `（图片：说明｜@id）` syntax, building the Word file with figures, and a 30-second manual check before delivery.
+
 解决的是最费时间的一步：课件里的图、手机里的课堂实拍，怎么落到稿子里对应的「（图片：…）」位置上。
 
 ## 能做什么、不能做什么

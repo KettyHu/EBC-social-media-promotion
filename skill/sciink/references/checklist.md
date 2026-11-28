@@ -1,5 +1,7 @@
 # 发布前检查表
 
+**In English.** Pre-publish checklists, one general and one per format: declarations, author identity, title and body limits, image count, tag hygiene, schedule spacing, and the tone items that apply everywhere. Items that a script cannot judge are marked for human confirmation.
+
 按平台逐项打勾。任何一项不通过，先改再发。
 
 ## 通用（所有平台）

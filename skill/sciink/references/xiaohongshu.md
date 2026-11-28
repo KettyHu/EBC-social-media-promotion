@@ -1,5 +1,7 @@
 # 小红书流程（X-01 原文驱动）
 
+**In English.** Xiaohongshu workflow: trigger phrases, the minimum input set, the step order (title, cover, body, tags, author and declarations), and the format-specific mistakes the linter catches, such as a title over the display limit or notes inside a collection that repeat each other.
+
 小红书是**另一个平台、另一套阅读习惯**：短、多帖、强封面、强钩子。同一个课堂内容，公众号发 1 篇长文，小红书拆 2–4 条独立短帖。
 
 ## 触发词

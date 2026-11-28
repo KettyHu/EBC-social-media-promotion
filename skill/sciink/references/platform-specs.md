@@ -1,5 +1,7 @@
 # 本课程 社媒平台规范（执行细则）
 
+**In English.** Execution-level format rules per surface: note types, title lengths, cover proportions, body length, tag counts, publishing limits and edit restrictions, the schedule and posting-time conventions, and what to record after publishing. Written as the maintainer's own editorial rule set, not as a restatement of any platform's policy.
+
 > 依据《科学课堂社媒发布规范》（胡慧心，2026-11-05）。数字为硬性要求，风格建议可按当期内容调整。
 
 ## 目录

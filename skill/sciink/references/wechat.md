@@ -1,5 +1,7 @@
 # 微信公众号流程（W-01 原文驱动）
 
+**In English.** WeChat workflow: triggers, minimum input, the five-part article order, where figures and declarations go, and the mistakes that most often break a draft: missing greeting, missing declaration, an AI-written lab summary, a title longer than the display limit.
+
 公众号与小红书**不是同一套流程**。公众号是"一篇长文 + 群发通知 + 强搜索性标题"，小红书是"多条短帖 + 强封面 + 强钩子"。本文件只管公众号。
 
 ## 触发词
