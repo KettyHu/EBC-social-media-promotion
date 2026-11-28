@@ -4,7 +4,7 @@
 
 **BeakerBeat turns any science class — slides, lab photos, a phone video, a department meeting — into publish-ready WeChat articles and Xiaohongshu notes, with two machine gates that decide whether it is safe to publish and whether it reads like a human wrote it.**
 
-> **中文一句话**：把任何一节科学课（课件、实验照片、课堂录像、教研会议记录）变成可以直接发的公众号长文和小红书笔记包，并在发布前用两条机器门禁检查「能不能发」和「像不像人写的」。
+> **中文一句话**：把任何一节科学课（课件、实验照片、课堂录像、教研会议记录）通过AI变成可以直接发的公众号长文和小红书笔记包（含图文），涵盖机器检查。
 
 BeakerBeat is not a prompt pack and not a text polisher. It is a small, auditable **pipeline**: extract media from courseware → draft in a fixed structure → map images to slots → run a 73-rule compliance linter and a 20-rule de-AI-tone linter → assemble a single Word delivery pack you can archive. Every step is a script with an exit code, so a teacher, a club officer or a CI job can all run the same thing and get the same verdict.
 
