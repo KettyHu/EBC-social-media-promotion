@@ -3,8 +3,12 @@
 > 广州外国语学校 AP&AL · EBC 生化社（EcoBioChem Alliance）《社媒运营规范》的执行版  
 > Executable edition of the social-media guideline of EBC (EcoBioChem Alliance), Guangzhou Foreign Language School AP&AL.
 
-**私有仓库 · 社团内部资料，禁止外传**  
-**Private repository · Internal club material. Do not redistribute.**
+**公开仓库 · 可读可学，请勿直接冒名发布**  
+**Public repository · Free to read and learn from; do not republish under your own club's name.**
+
+> 仓库地址 / Repo: https://github.com/KettyHu/EBC-social-media-promotion
+ 
+> 仓库里放的是「怎么写」的规则与脚本；课堂课件、学生正脸照片、实验原始数据不进仓库。
 
 ---
 
@@ -134,6 +138,6 @@ Both linters support `--json`, `--strict` and `--selftest`; exit codes are unifo
 
 ## 许可与声明 / License & notice
 
-社团内部使用，不对外分发；规范原文与课件内容版权归广州外国语学校 EBC 生化社所有。引用规范原文提示词时不得改写。
+仓库公开可读，欢迎参考改动自用；但《社媒运营规范》原文、EBC 品牌物料与课件内容版权归广州外国语学校 EBC 生化社（EcoBioChem Alliance）所有，转载或二次发布请注明来源，引用 `references/prompts.md` 的规范原文提示词时不得改写。
 
-Internal club use only; no external distribution. Guideline text and courseware remain the property of EBC, Guangzhou Foreign Language School. The verbatim prompt originals in `references/prompts.md` must not be rewritten.
+Publicly readable; feel free to fork and adapt. The guideline text, EBC branding assets and courseware remain the property of EBC (EcoBioChem Alliance), Guangzhou Foreign Language School — credit the source when republishing, and do not rewrite the verbatim prompt originals in `references/prompts.md`.

@@ -3,6 +3,14 @@
 本文件按版本记录 EBC 社媒创作技能的每次改动，与 GitHub commit 一一对应。  
 Every release is recorded here and mirrored by a GitHub commit.
 
+## [仓库变更 / Repo] - 2026-11-28
+
+- 仓库更名为 `EBC-social-media-promotion` 并转为公开 / Repository renamed to `EBC-social-media-promotion` and switched to public
+  - 旧地址 `KettyHu/ebc-social-media-writing` 由 GitHub 自动重定向，无需改动已收藏的链接。  
+    The old URL `KettyHu/ebc-social-media-writing` auto-redirects on GitHub, so saved links keep working.
+  - README 的「私有 · 禁止外传」声明改为公开协作声明；`skill/` 内容未改动。  
+    README visibility notice rewritten for public reading; `skill/` content unchanged.
+
 ## [3.1.0] - 2026-11-28
 
 ### 新增 / Added
