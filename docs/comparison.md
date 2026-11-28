@@ -30,9 +30,9 @@ Strong at breadth and discovery. Not their job: owning a vertical end to end. A 
 
 擅长广度与发现。不负责把一个垂直方向从头做到尾。合集里的技能是起点，不是带门禁、跑过测试的流水线。
 
-## Where SciInk sits · SciInk 的位置
+## Where SciPop sits · SciPop 的位置
 
-| Dimension · 维度 | One-prompt · 一句话生成 | Converters · 文档转换 | Catalogs · 技能合集 | SciInk |
+| Dimension · 维度 | One-prompt · 一句话生成 | Converters · 文档转换 | Catalogs · 技能合集 | SciPop |
 |---|---|---|---|---|
 | Unit of work · 工作单位 | a sentence or a video | a document | a request | one class: courseware, photos, notes |
 | Fact control · 事实控制 | model memory | source layout | prompt-dependent | courseware-bound; gaps stay empty |
@@ -44,7 +44,7 @@ Strong at breadth and discovery. Not their job: owning a vertical end to end. A 
 
 ## Honest limits · 短板
 
-- SciInk does not generate images. It writes prompts and places real classroom photos. A teacher who wants illustrated posts still needs an image tool; RedInk-style projects are better at that.
+- SciPop does not generate images. It writes prompts and places real classroom photos. A teacher who wants illustrated posts still needs an image tool; RedInk-style projects are better at that.
 - It does not publish. It prepares and checks; posting stays a human action in a human account.
 - It has nothing to say about reach, by policy. Two identical posts can perform very differently, and the project refuses to pretend it knows why.
 - The rule set is tuned for Chinese-language education content. Other languages go through the same structure, without the platform-specific checks.

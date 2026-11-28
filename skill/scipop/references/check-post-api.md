@@ -44,7 +44,7 @@ cat note.txt | python3 check_post.py -p xhs -f -
 
 ```json
 {
-  "tool": "sciink-check-post", "version": "2.1",
+  "tool": "scipop-check-post", "version": "2.1",
   "platform": "wechat", "source": "推文.md",
   "stats": {"title":"…","title_len":11,"body_len":2497,"cjk":0,"latin_words":0,
             "paragraphs":80,"sections":6,"image_slots":15,"video_slots":3,

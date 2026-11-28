@@ -20,7 +20,7 @@ $root = Split-Path $PSScriptRoot -Parent
 Push-Location $root
 try {
     Write-Output "== selftest =="
-    python cli/sciink.py selftest
+    python cli/scipop.py selftest
     if ($LASTEXITCODE -ne 0) { throw "selftest failed" }
 
     Write-Output "== policy =="

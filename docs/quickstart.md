@@ -6,12 +6,12 @@ Ten minutes from an empty folder to one Word pack. Commands are identical on Win
 ## 0. Check the environment · 检查环境
 
 ```bash
-git clone https://github.com/KettyHu/SciInk.git
-cd SciInk
+git clone https://github.com/KettyHu/SciPop.git
+cd SciPop
 
-python cli/sciink.py doctor
-python cli/sciink.py selftest
-python cli/sciink.py demo
+python cli/scipop.py doctor
+python cli/scipop.py selftest
+python cli/scipop.py demo
 ```
 
 `doctor` prints the Python version, finds the skill folder, the five scripts and any optional imports. `selftest` must end with `all green`. `demo` lints a bundled sample and exits `0` unless a gate reports an error.
@@ -42,7 +42,7 @@ No material at all? Write `notes.md` with three things you remember: what was de
 ## 2. Extract media · 抽素材
 
 ```bash
-python cli/sciink.py media \
+python cli/scipop.py media \
   --course week-12/courseware/lesson.pdf \
   --course week-12/courseware/lesson.pptx \
   --photos week-12/photos \
@@ -56,24 +56,26 @@ You get `week-12/media/` with page figures (`p001-1.png`), corrected photos (`ph
 
 ## 3. Draft the pack · 写源稿
 
-Copy `skill/sciink/assets/pack-template.md` to `week-12/pack.md` and fill the seven blocks. Two rules matter more than prose quality:
+Copy `skill/scipop/assets/pack-template.md` to `week-12/pack.md` and fill the seven blocks. Two rules matter more than prose quality:
 
 - a figure you want embedded is written `（图片：图注｜@p001-1）`;
 - the `实验总结` block stays empty. You write it, not the model.
 
-把 `skill/sciink/assets/pack-template.md` 复制成 `week-12/pack.md`，填七个区块。两条规则比文笔重要：要嵌的图写成 `（图片：图注｜@p001-1）`；`实验总结` 留空，由你写。
+把 `skill/scipop/assets/pack-template.md` 复制成 `week-12/pack.md`，填七个区块。两条规则比文笔重要：要嵌的图写成 `（图片：图注｜@p001-1）`；`实验总结` 留空，由你写。
 
 Slots without a source stay as `（图片：要拍什么）`. The builder lists them at the end, so whoever goes to shoot knows what is missing.
 
-还没拍的图位写成 `（图片：要拍什么）`，打包时会在附录列出缺哪些，拍照的人照着补就行。
+An id must point at a file that already exists in `media/`. The builder embeds that file, centres it and numbers the caption; it never draws or generates a picture. If you do make a cover with an image tool, save it into `media/` and give it an id, and it will be embedded like any classroom photo.
+
+还没拍的图位写成 `（图片：要拍什么）`，打包时会在附录列出缺哪些，拍照的人照着补就行。id 必须指向 `media/` 里已经存在的文件：构建器只把那个文件居中嵌入并编号图注，不画图、不生成图。自己用图像工具做的封面，存进 `media/` 并给个 id，就能像课堂照片一样被嵌入。
 
 ## 4. Run both gates · 过两道门禁
 
 ```bash
-python cli/sciink.py lint -p wechat -f week-12/wechat.md
-python cli/sciink.py lint -p xhs -f week-12/notes.md --collection
-python cli/sciink.py tone -p wechat -f week-12/wechat.md
-python cli/sciink.py tone -p xhs -f week-12/notes.md
+python cli/scipop.py lint -p wechat -f week-12/wechat.md
+python cli/scipop.py lint -p xhs -f week-12/notes.md --collection
+python cli/scipop.py tone -p wechat -f week-12/wechat.md
+python cli/scipop.py tone -p xhs -f week-12/notes.md
 ```
 
 Read exit codes, not vibes: `0` pass, `1` warnings (judge each and record why you kept it), `2` errors (do not deliver). `--json` gives machine-readable output for a script.
@@ -83,7 +85,7 @@ Read exit codes, not vibes: `0` pass, `1` warnings (judge each and record why yo
 ## 5. Build the Word pack · 出交付包
 
 ```bash
-python cli/sciink.py pack -f week-12/pack.md -o week-12/pack-week12.docx \
+python cli/scipop.py pack -f week-12/pack.md -o week-12/pack-week12.docx \
   --author "李老师" --manifest week-12/media/media_manifest.json \
   --require-media --lint week-12/lint.txt
 ```
@@ -98,22 +100,22 @@ The `.docx` is the archive artifact: article, note pack, prompts, schedule and g
 
 发布之后把 docx 和 manifest 放在一起留着。三个月后有人问「这张图哪来的」，答案在 manifest 里。
 
-Publishing itself is manual, in your own account. SciInk does not log in, does not post, and does not read platform data.
+Publishing itself is manual, in your own account. SciPop does not log in, does not post, and does not read platform data.
 
-发布动作由你自己在账号里完成。SciInk 不登录、不发布、不读取平台数据。
+发布动作由你自己在账号里完成。SciPop 不登录、不发布、不读取平台数据。
 
 ## Troubleshooting · 常见问题
 
 | Symptom · 现象 | Cause · 原因 | Fix · 处理 |
 |---|---|---|
-| `skill/sciink not found` | `sciink.py` run from another directory | run from the repo root, or set `SCIINK_HOME` |
+| `skill/scipop not found` | `scipop.py` run from another directory | run from the repo root, or set `SCIPOP_HOME` |
 | `ModuleNotFoundError: docx` | builders need `python-docx` | `pip install python-docx Pillow` |
 | pack built but figures missing | `@id` not in the manifest, or `--require-media` off | check `media_manifest.json`, rerun with `--require-media` |
 | linter exits `1` on a clean draft | a `warn` rule matched | read the code, decide, write the reason into the pack |
 
 | 现象 | 原因 | 处理 |
 |---|---|---|
-| 提示找不到 `skill/sciink` | 在别的目录运行了 `sciink.py` | 回到仓库根目录，或设置 `SCIINK_HOME` |
+| 提示找不到 `skill/scipop` | 在别的目录运行了 `scipop.py` | 回到仓库根目录，或设置 `SCIPOP_HOME` |
 | `ModuleNotFoundError: docx` | 缺 `python-docx` | `pip install python-docx Pillow` |
 | 打包成功但图没进去 | `@id` 不在 manifest，或没开 `--require-media` | 查 `media_manifest.json`，加 `--require-media` 重跑 |
 | 干净的稿子却 exit `1` | 命中了某条 warn | 读 code，做判断，把理由写进发布包 |

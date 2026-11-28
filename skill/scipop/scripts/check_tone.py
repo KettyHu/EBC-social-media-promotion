@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 """
-SciInk 去 AI 味自检 / 本课程 de-AI-tone linter  v1.0
+SciPop 去 AI 味自检 / 本课程 de-AI-tone linter  v1.0
 ===============================================
 
-把《SciInk》内嵌的「去 AI 味」规则做成机器可跑的版本：只查读起来像模型写的
+把《SciPop》内嵌的「去 AI 味」规则做成机器可跑的版本：只查读起来像模型写的
 句式与结构，不改写、不动事实。和 `check_post.py`（合规/平台指标）分工：
 
     check_post.py   管「能不能发」：字数、结构、声明、标签、单位、图片位
@@ -61,7 +61,7 @@ JSON schema
     issues:[{code,level,message,fix,evidence,section}] }
   --dir 模式另加 mode:"dir"、files:[…单篇对象…]。
 
-作者：SciInk 社媒工具（团队内部文件，禁止外传）
+作者：SciPop 社媒工具（团队内部文件，禁止外传）
 """
 
 from __future__ import annotations
@@ -75,7 +75,7 @@ from dataclasses import dataclass, field, asdict
 from typing import Dict, List, Optional
 
 VERSION = "1.0"
-TOOL = "sciink-check-tone"
+TOOL = "scipop-check-tone"
 
 PLATFORMS = ("wechat", "xiaohongshu", "video", "bilibili")
 
@@ -663,7 +663,7 @@ def human_report(rep: Report, strict: bool = False) -> str:
 
 
 def list_rules() -> str:
-    out = [f"SciInk 去 AI 味规则（{len(RULES)} 条）", ""]
+    out = [f"SciPop 去 AI 味规则（{len(RULES)} 条）", ""]
     for code in sorted(RULES):
         r = RULES[code]
         out.append(f"{code}  [{r.level:5}] {r.title} —— {r.detail}")
@@ -752,7 +752,7 @@ def selftest() -> int:
 def build_parser() -> argparse.ArgumentParser:
     p = argparse.ArgumentParser(
         prog="check_tone.py",
-        description="SciInk 去 AI 味自检：查模板句、假深刻、强行升华，不改写正文。",
+        description="SciPop 去 AI 味自检：查模板句、假深刻、强行升华，不改写正文。",
     )
     p.add_argument("-p", "--platform", default="wechat",
                    help="wechat / xhs / video / bilibili，也接受中文别名；默认 wechat")

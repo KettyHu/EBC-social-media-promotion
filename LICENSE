@@ -1,6 +1,6 @@
 # MIT License
 
-Copyright (c) 2026 Hu Huixin and SciInk contributors
+Copyright (c) 2026 Hu Huixin and SciPop contributors
 
 Permission is hereby granted, free of charge, to any person obtaining a copy
 of this software and associated documentation files (the "Software"), to deal
@@ -24,10 +24,10 @@ SOFTWARE.
 
 ## Scope note · 授权范围
 
-- **MIT covers code**: `cli/`, `tools/`, `skill/sciink/scripts/`, and the workflow files.
-- **CC BY 4.0 covers text and rules**: `skill/sciink/references/`, `skill/sciink/assets/`, `docs/`, and this repository's prose. Reuse with attribution to "SciInk — EBC · EcoBioChem Alliance, Guangzhou Foreign Language School AP&AL".
-- **Names and marks**: "SciInk", "EBC", "EcoBioChem Alliance" and the school's name are not licensed for endorsement or for presenting a fork as the original.
+- **MIT covers code**: `cli/`, `tools/`, `skill/scipop/scripts/`, and the workflow files.
+- **CC BY 4.0 covers text and rules**: `skill/scipop/references/`, `skill/scipop/assets/`, `docs/`, and this repository's prose. Reuse with attribution to "SciPop — EBC · EcoBioChem Alliance, Guangzhou Foreign Language School AP&AL".
+- **Names and marks**: "SciPop", "EBC", "EcoBioChem Alliance" and the school's name are not licensed for endorsement or for presenting a fork as the original.
 - Platform names (WeChat, Xiaohongshu, Douyin, Bilibili) are trademarks of their owners; this project is not affiliated with any of them. Full statement in [DISCLAIMER.md](DISCLAIMER.md).
 - This repository's prose and most of its code were drafted with an AI assistant and reviewed by the maintainer; see section 6 of [DISCLAIMER.md](DISCLAIMER.md).
 
-中文：代码 MIT，文本与规则 CC BY 4.0（注明出处即可复用）；「SciInk」「EBC」及校名不授权用于背书或冒充原项目；与各平台无隶属关系，完整声明见 [DISCLAIMER.md](DISCLAIMER.md)；本仓库文字与大部分代码由 AI 助手起草、维护者复核，说明见 DISCLAIMER 第 6 节。
+中文：代码 MIT，文本与规则 CC BY 4.0（注明出处即可复用）；「SciPop」「EBC」及校名不授权用于背书或冒充原项目；与各平台无隶属关系，完整声明见 [DISCLAIMER.md](DISCLAIMER.md)；本仓库文字与大部分代码由 AI 助手起草、维护者复核，说明见 DISCLAIMER 第 6 节。

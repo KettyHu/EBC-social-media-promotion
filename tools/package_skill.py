@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
-"""Package skill/sciink into the release asset users download.
+"""Package skill/scipop into the release asset users download.
 
-Output: dist/sciink-skill-v<version>.zip containing a single top-level
-folder `sciink/`, which is exactly what an AI agent runtime expects after
+Output: dist/scipop-skill-v<version>.zip containing a single top-level
+folder `scipop/`, which is exactly what an AI agent runtime expects after
 unzipping into its skills directory.
 
     python tools/package_skill.py           # build the zip
@@ -17,7 +17,7 @@ import zipfile
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-SKILL = ROOT / "skill" / "sciink"
+SKILL = ROOT / "skill" / "scipop"
 DIST = ROOT / "dist"
 
 EXCLUDE_DIRS = {"__pycache__", ".git"}
@@ -44,13 +44,13 @@ def skill_files() -> list[Path]:
 
 
 def main() -> int:
-    ap = argparse.ArgumentParser(description="Build the SciInk skill release asset")
+    ap = argparse.ArgumentParser(description="Build the SciPop skill release asset")
     ap.add_argument("--check", action="store_true", help="verify contents without writing a zip")
     ap.add_argument("--out-dir", default=str(DIST), help="output folder (default: dist/)")
     args = ap.parse_args()
 
     if not (SKILL / "SKILL.md").exists():
-        print("error: skill/sciink/SKILL.md missing", file=sys.stderr)
+        print("error: skill/scipop/SKILL.md missing", file=sys.stderr)
         return 1
 
     files = skill_files()
@@ -72,10 +72,10 @@ def main() -> int:
 
     out_dir = Path(args.out_dir)
     out_dir.mkdir(parents=True, exist_ok=True)
-    out = out_dir / f"sciink-skill-v{version()}.zip"
+    out = out_dir / f"scipop-skill-v{version()}.zip"
     with zipfile.ZipFile(out, "w", compression=zipfile.ZIP_DEFLATED) as z:
         for f in files:
-            arc = "sciink/" + str(f.relative_to(SKILL)).replace("\\", "/")
+            arc = "scipop/" + str(f.relative_to(SKILL)).replace("\\", "/")
             z.write(str(f), arc)
 
     print(f"built {out} — {len(files)} files, {out.stat().st_size / 1024:.0f} KB")

@@ -11,10 +11,10 @@ demo-lesson/
 Run it:
 
 ```bash
-python cli/sciink.py lint -p wechat -f examples/demo-lesson/article.md
-python cli/sciink.py tone -p wechat -f examples/demo-lesson/article.md
+python cli/scipop.py lint -p wechat -f examples/demo-lesson/article.md
+python cli/scipop.py tone -p wechat -f examples/demo-lesson/article.md
 ```
 
-Or run the built-in copy without any file at all: `python cli/sciink.py demo`.
+Or run the built-in copy without any file at all: `python cli/scipop.py demo`.
 
-`article.md` deliberately contains a few realistic imperfections — no image slots, no empty lab-summary block, one em dash — so both gates have something to say. It is a fixture, not a template: read `skill/sciink/assets/pack-template.md` for the structure you actually ship.
+`article.md` deliberately contains a few realistic imperfections — no image slots, no empty lab-summary block, one em dash — so both gates have something to say. It is a fixture, not a template: read `skill/scipop/assets/pack-template.md` for the structure you actually ship.

@@ -15,7 +15,7 @@ jobs:
           python-version: "3.11"
 
       - name: Linter self-tests
-        run: python cli/sciink.py selftest
+        run: python cli/scipop.py selftest
 
       - name: Repository policy
         run: python tools/policy_check.py
@@ -24,4 +24,4 @@ jobs:
         run: python tools/package_skill.py --check
 
       - name: Demo on bundled sample
-        run: python cli/sciink.py demo
+        run: python cli/scipop.py demo

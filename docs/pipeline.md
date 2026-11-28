@@ -66,11 +66,11 @@ Rules:
 
 - `--require-media` plus an unresolved `@id` gives exit 2 and no partial file.
 - A caption without an id, or an id without a caption, produces a build warning that names the pair.
-- Figures keep their aspect ratio, capped to the text column. Small frames are never upscaled.
+- Figures keep their aspect ratio, capped to the text column. Small frames are never upscaled. Nothing is drawn or generated: the bytes come from the file the id points at.
 
 **输入**：`pack.md` 或 `article.md`，可选 `--manifest`、`--require-media`、`--lint`、`--author`。**输出**：带封面、目录、分页、`图 N｜…` 编号图注、门禁报告附录与页码的 `.docx`。
 
-`--require-media` 遇到查不到的 `@id` 以 2 退出，不写半成品；有图注没 id、或有 id 没图注，构建时提示成对缺项；图片保持比例、限制在正文栏宽，小图不做放大。
+`--require-media` 遇到查不到的 `@id` 以 2 退出，不写半成品；有图注没 id、或有 id 没图注，构建时提示成对缺项；图片保持比例、限制在正文栏宽，小图不做放大；不画图也不生成图，画面像素全部来自 id 指向的那个文件。
 
 ## Stage 6 · Verify (`selftest`, `policy_check`, `package_skill --check`)
 

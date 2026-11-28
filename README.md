@@ -1,15 +1,15 @@
-# SciInk
+# SciPop
 
 ### A science lesson, written down properly.
 ### 把一节科学课，写成值得留下的东西。
 
 A science class already contains a publishable story: a demo that worked, a titration that failed twice, a field trip with bad weather, a journal club argument. It rarely gets published, because the material is a 40-page deck, 60 phone photos and a video nobody has time to cut.
 
-SciInk takes those files and produces a checked publishing pack: one WeChat article, two to four Xiaohongshu notes, image prompts, a schedule, a manifest of where every figure came from, and a report from two rule engines. The engines are plain Python with no dependencies, and both return exit codes, so the same draft always gets the same verdict.
+SciPop takes those files and produces a checked publishing pack: one WeChat article, two to four Xiaohongshu notes, image prompts, a schedule, a manifest of where every figure came from, and a report from two rule engines. The engines are plain Python with no dependencies, and both return exit codes, so the same draft always gets the same verdict.
 
 一节科学课里本来就有可以写的东西：成功了的演示、失败了两次的滴定、下雨的野外考察、吵起来的文献讨论。它们很少被写出来，因为手头的材料是 40 页课件、60 张手机照片和一段没人有空剪的视频。
 
-SciInk 用 AI 把这些文件整理成一份可核查的发布包：一篇公众号长文、二到四篇小红书笔记（含图文位与图片提示词）、排期、记录每张图出处的素材清单，以及两条规则引擎给出的结论。两个引擎都是纯标准库 Python，都返回退出码，同一份稿子永远得到同一个判定。
+SciPop 用 AI 把这些文件整理成一份可核查的发布包：一篇公众号长文、二到四篇小红书笔记（含图文位与图片提示词）、排期、记录每张图出处的素材清单，以及两条规则引擎给出的结论。两个引擎都是纯标准库 Python，都返回退出码，同一份稿子永远得到同一个判定。
 
 ```
 courseware ─┐
@@ -39,7 +39,7 @@ video      ─┘                                    73 rules         20 rules
 
 Any teacher, teaching assistant, club officer or student who has to turn a real class into something readable. The inputs are the ones people actually have:
 
-| Input · 输入 | What it can be · 形式 | What SciInk does with it · 处理方式 |
+| Input · 输入 | What it can be · 形式 | What SciPop does with it · 处理方式 |
 |---|---|---|
 | Courseware · 课件 | PDF or PPTX, 10 to 80 pages | pulls one figure per page, keeps the page ID, drafts the theory section from the deck |
 | Photos · 照片 | phone photos, mixed orientation | fixes EXIF rotation, drops near-duplicates, sorts into theory / procedure / result / candid |
@@ -72,6 +72,10 @@ The manifest is the part that matters three months later. When someone asks wher
 
 Two smaller outputs exist for people who do not want the whole pack: `build_article_docx.py` produces a single article with embedded figures and numbered captions, and a plain Markdown draft works if you only need text.
 
+Both builders place real files, they do not draw anything. Each `（图片：图注｜@p001-1）` becomes the actual image, centred at the column width, with a caption numbered `图 1｜…` underneath, so the Word article is ready to paste into an editor with figures already in position. A slot whose id has no file behind it is either a hard failure (`--require-media`) or a grey placeholder listed in the appendix.
+
+两个构建器只摆真实文件，不画图。稿子里的 `（图片：图注｜@p001-1）` 会被替换成真正那张图，居中、限制在栏宽、下面自动编号 `图 1｜…`，导进编辑器就是图文排好版的样子。id 查不到文件时，要么直接失败（`--require-media`），要么留灰色占位并在附录里列出来。
+
 ---
 
 ## Two ways to run it · 两种用法
@@ -81,15 +85,15 @@ Two smaller outputs exist for people who do not want the whole pack: `build_arti
 The skill ships as a release asset. Every version hands you a folder that is already the right shape.
 
 ```text
-1. Open Releases and download sciink-skill-v<version>.zip
-2. Unzip: one folder, sciink/, containing SKILL.md and everything it needs
+1. Open Releases and download scipop-skill-v<version>.zip
+2. Unzip: one folder, scipop/, containing SKILL.md and everything it needs
 3. Drop that folder into your agent's skills directory, restart the agent
 ```
 
 | Runtime · 运行环境 | Folder location · 放置位置 |
 |---|---|
-| Doubao / 豆包 office mode | `<User Data>\.doubao\agent_mode\workspace\.user_skills\sciink` |
-| Claude Code | `~/.claude/skills/sciink` |
+| Doubao / 豆包 office mode | `<User Data>\.doubao\agent_mode\workspace\.user_skills\scipop` |
+| Claude Code | `~/.claude/skills/scipop` |
 | Any runtime that reads `SKILL.md` folders | its own `skills/` directory |
 
 Then talk normally: 「这是这节课的课件和照片，出一份公众号＋小红书的发布包」. The skill also triggers on 教研会议记录, 出推文, 拆小红书, 过一下规范, 去 AI 味.
@@ -101,40 +105,40 @@ Then talk normally: 「这是这节课的课件和照片，出一份公众号＋
 No install, no API key, no pip. Python 3.9 or newer.
 
 ```bash
-git clone https://github.com/KettyHu/SciInk.git
-cd SciInk
+git clone https://github.com/KettyHu/SciPop.git
+cd SciPop
 
-python cli/sciink.py doctor      # is everything in place
-python cli/sciink.py demo        # lint a bundled sample, no files needed
-python cli/sciink.py selftest    # both linters test themselves
+python cli/scipop.py doctor      # is everything in place
+python cli/scipop.py demo        # lint a bundled sample, no files needed
+python cli/scipop.py selftest    # both linters test themselves
 ```
 
 Six steps, one entry point:
 
 ```bash
 # 1. extract media from the courseware, photos and video
-python cli/sciink.py media --course slides.pdf --course slides.pptx \
+python cli/scipop.py media --course slides.pdf --course slides.pptx \
   --photos ./class-photos --video ./lab-clip.mp4 --out ./media
 
-# 2. draft the pack against skill/sciink/assets/pack-template.md
+# 2. draft the pack against skill/scipop/assets/pack-template.md
 
 # 3. compliance gate, 73 rules
-python cli/sciink.py lint -p wechat -f article.md
-python cli/sciink.py lint -p xhs -f notes.md --collection
+python cli/scipop.py lint -p wechat -f article.md
+python cli/scipop.py lint -p xhs -f notes.md --collection
 
 # 4. tone gate, 20 rules
-python cli/sciink.py tone -p wechat -f article.md
-python cli/sciink.py tone -p xhs --dir ./notes
+python cli/scipop.py tone -p wechat -f article.md
+python cli/scipop.py tone -p xhs --dir ./notes
 
 # 5. build the Word pack, refusing to skip missing figures
-python cli/sciink.py pack -f pack.md -o pack-week12.docx \
+python cli/scipop.py pack -f pack.md -o pack-week12.docx \
   --author "李老师" --manifest media/media_manifest.json --require-media
 
 # 6. or just one article
-python cli/sciink.py article -f article.md -o article.docx
+python cli/scipop.py article -f article.md -o article.docx
 ```
 
-Flags after the verb are forwarded to the underlying script, so `python cli/sciink.py lint --help` prints the linter's full contract. Exit codes are the same everywhere: `0` clean, `1` warnings, `2` errors.
+Flags after the verb are forwarded to the underlying script, so `python cli/scipop.py lint --help` prints the linter's full contract. Exit codes are the same everywhere: `0` clean, `1` warnings, `2` errors.
 
 子命令把剩余参数原样转给底层脚本，所以 `lint --help` 看到的就是检查器自己的参数表。退出码统一：`0` 通过、`1` 有 warn、`2` 有 error。
 
@@ -166,7 +170,11 @@ A run on a real draft looks like this:
 
 Order matters. Tone rewriting runs after compliance, because rewriting for style is exactly where declarations, author lines and image slots disappear. The linters run again on the rewritten text. The pack builder refuses to embed a figure whose ID is not in the manifest.
 
+One thing the tone gate is not: a claim that the text was written without a model. It exists so a reader can get through the paragraph without tripping over stock phrasing, four-item lists and a closing uplift. Every draft in this repository is still AI-drafted and labelled that way further down.
+
 顺序是有原因的。去 AI 味放在合规之后，因为「为了不像模板」而改写时，最先丢的往往是声明、作者身份和图片位。改写完再跑一遍两条门禁。打包时，manifest 里查不到的图直接报错，而不是留一个空位。
+
+顺带说清一件容易被误读的事：这条门禁不是为了证明「不是 AI 写的」，它只为可读性——把套话、堆叠的破折号、每段一样长这些读着累的东西拿掉。本仓库的稿子仍然由 AI 起草，并且在下文明确标注。
 
 ---
 
@@ -199,7 +207,7 @@ Around Chinese social platforms, open-source work mostly falls into three famili
 | Document converters · 文档转换 | `hugohe3/ppt-master` (≈80k) | layout fidelity, native shapes | it makes slides, not platform copy |
 | Skill collections · 技能合集 | `agency-agents`, `awesome-agent-skills`, `baoyu-skills` | breadth | no vertical owned end to end |
 
-SciInk sits somewhere else, and no project was found already there:
+SciPop sits somewhere else, and no project was found already there:
 
 1. The unit of work is one class, with page IDs for figures and an experiment summary that stays blank until the person who ran it fills it in.
 2. Compliance and tone are two separate engines with stable codes and exit codes, so a reviewer can argue with rule `W-AUTH-001` instead of arguing about taste.
@@ -207,11 +215,11 @@ SciInk sits somewhere else, and no project was found already there:
 4. The same engine ships twice: a CLI, and a versioned skill release for teachers who only talk to an agent.
 5. There is no growth layer. No ranking advice, no engagement patterns, nothing about how a feed decides what to show.
 
-SciInk 站在另一个位置：以「一节课」为单位，图片带页号，实验总结留给真正上课的人；合规与人感是两套独立引擎，各有稳定 code 与退出码，审稿时能指着 `W-AUTH-001` 讨论而不是凭感觉；产物是多章节 Word 加素材出处清单，科组可以归档、可以交给编辑；同一套引擎以 CLI 和按版本发布的技能两种形态分发；没有增长层，不写排序、不写互动套路。
+SciPop 站在另一个位置：以「一节课」为单位，图片带页号，实验总结留给真正上课的人；合规与人感是两套独立引擎，各有稳定 code 与退出码，审稿时能指着 `W-AUTH-001` 讨论而不是凭感觉；产物是多章节 Word 加素材出处清单，科组可以归档、可以交给编辑；同一套引擎以 CLI 和按版本发布的技能两种形态分发；没有增长层，不写排序、不写互动套路。
 
 Honest limits, since a comparison table usually hides them:
 
-- SciInk does not generate images. It writes prompts and places real photos. If you want illustrated posts, RedInk-style tools are better at that.
+- SciPop does not generate images. It writes prompts and places real photos. If you want illustrated posts, RedInk-style tools are better at that. If you do make a cover somewhere else, drop the file into `media/` and give it an id; the builder embeds it like a classroom photo.
 - It does not publish. Posting stays a manual action in your own account.
 - It says nothing about reach, and that is a policy, not an oversight.
 - The rule set is tuned for Chinese-language education content. Other languages run through the structure, without the platform-specific checks.
@@ -239,9 +247,9 @@ These are enforced in code, not listed as values:
 ## Repository map · 仓库结构
 
 ```text
-SciInk/
-├── cli/sciink.py              # one entry point for six steps
-├── skill/sciink/              # the release zip is exactly this folder
+SciPop/
+├── cli/scipop.py              # one entry point for six steps
+├── skill/scipop/              # the release zip is exactly this folder
 │   ├── SKILL.md               # triggers, structure rules, workflow
 │   ├── references/            # 10 documents: platforms, compliance, tone, media, prompts
 │   ├── scripts/               # 5 scripts: 2 linters, 3 builders
@@ -267,9 +275,9 @@ SciInk/
 ## Quickstart · 快速开始
 
 ```bash
-git clone https://github.com/KettyHu/SciInk.git && cd SciInk
-python cli/sciink.py doctor
-python cli/sciink.py demo
+git clone https://github.com/KettyHu/SciPop.git && cd SciPop
+python cli/scipop.py doctor
+python cli/scipop.py demo
 ```
 
 `doctor` reports the skill folder, the five scripts and optional imports. `demo` runs both gates on a bundled sample. Then `docs/quickstart.md` walks through the first full pack.
@@ -281,11 +289,11 @@ python cli/sciink.py demo
 ## Releases and updates · 发布与更新
 
 - `VERSION` holds the only version number. `CHANGELOG.md` records every change in Chinese and English.
-- A `vX.Y.Z` tag triggers `release.yml`, which rebuilds `sciink-skill-vX.Y.Z.zip` from `skill/sciink/` and attaches it to the release, so a download matches the tagged source.
+- A `vX.Y.Z` tag triggers `release.yml`, which rebuilds `scipop-skill-vX.Y.Z.zip` from `skill/scipop/` and attaches it to the release, so a download matches the tagged source.
 - Commit messages follow `type(scope): 中文摘要 / English summary`, with a body listing what changed and which files moved.
 - Before tagging, the maintainer runs `selftest`, `policy_check` and `package_skill --check`.
 
-版本号只写在 `VERSION`，双语改动记录在 `CHANGELOG.md`；打 `vX.Y.Z` 标签会触发 `release.yml` 重建 `sciink-skill-vX.Y.Z.zip` 并挂到 release，保证下载包与标签源码一致；commit 用「类型(scope): 中文 / English」，正文写清改了哪些文件；维护者打标签前先跑三套检查。
+版本号只写在 `VERSION`，双语改动记录在 `CHANGELOG.md`；打 `vX.Y.Z` 标签会触发 `release.yml` 重建 `scipop-skill-vX.Y.Z.zip` 并挂到 release，保证下载包与标签源码一致；commit 用「类型(scope): 中文 / English」，正文写清改了哪些文件；维护者打标签前先跑三套检查。
 
 ---
 
@@ -295,26 +303,30 @@ This README was written by an AI assistant (Doubao) from the maintainer's requir
 
 Rule texts were rewritten from an internal editorial guideline that predates this repository. Claims about other projects come from their public repositories as observed on the dates above. Anything that could not be checked against the scripts or those sources was left out rather than filled in.
 
+The tone gate deserves one sentence of its own, because it is easy to read backwards. It is there to keep the output readable, not to make it look like it was written without a model: it removes stock phrasing, stacked dashes and paragraphs that all run the same length. Every draft produced here is still AI-drafted, and this repository says so.
+
 这份 README 由 AI 助手（豆包）依据维护者提出的需求和仓库真实文件写成，再由维护者逐段核对修改。`DISCLAIMER.md`、`docs/`、`CHANGELOG.md`、发布说明，以及 `cli/`、`tools/`、工作流和技能包的大部分内容同样如此：AI 起草，人工运行、测试、修正。规则文本改自维护者早于本仓库存在的内部编辑规范；关于其他项目的数据来自其公开仓库在上文标注日期的观测。凡是无法用脚本或来源核实的说法，一律不写。
+
+「去 AI 味」这条门禁要单独说明一句：它只负责可读性，删的是套话、堆叠的破折号和长度一律的段落，不代表内容不是 AI 写的。这里产出的稿子仍然由 AI 起草，本仓库从头到尾都这么标注。
 
 ---
 
 ## Disclaimer · 免责声明
 
-SciInk is independent and unofficial. It has no affiliation with, and no authorisation, sponsorship or endorsement from, Tencent or WeChat, Xiaohongshu, ByteDance or Douyin, Bilibili, Weibo, Zhihu, any school, club, competition body or standards organisation. Platform names appear only to describe what an output is for. All trademarks belong to their owners.
+SciPop is independent and unofficial. It has no affiliation with, and no authorisation, sponsorship or endorsement from, Tencent or WeChat, Xiaohongshu, ByteDance or Douyin, Bilibili, Weibo, Zhihu, any school, club, competition body or standards organisation. Platform names appear only to describe what an output is for. All trademarks belong to their owners.
 
-The project never logs in to a platform, never holds credentials, never calls a publishing API, never scrapes and never reads platform analytics. Anything published with SciInk is the user's own content, and the user is responsible for accuracy, image consent, privacy, copyright and for following the rules of whatever platform they use.
+The project never logs in to a platform, never holds credentials, never calls a publishing API, never scrapes and never reads platform analytics. Anything published with SciPop is the user's own content, and the user is responsible for accuracy, image consent, privacy, copyright and for following the rules of whatever platform they use.
 
 Full text: [DISCLAIMER.md](DISCLAIMER.md).
 
-SciInk 是独立的非官方项目，与腾讯／微信公众号、小红书、字节跳动／抖音、哔哩哔哩、微博、知乎，以及任何学校、社团、竞赛组织或标准机构均无隶属、授权、赞助或背书关系；出现平台名称只为说明产物用途，商标归各自权利人。项目不登录平台、不保存凭据、不调用发布接口、不抓取页面、不读取平台数据。发布内容属于用户自己的内容，真实性、肖像同意、隐私、著作权与平台规则由发布者负责。完整声明见 [DISCLAIMER.md](DISCLAIMER.md)。
+SciPop 是独立的非官方项目，与腾讯／微信公众号、小红书、字节跳动／抖音、哔哩哔哩、微博、知乎，以及任何学校、社团、竞赛组织或标准机构均无隶属、授权、赞助或背书关系；出现平台名称只为说明产物用途，商标归各自权利人。项目不登录平台、不保存凭据、不调用发布接口、不抓取页面、不读取平台数据。发布内容属于用户自己的内容，真实性、肖像同意、隐私、著作权与平台规则由发布者负责。完整声明见 [DISCLAIMER.md](DISCLAIMER.md)。
 
 ---
 
 ## Credit and license · 来源与授权
 
-SciInk grew out of the publishing standard of a high-school biochemistry club, EBC · EcoBioChem Alliance at Guangzhou Foreign Language School AP&AL, written by Hu Huixin in late 2025 and used for a year of weekly posts. The public edition generalises it: no school name in the runtime, institutional strings are `{机构}` placeholders, examples cover several subjects.
+SciPop grew out of the publishing standard of a high-school biochemistry club, EBC · EcoBioChem Alliance at Guangzhou Foreign Language School AP&AL, written by Hu Huixin in late 2025 and used for a year of weekly posts. The public edition generalises it: no school name in the runtime, institutional strings are `{机构}` placeholders, examples cover several subjects.
 
-Code (`cli/`, `tools/`, `skill/sciink/scripts/`, workflows) is MIT. Text and rules (`skill/sciink/references/`, `assets/`, `docs/`, prose) are CC BY 4.0 with attribution. Details in [LICENSE](LICENSE).
+Code (`cli/`, `tools/`, `skill/scipop/scripts/`, workflows) is MIT. Text and rules (`skill/scipop/references/`, `assets/`, `docs/`, prose) are CC BY 4.0 with attribution. Details in [LICENSE](LICENSE).
 
 项目源自广州外国语学校 AP&AL 的 EBC 生化社（EcoBioChem Alliance）内部发布规范（胡慧心，2025 年末起用于每周更新一年）。公开版做了通用化：运行时不带校名，机构名用 `{机构}` 占位，示例覆盖多个学科。代码 MIT，文本与规则 CC BY 4.0，注明出处即可复用，细则见 [LICENSE](LICENSE)。

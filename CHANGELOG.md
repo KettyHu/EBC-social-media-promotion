@@ -1,17 +1,17 @@
 # Changelog
 
-Every version ships with a release asset (`sciink-skill-v<version>.zip`). Entries are bilingual so both audiences can read the history.
+Every version ships with a release asset (`scipop-skill-v<version>.zip`). Entries are bilingual so both audiences can read the history.
 
 ## [1.0.0] — 2026-11-28
 
 ### Added · 新增
 
-- **Public project edition.** The former EBC internal skill is re-framed as a science-classroom pipeline with two deliverables: a CLI (`cli/sciink.py`) and a versioned skill release asset.  
-  公开项目版：把原 EBC 内部技能重构为「科学课堂流水线」，提供两个产物——命令行入口 `cli/sciink.py`，以及按版本发布的技能 zip 附件。
+- **Public project edition.** The former EBC internal skill is re-framed as a science-classroom pipeline with two deliverables: a CLI (`cli/scipop.py`) and a versioned skill release asset.  
+  公开项目版：把原 EBC 内部技能重构为「科学课堂流水线」，提供两个产物——命令行入口 `cli/scipop.py`，以及按版本发布的技能 zip 附件。
 - **Unified CLI.** One verb set over six steps: `doctor`, `demo`, `selftest`, `lint`, `tone`, `pack`, `article`, `media`. Forwards flags to the underlying scripts and mirrors their exit codes.  
   统一命令行：`doctor / demo / selftest / lint / tone / pack / article / media` 八个动词覆盖六步流程，参数透传、退出码一致。
-- **Release packaging.** `tools/package_skill.py` builds `dist/sciink-skill-v<version>.zip` containing a single top-level `sciink/` folder, ready to drop into an agent's skills directory.  
-  发布打包：`tools/package_skill.py` 产出只含一个 `sciink/` 顶层目录的 zip，解压即可装进 agent 技能目录。
+- **Release packaging.** `tools/package_skill.py` builds `dist/scipop-skill-v<version>.zip` containing a single top-level `scipop/` folder, ready to drop into an agent's skills directory.  
+  发布打包：`tools/package_skill.py` 产出只含一个 `scipop/` 顶层目录的 zip，解压即可装进 agent 技能目录。
 - **Repository policy guard.** `tools/policy_check.py` validates skill shape (required files, frontmatter) and fails the build if feed-manipulation wording enters shipped text.  
   仓库政策检查：`policy_check.py` 校验技能结构与 frontmatter，并在任何「平台分发技巧」类措辞进入产物时让构建失败。
 - **CI and release workflows.** `ci.yml` runs both linter self-tests, the policy check, the packaging check and the demo on every push; `release.yml` rebuilds and attaches the zip on every `v*` tag.  
@@ -20,17 +20,21 @@ Every version ships with a release asset (`sciink-skill-v<version>.zip`). Entrie
   文档：快速开始、流水线契约、同类项目对照，以及一份明确标注「由 AI 生成、人工复核」的双语 README。
 - **Disclaimer.** `DISCLAIMER.md` states, in Chinese and English, that the project is independent of every platform and institution, holds no account credentials, never calls a publishing interface, offers no distribution advice, and that published content and image consent remain the user's responsibility.  
   免责声明：`DISCLAIMER.md` 中英双语写明本项目与任何平台、机构无隶属关系，不持有账号凭据、不调用发布接口、不提供分发建议，发布内容与肖像授权由用户负责。
-- **Bilingual reference set.** Every `skill/sciink/references/*.md` now opens with an English summary of what it covers, next to the existing Chinese rule text.  
+- **Bilingual reference set.** Every `skill/scipop/references/*.md` now opens with an English summary of what it covers, next to the existing Chinese rule text.  
   参考文档双语化：`references/` 下每份文件在中文规则前增加英文摘要。
 
 ### Changed · 变更
 
-- **Name.** The project is **SciInk**: a synonym-readable science prefix plus the publishing metaphor, chosen so the repository is findable in a search for science classroom content rather than only by people who already know the project.  
-  更名：项目定名 **SciInk**，科学前缀保证可被检索到，后半部分指向「写下来」这件事；不靠熟人传播也能被搜到。
+- **Name.** The project is **SciPop**: `Sci` keeps it findable in a search for science content, `Pop` keeps it short enough to say out loud. The repository was renamed twice before landing here; old links redirect.  
+  更名：项目定名 **SciPop**。`Sci` 让它在「科学内容」的搜索里能被找到，`Pop` 短到可以口头说出来。此前改过两次名，旧链接自动跳转。
+- **Scope of the tone gate stated.** Both READMEs now say plainly that the de-AI-tone layer exists for readability and is not a claim that the text was written without a model; the AI-drafting disclosure is repeated in the same section.  
+  写明去 AI 味的作用范围：README 中英两段都明确说明该门禁只为可读性，不构成「内容非 AI 生成」的声明；同节重复了 AI 起草说明。
+- **Image capability stated.** README, quickstart and the pipeline doc now separate three things that used to blur together: figures are extracted from courseware, real files are embedded into the Word article with numbered captions, and cover art is only prompted, never generated. A generated cover can be dropped into `media/` with an id and embedded like any photo.  
+  写明图片能力：把三件事分开——从课件抽图、把真实文件按 id 嵌进 Word 并自动编号图注、封面只出提示词不生成；自己生成的封面放进 `media/` 带上 id 即可像照片一样嵌入。
 
 - **Generalized for every science subject.** Club- and school-specific strings became `{机构}` placeholders; author identity accepts teacher / assistant / student-author roles; examples no longer assume biology or chemistry.  
   通用化：机构与校名改为 `{机构}` 占位；作者身份接受教师／助教／学生作者；示例不再默认生物或化学。
-- **De-branded linter output.** Rule messages, sample fixtures and tool identifiers renamed (`ebc-check-post` → `sciink-check-post`); author-identity rule widened to any teaching role.  
+- **De-branded linter output.** Rule messages, sample fixtures and tool identifiers renamed (`ebc-check-post` → `scipop-check-post`); author-identity rule widened to any teaching role.  
   门禁去品牌化：规则文案、示例稿与工具标识统一改名；作者身份规则放宽到任何教学角色。
 - **Wording cleaned.** Compliance keeps word-count red lines, declarations, author identity, image slots, tags and schedule rules; any hint of feed tactics was removed, and the policy check now enforces that.  
   措辞清理：合规侧保留字数红线、声明、作者身份、图片位、标签与排期规则；分发技巧类表述全部移除，并由政策检查长期约束。
