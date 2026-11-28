@@ -1,72 +1,47 @@
-# 更新记录 / Changelog
+# Changelog
 
-本文件按版本记录 EBC 社媒创作技能的每次改动，与 GitHub commit 一一对应。  
-Every release is recorded here and mirrored by a GitHub commit.
+Every version ships with a release asset (`beakerbeat-skill-v<version>.zip`). Entries are bilingual so both audiences can read the history.
 
-## [仓库变更 / Repo] - 2026-11-28
+## [1.0.0] — 2026-11-28
 
-- 仓库更名为 `EBC-social-media-promotion` 并转为公开 / Repository renamed to `EBC-social-media-promotion` and switched to public
-  - 旧地址 `KettyHu/ebc-social-media-writing` 由 GitHub 自动重定向，无需改动已收藏的链接。  
-    The old URL `KettyHu/ebc-social-media-writing` auto-redirects on GitHub, so saved links keep working.
-  - README 的「私有 · 禁止外传」声明改为公开协作声明；`skill/` 内容未改动。  
-    README visibility notice rewritten for public reading; `skill/` content unchanged.
+### Added · 新增
 
-## [3.1.0] - 2026-11-28
+- **Public project edition.** The former EBC internal skill is re-framed as a science-classroom pipeline with two deliverables: a CLI (`cli/beakerbeat.py`) and a versioned skill release asset.  
+  公开项目版：把原 EBC 内部技能重构为「科学课堂流水线」，提供两个产物——命令行入口 `cli/beakerbeat.py`，以及按版本发布的技能 zip 附件。
+- **Unified CLI.** One verb set over six steps: `doctor`, `demo`, `selftest`, `lint`, `tone`, `pack`, `article`, `media`. Forwards flags to the underlying scripts and mirrors their exit codes.  
+  统一命令行：`doctor / demo / selftest / lint / tone / pack / article / media` 八个动词覆盖六步流程，参数透传、退出码一致。
+- **Release packaging.** `tools/package_skill.py` builds `dist/beakerbeat-skill-v<version>.zip` containing a single top-level `beakerbeat/` folder, ready to drop into an agent's skills directory.  
+  发布打包：`tools/package_skill.py` 产出只含一个 `beakerbeat/` 顶层目录的 zip，解压即可装进 agent 技能目录。
+- **Repository policy guard.** `tools/policy_check.py` validates skill shape (required files, frontmatter) and fails the build if feed-manipulation wording enters shipped text.  
+  仓库政策检查：`policy_check.py` 校验技能结构与 frontmatter，并在任何「平台分发技巧」类措辞进入产物时让构建失败。
+- **CI and release workflows.** `ci.yml` runs both linter self-tests, the policy check, the packaging check and the demo on every push; `release.yml` rebuilds and attaches the zip on every `v*` tag.  
+  持续集成与发布：`ci.yml` 每次推送跑两套自测、政策检查、打包检查与演示；`release.yml` 在每次打 `v*` 标签时重建并挂载 zip。
+- **Docs.** `docs/quickstart.md`, `docs/pipeline.md`, `docs/comparison.md`, plus a bilingual README that states plainly that it was AI-generated and reviewed.  
+  文档：快速开始、流水线契约、同类项目对照，以及一份明确标注「由 AI 生成、人工复核」的双语 README。
 
-### 新增 / Added
+### Changed · 变更
 
-- **去 AI 味内嵌 / de-AI-tone integration**
-  - `skill/references/human-signal.md`：六层成因诊断、EBC 高危写法清单、三档改写强度、平台口径、五维准出与四项一票否决。  
-    Six-layer diagnosis, EBC-specific AI-tell catalogue, three rewrite intensities, platform register rules, a five-dimension release rubric and four veto conditions.
-  - `skill/scripts/check_tone.py`：20 条规则（T-001…T-020），查套话开场、抽象大词、假深刻、强行升华、装饰比喻、结构过匀、缺事实锚点等；只诊断不改写，支持 `--dir`、`--json`、`--strict`、`--selftest`。  
-    20 rules (T-001…T-020) for boilerplate openers, buzzwords, fake depth, forced uplift, decorative metaphor, uniform structure and thin factual anchors. Diagnose-only; supports `--dir`, `--json`, `--strict`, `--selftest`.
-- `skill/scripts/build_article_docx.py`：单篇公众号 md → 整篇文章 docx（`（图片：图注｜@id）` 嵌图、图注编号、按比例定宽、缺图拦截）。  
-  Single WeChat article markdown → one `.docx` with embedded figures, numbered captions, aspect-ratio widths and missing-media failure.
+- **Generalized for every science subject.** Club- and school-specific strings became `{机构}` placeholders; author identity accepts teacher / assistant / student-author roles; examples no longer assume biology or chemistry.  
+  通用化：机构与校名改为 `{机构}` 占位；作者身份接受教师／助教／学生作者；示例不再默认生物或化学。
+- **De-branded linter output.** Rule messages, sample fixtures and tool identifiers renamed (`ebc-check-post` → `beakerbeat-check-post`); author-identity rule widened to any teaching role.  
+  门禁去品牌化：规则文案、示例稿与工具标识统一改名；作者身份规则放宽到任何教学角色。
+- **Wording cleaned.** Compliance keeps word-count red lines, declarations, author identity, image slots, tags and schedule rules; any hint of feed tactics was removed, and the policy check now enforces that.  
+  措辞清理：合规侧保留字数红线、声明、作者身份、图片位、标签与排期规则；分发技巧类表述全部移除，并由政策检查长期约束。
 
-### 变更 / Changed
+### Fixed · 修复
 
-- `SKILL.md`：新增「去 AI 味：只改说法，不改事实」章节；生成流程插入第 6 步，原第 8 步改为「机器双检」；发布包第五块改为「合规 + 人感」双检结论；硬约束速查补平台口径。  
-  Added a de-AI-tone section, inserted it as workflow step 6, renamed the checker step to a dual gate, updated the delivery pack's fifth block, and added platform rows to the hard-limits table.
-- `references/wechat.md`、`references/xiaohongshu.md`：各补一步去 AI 味与平台专属 AI 味硬伤。  
-  Both platform workflows gained a de-AI-tone step and platform-specific AI-tell pitfalls.
-- `references/checklist.md`：新增 12 项「去 AI 味」检查表。  
-  Added a 12-item de-AI-tone checklist.
-- `references/content-pack.md`、`references/prompts.md`：自检命令与运行协议改为双检。  
-  Pack spec and prompt protocol now require both linters.
+- **`demo` exit code.** A sample that only produces warnings no longer returns `1`, so CI and first-run scripts treat "no errors" as success.  
+  演示退出码：只有 warn 的样例不再返回 `1`，CI 与首次运行脚本都以「无 error」为成功。
+- **Path handling in the CLI wrapper.** Fixed an argument-packing bug that crashed `demo` and `selftest` on Windows.  
+  命令行路径处理：修复 Windows 下 `demo` / `selftest` 的参数打包崩溃。
 
-## [3.0.0] - 2026-11-28
+## Lineage · 前身版本（EBC 内部版）
 
-### 新增 / Added
+| Version | Date | What shipped |
+|---|---|---|
+| 3.1.0 | 2026-11-28 | de-AI-tone layer: `human-signal.md` (six-layer diagnosis, three intensities, five-dimension release rubric) + `check_tone.py` (20 rules); dual-gate workflow |
+| 3.0.0 | 2026-11-28 | media pipeline: `extract_media.py` (PDF/PPTX pages, photo rotation, video frames) + inline `（图片：…｜@id）` embedding with missing-media blocking |
+| 2.1.0 | 2026-11-25 | compliance linter grew to 73 rules, `--fix`, `--report`, `--ignore`, published JSON contract |
+| 1.0.0 | 2026-11-25 | first delivery pack: seven-block Word output (article, notes, prompts, schedule, gate report) |
 
-- `skill/scripts/extract_media.py`：PDF 逐页抽图、PPTX 逐片抽图、照片 EXIF 转正与去重、视频抽 3 帧，产出 `media/` + `media_manifest.json`。  
-  Per-page PDF / per-slide PPTX extraction, EXIF rotation and dedup for photos, 3-frame video capture, emitting `media/` plus a manifest.
-- `skill/references/media-pipeline.md`：抽图 → 配位 → 嵌图流程、缺图降级规则与版权自检。  
-  Extraction → slotting → embedding pipeline, graceful missing-image fallback and copyright checks.
-
-### 变更 / Changed
-
-- `build_content_pack.py` 支持 `（图片：图注｜@素材id）` 直接嵌图、图注绑定、`--manifest` 与 `--require-media` 缺图拦截。  
-  The pack builder now resolves `(caption | @asset-id)` slots, binds captions, and fails fast with `--manifest` / `--require-media`.
-
-## [2.1.0] - 2026-11-25
-
-### 新增 / Added
-
-- `check_post.py` 扩到 73 条规则（TXT 24 · W 19 · X 18 · V 4 · COL 3）：不文明语言、化学式下标、数字单位空格、中英标点、日期格式、图片位过简、引号配对、数据口径、章节配图、封面与排期等。  
-  Expanded to 73 rules covering civility, chemical subscripts, unit spacing, punctuation, date format, thin image captions, quote pairing, data provenance, per-section images, covers and scheduling.
-- `--fix`（5 类机械替换）、`--out`、`--report`、`--ignore CODE`；自测 7 用例 28 断言。  
-  Added `--fix` (five mechanical rewrites), `--out`, `--report`, `--ignore`; selftest grew to 7 cases and 28 assertions.
-- `references/check-post-api.md`：给其他 AI / CI 的调用契约。  
-  Machine-readable contract for other agents and CI.
-
-## [1.0.0] - 2026-11-25
-
-### 新增 / Added
-
-- 第一版「课件 → Word 发布包」：`assets/pack-template.md` 七块结构、`references/content-pack.md` 规格、`scripts/build_content_pack.py`。  
-  First release of the courseware → Word pack flow: seven-part template, pack spec and builder.
-
-### 说明 / Notes
-
-- `references/prompts.md` 收录规范原文提示词逐字版（公众号 W-01 12 条、小红书 X-01 一句、附件实例）。**改动原文即失效**。  
-  Verbatim prompt originals (W-01 twelve clauses for WeChat, X-01 single line for Xiaohongshu, appendix examples). Rewriting them invalidates the guideline.
+Version 1.0.0 of this public project keeps all of the above behaviour and adds distribution, packaging and policy enforcement around it.

@@ -1,0 +1,27 @@
+name: ci
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  gates:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Linter self-tests
+        run: python cli/beakerbeat.py selftest
+
+      - name: Repository policy
+        run: python tools/policy_check.py
+
+      - name: Release asset contents
+        run: python tools/package_skill.py --check
+
+      - name: Demo on bundled sample
+        run: python cli/beakerbeat.py demo

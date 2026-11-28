@@ -1,12 +1,12 @@
-# 生成物与本地产物不入库 / keep generated artifacts out
+# Generated artifacts stay out of git / 生成物不入库
 *.docx
 *.pdf
-*.zip
+dist/
 media/
 output/
 lint.txt
 
-# Python / 系统缓存
+# Python / OS caches
 __pycache__/
 *.pyc
 .DS_Store
