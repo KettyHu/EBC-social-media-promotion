@@ -29,6 +29,10 @@ jobs:
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
-          gh release create "${GITHUB_REF_NAME}" dist/*.zip \
-            --title "BeakerBeat ${GITHUB_REF_NAME}" \
-            --notes "Skill asset rebuilt from skill/beakerbeat at ${GITHUB_REF_NAME}. Unzip and drop the beakerbeat/ folder into your agent's skills directory."
+          if gh release view "${GITHUB_REF_NAME}" > /dev/null 2>&1; then
+            gh release upload "${GITHUB_REF_NAME}" dist/*.zip --clobber
+          else
+            gh release create "${GITHUB_REF_NAME}" dist/*.zip \
+              --title "BeakerBeat ${GITHUB_REF_NAME}" \
+              --notes "Skill asset rebuilt from skill/beakerbeat at ${GITHUB_REF_NAME}. Unzip and drop the beakerbeat/ folder into your agent's skills directory."
+          fi
