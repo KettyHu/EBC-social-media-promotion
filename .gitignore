@@ -1,0 +1,13 @@
+# 生成物与本地产物不入库 / keep generated artifacts out
+*.docx
+*.pdf
+*.zip
+media/
+output/
+lint.txt
+
+# Python / 系统缓存
+__pycache__/
+*.pyc
+.DS_Store
+Thumbs.db
