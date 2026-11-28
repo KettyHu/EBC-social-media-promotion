@@ -8,6 +8,8 @@ Sync the local skill folder into this repo, commit and push to main.
 
 每次同步会自动：覆盖 skill/、git add -A、双语 commit、push origin main。
 要点：commit message 用「类型(scope): 中文 / English」；改动写清影响哪些文件。
+推送固定走 HTTP/1.1（本机 git 走 HTTP/2 时常连不上 github.com）。
+Push pins HTTP/1.1 because HTTP/2 frequently fails to connect on this machine.
 #>
 param(
     [Parameter(Mandatory = $true)][string]$Zh,
@@ -39,7 +41,7 @@ try {
     $pending | ForEach-Object { Write-Output "  $_" }
 
     git commit -m "$Type(skill): $Zh / $En"
-    git push origin main
+    git -c http.version=HTTP/1.1 push origin main
     Write-Output "已推送 / pushed to main"
 }
 finally {
