@@ -70,8 +70,9 @@ def main() -> int:
             print(f"  {n}")
         return 0
 
-    DIST.mkdir(str(args.out_dir), exist_ok=True)
-    out = Path(args.out_dir) / f"beakerbeat-skill-v{version()}.zip"
+    out_dir = Path(args.out_dir)
+    out_dir.mkdir(parents=True, exist_ok=True)
+    out = out_dir / f"beakerbeat-skill-v{version()}.zip"
     with zipfile.ZipFile(out, "w", compression=zipfile.ZIP_DEFLATED) as z:
         for f in files:
             arc = "beakerbeat/" + str(f.relative_to(SKILL)).replace("\\", "/")
