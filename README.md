@@ -11,6 +11,8 @@ SciPop takes those files and produces a checked publishing pack: one WeChat arti
 
 SciPop 用 AI 把这些文件整理成一份可核查的发布包：一篇公众号长文、二到四篇小红书笔记（含图文位与图片提示词）、排期、记录每张图出处的素材清单，以及两条规则引擎给出的结论。两个引擎都是纯标准库 Python，都返回退出码，同一份稿子永远得到同一个判定。
 
+**Site · 介绍页：** <https://kettyhu.github.io/SciPop/> — 页面上的版本号、规则条数与命令都取自仓库里的脚本。The page is a static site under `site/`, served by GitHub Pages.
+
 ```
 courseware ─┐
 photos     ─┼─► media + manifest ─► draft ─► compliance gate ─► tone gate ─► pack.docx
