@@ -261,6 +261,7 @@ SciPop/
 │   ├── quickstart.md          # clone to first pack in ten minutes
 │   ├── pipeline.md            # what each stage promises and how it fails
 │   └── comparison.md          # the longer version of the table above
+├── site/                      # the landing page served at kettyhu.github.io/SciPop
 ├── examples/demo-lesson/      # a sample article with expected verdicts
 ├── tools/
 │   ├── package_skill.py       # builds the release zip
