@@ -6,17 +6,27 @@
 <title>SciPop · 课件转公众号 / 课件转小红书｜科学课堂内容引擎</title>
 <meta name="description" content="SciPop 把一节科学课的课件、实验照片、课堂录像和教研会议记录，变成一份能核查的发布包：公众号长文、2–4 篇小红书笔记、图片提示词、排期、素材清单，外加两条规则引擎的判定。支持生物、化学、物理、地理、天文、工程等任意科学学科。">
 <meta name="keywords" content="课件转公众号,课件转小红书,科学课公众号,课堂照片配图,教研记录转推文,科学课堂内容引擎,Science classroom content, courseware to WeChat, courseware to Xiaohongshu, SciPop">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta name="author" content="Ketty Hu">
 <link rel="canonical" href="https://kettyhu.github.io/SciPop/">
+<link rel="alternate" hreflang="zh-CN" href="https://kettyhu.github.io/SciPop/">
+<link rel="alternate" hreflang="en" href="https://kettyhu.github.io/SciPop/">
+<link rel="alternate" hreflang="x-default" href="https://kettyhu.github.io/SciPop/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="SciPop">
 <meta property="og:title" content="SciPop · 把一节科学课，写成能发的稿子">
 <meta property="og:description" content="课件、照片、录像、会议纪要 → 公众号长文 + 小红书笔记包 + 图片提示词 + 排期 + 双门禁判定。适用于任意科学学科。">
 <meta property="og:url" content="https://kettyhu.github.io/SciPop/">
+<meta property="og:image" content="https://kettyhu.github.io/SciPop/assets/og-cover.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="SciPop — 把一节科学课，写成能发的稿子。">
 <meta property="og:locale" content="zh_CN">
 <meta property="og:locale:alternate" content="en_US">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="SciPop · science class to publishable pack">
 <meta name="twitter:description" content="Courseware, lab photos, class video and meeting notes become a checked WeChat article and Xiaohongshu notes, with two rule engines behind them.">
+<meta name="twitter:image" content="https://kettyhu.github.io/SciPop/assets/og-cover.png">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="assets/style.css">
 <script type="application/ld+json">
@@ -115,6 +125,9 @@
       <div class="cta-row">
         <a class="btn btn-solid" href="https://github.com/KettyHu/SciPop/releases/latest">下载技能包</a>
         <a class="btn btn-ghost" href="#start">看命令怎么跑</a>
+      </div>
+      <div class="subjects" aria-label="适用学科">
+        <span>生物 BIO</span><span>化学 CHEM</span><span>物理 PHYS</span><span>地理 GEO</span><span>天文 ASTRO</span><span>工程 ENG</span>
       </div>
       <p class="hero-note">技能包解压得到单一 <code>scipop/</code> 目录，丢进 AI 的技能目录即可；命令行版只需要 Python 3.9 以上，不装第三方包也能过两条门禁。</p>
     </div>
@@ -316,6 +329,7 @@ python cli/scipop.py selftest</code>
       <h2>几个常被问到的</h2>
       <p class="sub">The questions that come up before anyone runs a command.</p>
     </div>
+    <div class="faq-wrap">
     <details>
       <summary>它会自己编实验数据吗？</summary>
       <p>不会。浓度、温度、产率、成功率、引语都必须来自课件或任课教师，缺的数字写成空缺，不估算。实验总结那一栏固定留空。</p>
@@ -336,6 +350,7 @@ python cli/scipop.py selftest</code>
       <summary>它会不会也把我的稿子写得像 AI？</summary>
       <p>人感门禁抓的就是这个：套话开场、抽象大词、段落一样长、结尾强行升华。它只诊断，改不改由你决定；改两轮为上限，删掉的东西会在报告里写清楚。</p>
     </details>
+    </div>
   </div>
 </section>
 
