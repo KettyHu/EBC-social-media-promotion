@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>SciPop · 课件转公众号 / 课件转小红书｜科学课堂内容引擎</title>
-<meta name="description" content="SciPop 把一节科学课的课件、实验照片、课堂录像和教研会议记录，变成一份能核查的发布包：公众号长文、2–4 篇小红书笔记、图片提示词、排期、素材清单，外加两条规则引擎的判定。支持生物、化学、物理、地理、天文、工程等任意科学学科。">
+<meta name="description" content="SciPop 是高中生胡慧心（KettyHu，广州外校 AP&AL EBC 生化社社长）做的开源工具：把一节科学课的课件、实验照片、课堂录像和教研纪要，整理成公众号长文、2–4 篇小红书笔记和一份带图注的 Word。生物、化学、物理、地理、天文、工程都能用。">
 <meta name="keywords" content="课件转公众号,课件转小红书,科学课公众号,课堂照片配图,教研记录转推文,科学课堂内容引擎,Science classroom content, courseware to WeChat, courseware to Xiaohongshu, SciPop">
 <meta name="robots" content="index,follow,max-image-preview:large">
 <meta name="author" content="Ketty Hu">
@@ -14,8 +14,8 @@
 <link rel="alternate" hreflang="x-default" href="https://kettyhu.github.io/SciPop/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="SciPop">
-<meta property="og:title" content="SciPop · 把一节科学课，写成能发的稿子">
-<meta property="og:description" content="课件、照片、录像、会议纪要 → 公众号长文 + 小红书笔记包 + 图片提示词 + 排期 + 双门禁判定。适用于任意科学学科。">
+<meta property="og:title" content="SciPop · 一节课上完，稿子也该有了">
+<meta property="og:description" content="高中生的开源项目。课件、照片、录像、会议纪要 → 公众号长文 + 小红书笔记 + 带图注的 Word，73 条合规与 20 条语气检查。">
 <meta property="og:url" content="https://kettyhu.github.io/SciPop/">
 <meta property="og:image" content="https://kettyhu.github.io/SciPop/assets/og-cover.png">
 <meta property="og:image:width" content="1200">
@@ -25,7 +25,7 @@
 <meta property="og:locale:alternate" content="en_US">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="SciPop · science class to publishable pack">
-<meta name="twitter:description" content="Courseware, lab photos, class video and meeting notes become a checked WeChat article and Xiaohongshu notes, with two rule engines behind them.">
+<meta name="twitter:description" content="Courseware, lab photos, class video and meeting notes become a checked WeChat article and Xiaohongshu notes.">
 <meta name="twitter:image" content="https://kettyhu.github.io/SciPop/assets/og-cover.png">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="assets/style.css">
@@ -39,7 +39,7 @@
       "url": "https://kettyhu.github.io/SciPop/",
       "name": "SciPop",
       "alternateName": "SciPop 科学课堂内容引擎",
-      "inLanguage": ["zh-CN", "en"],
+      "inLanguage": ["zh-CN"],
       "description": "Turn one science class into a checked publishing pack: a WeChat article, Xiaohongshu notes, image prompts, a schedule and a manifest."
     },
     {
@@ -52,39 +52,17 @@
       "softwareVersion": "1.0.0",
       "license": "https://github.com/KettyHu/SciPop/blob/main/LICENSE",
       "inLanguage": ["zh-CN", "en"],
+      "author": {"@type": "Person", "name": "胡慧心", "alternateName": "KettyHu", "affiliation": {"@type": "Organization", "name": "广州外国语学校 AP&AL"}},
       "description": "A pipeline that turns courseware, lab photos, class video and teaching-research notes into a WeChat article and 2–4 Xiaohongshu notes, with a 73-rule compliance gate and a 20-rule tone gate.",
-      "featureList": [
-        "Extract figures from PDF/PPTX with page-level IDs",
-        "Embed real photos and frames into a Word article with numbered captions",
-        "73 compliance rules with stable codes and exit codes",
-        "20 tone rules that diagnose without rewriting",
-        "Any science subject; institution names are placeholders"
-      ],
       "offers": { "@type": "Offer", "price": "0", "priceCurrency": "CNY" }
     },
     {
       "@type": "FAQPage",
       "mainEntity": [
-        {
-          "@type": "Question",
-          "name": "SciPop 会自己编实验数据吗？",
-          "acceptedAnswer": {"@type": "Answer", "text": "不会。浓度、温度、产率、成功率、引语都必须来自课件或任课教师；缺的数字写成空缺，不估算。实验总结一栏固定留空，由真正上过这节课的人填。"}
-        },
-        {
-          "@type": "Question",
-          "name": "它能生成图片吗？",
-          "acceptedAnswer": {"@type": "Answer", "text": "不能。它从课件抽图、校正照片、抽视频帧，把真实文件按 id 嵌进 Word 并自动编号图注；封面只给拍摄与生成提示词。自己用别的工具做的图放进 media/ 带上 id，一样能嵌。"}
-        },
-        {
-          "@type": "Question",
-          "name": "和公众号、小红书官方有关系吗？",
-          "acceptedAnswer": {"@type": "Answer", "text": "没有。SciPop 是个人维护的独立开源项目，不登录任何平台、不保存凭据、不调用发布接口、不抓取数据，也不提供任何分发技巧。"}
-        },
-        {
-          "@type": "Question",
-          "name": "只适用于生物课吗？",
-          "acceptedAnswer": {"@type": "Answer", "text": "不是。规则按「一节课的形状」写成，生物、化学、物理、地理、天文、工程与科创社团的材料走同一套 73 条检查；没有湿实验的课同样能过。"}
-        }
+        {"@type": "Question", "name": "SciPop 会自己编实验数据吗？", "acceptedAnswer": {"@type": "Answer", "text": "不会。浓度、温度、产率、成功率、引语都要来自课件或任课教师，缺的数字留空。实验总结一栏固定留空，由真正上过这节课的人填。"}},
+        {"@type": "Question", "name": "它能生成图片吗？", "acceptedAnswer": {"@type": "Answer", "text": "不能。它从课件抽图、校正照片、抽视频帧，把真实文件按 id 嵌进 Word 并自动编号图注；封面只给拍摄和生成提示词。"}},
+        {"@type": "Question", "name": "和公众号、小红书官方有关系吗？", "acceptedAnswer": {"@type": "Answer", "text": "没有。SciPop 是个人维护的开源项目，不登录任何平台，不保存凭据，不调用发布接口，也不给分发建议。"}},
+        {"@type": "Question", "name": "只适用于生物课吗？", "acceptedAnswer": {"@type": "Answer", "text": "不是。规则按一节课的形状写成，生物、化学、物理、地理、天文、工程与科创社团的材料走同一套 73 条检查。"}}
       ]
     }
   ]
@@ -103,11 +81,12 @@
       <span class="brand-word">SciPop</span>
     </a>
     <nav class="nav" aria-label="页面导航">
-      <a href="#what">它做什么</a>
+      <a href="#origin">来由</a>
       <a href="#pipeline">流程</a>
-      <a href="#gates">两条门禁</a>
-      <a href="#science">科学在哪</a>
-      <a href="#start">装起来</a>
+      <a href="#gates">检查</a>
+      <a href="#science">科学</a>
+      <a href="#maker">谁做的</a>
+      <a href="#projects">三个项目</a>
       <a class="nav-repo" href="https://github.com/KettyHu/SciPop" rel="noopener">GitHub ↗</a>
     </nav>
   </div>
@@ -118,29 +97,29 @@
 <section class="hero">
   <div class="wrap hero-grid">
     <div class="hero-copy">
-      <p class="eyebrow">SCIENCE CLASS → PUBLISHED PACK</p>
-      <h1>把一节科学课，<br>写成能发的稿子。</h1>
-      <p class="lede">课件、实验照片、课堂录像、教研纪要交进去，出来的是一份能核查的 Word 发布包：公众号长文、二到四篇小红书笔记、图片提示词、排期、素材清单，以及两条规则引擎的判定。</p>
-      <p class="lede en">One science class in. A checked pack out: one WeChat article, two to four Xiaohongshu notes, image prompts, a schedule, a manifest, and two machine verdicts.</p>
+      <p class="eyebrow">OPEN SOURCE · 高中生的项目 · 2026</p>
+      <h1>一节课上完，<br>稿子也该有了。</h1>
+      <p class="lede">SciPop 拿一节科学课的课件、实验照片、课堂录像和教研纪要，做出公众号长文、二到四篇小红书笔记、图片提示词和排期，再加一份带图注的 Word。生物到工程，走同一套流程。</p>
+      <p class="byline">胡慧心 <span>KettyHu</span> · 广州外校 AP&amp;AL EBC 生化社社长</p>
       <div class="cta-row">
         <a class="btn btn-solid" href="https://github.com/KettyHu/SciPop/releases/latest">下载技能包</a>
-        <a class="btn btn-ghost" href="#start">看命令怎么跑</a>
+        <a class="btn btn-ghost" href="#pipeline">先看它怎么跑</a>
       </div>
       <div class="subjects" aria-label="适用学科">
-        <span>生物 BIO</span><span>化学 CHEM</span><span>物理 PHYS</span><span>地理 GEO</span><span>天文 ASTRO</span><span>工程 ENG</span>
+        <span>生物</span><span>化学</span><span>物理</span><span>地理</span><span>天文</span><span>工程</span>
       </div>
-      <p class="hero-note">技能包解压得到单一 <code>scipop/</code> 目录，丢进 AI 的技能目录即可；命令行版只需要 Python 3.9 以上，不装第三方包也能过两条门禁。</p>
+      <p class="hero-note">技能包解压是一个 <code>scipop/</code> 文件夹；命令行版只用 Python 标准库就能跑两条检查。</p>
     </div>
 
     <div class="hero-panel" aria-label="命令行示例">
-      <div class="panel-bar"><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="panel-title">terminal · week-12</span></div>
+      <div class="panel-bar"><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="panel-title">示例输出 · 一节课</span></div>
 <pre class="term"><span class="p">$</span> python cli/scipop.py media --course slides.pdf \
     --photos ./class-photos --out ./media
 <span class="ok">media/ p001-1.png … ph-08.jpg … 41 files</span>
 <span class="p">$</span> python cli/scipop.py lint -p wechat -f article.md
 <span class="warn">结论 WARN（error 0 / warn 2 / info 1）</span>
 <span class="p">$</span> python cli/scipop.py tone -p wechat -f article.md
-<span class="warn">人感分 96/100 · 模板句密度 0.4/100 字</span>
+<span class="warn">人感分 96 / 100 · 模板句 0.4 每百字</span>
 <span class="p">$</span> python cli/scipop.py pack -f pack.md -o pack-w12.docx \
     --manifest media/media_manifest.json --require-media
 <span class="ok">images 9/9 · missing 0 · pack-w12.docx</span></pre>
@@ -148,22 +127,24 @@
   </div>
 </section>
 
-<section id="what" class="section">
+<section id="origin" class="section">
   <div class="wrap">
     <div class="sec-head">
       <p class="num">01</p>
-      <h2>它替老师省掉的，不是「写字」</h2>
-      <p class="sub">The hard part was never typing. It is deciding which of the 60 photos belongs under which paragraph.</p>
+      <h2>这东西是从周更的麻烦里长出来的</h2>
+      <p class="sub">写稿本身不慢，找图慢。</p>
     </div>
     <div class="two-col">
       <div>
-        <p>一节 40 页的课件配 60 张手机照片，写文章的人要在两种工作之间来回切：一边想这节课讲了什么，一边想第 17 张照片该放在哪个小标题下。写完还得查字数红线、补声明、核化学式下标，最后一版往往拖到第二周。</p>
-        <p>SciPop 把这些动作拆成可以单独跑的步骤。抽图有脚本，配位有固定语法，合规和人感各有自己的检查器，出 Word 由构建器负责。每一步都给退出码，所以同一份稿子今天跑、下周跑，结论一样。</p>
+        <p>社团每周要发一篇公众号、两三条小红书。以前最耗时间的是配图：四十页课件、六十张手机照片，得一张张翻，想第 17 张该放在哪个小标题下面。文章写完还要数字数、补声明、把 <code>H2O</code> 改成下标，一版拖到第二周。</p>
+        <p>我把这些活拆成脚本。抽图归抽图，写图位有固定写法，合规和语气各有一个检查器，Word 交给构建器拼。每一步都给退出码，这周跑和下周跑结论一样。</p>
+        <p>留下的那部分还是人写。哪里讲快了、哪个组没做出来、下次要不要换浓度，脚本不知道。模板里实验总结那栏一直是空的。</p>
       </div>
       <ul class="plain-list">
-        <li><b>不是提示词合集</b><span>仓库里没有一个「万能 prompt」，只有五个脚本和一份模板。</span></li>
-        <li><b>不是排版美化器</b><span>它管结构、图位、声明、字数，不管颜色和字体。</span></li>
-        <li><b>不碰发布</b><span>发布永远在你自己的账号里手动完成，项目没有发布接口。</span></li>
+        <li><b>抽图</b><span>PDF/PPTX 每页出图，照片旋正去重复，视频抽帧。</span></li>
+        <li><b>配位</b><span>写 <code>（图片：图注｜@p001-1）</code>，出稿时换成文件并编号。</span></li>
+        <li><b>检查</b><span>73 条合规、20 条语气，各自返回退出码。</span></li>
+        <li><b>出包</b><span>Word 加一份 manifest，记着每张图从哪来。</span></li>
       </ul>
     </div>
   </div>
@@ -173,34 +154,34 @@
   <div class="wrap">
     <div class="sec-head">
       <p class="num">02</p>
-      <h2>五步，跑完一节课</h2>
-      <p class="sub">Five steps. Every id in the draft can be traced back to a page or a file.</p>
+      <h2>一次运行，五个动作</h2>
+      <p class="sub">每一步都能单独跑，出错就停在那一步。</p>
     </div>
     <ol class="steps">
       <li>
         <p class="step-no">01</p>
         <h3>抽素材</h3>
-        <p>PDF/PPTX 逐页出图（<code>p001-1</code>），照片按 EXIF 旋正、去近似重复（<code>ph-03</code>），视频抽帧（<code>vd-01f1</code>）。产出一张 <code>media_manifest.json</code>。</p>
+        <p>PDF/PPTX 逐页出图（<code>p001-1</code>），照片按 EXIF 旋正、去掉近似重复（<code>ph-03</code>），视频抽帧（<code>vd-01f1</code>）。最后生成 <code>media_manifest.json</code>。</p>
       </li>
       <li>
         <p class="step-no">02</p>
         <h3>写源稿</h3>
-        <p>照七块模板填：封面、公众号、笔记包、图片提示词、排期、门禁报告、素材附录。想嵌图就写 <code>（图片：图注｜@p001-1）</code>。</p>
+        <p>照七块模板填：封面、公众号、笔记包、图片提示词、排期、检查报告、素材附录。想放图就写 <code>（图片：图注｜@p001-1）</code>。</p>
       </li>
       <li>
         <p class="step-no">03</p>
         <h3>过合规</h3>
-        <p>73 条规则，退出码 0/1/2。<code>--fix</code> 只修机械错误：下标、<code>mL</code>、中文标点、图片括号，不动你的句子。</p>
+        <p>73 条规则，退出码 0/1/2。<code>--fix</code> 只修机械错误：下标、<code>mL</code> 的空格、中文标点、图片括号。句子不动。</p>
       </li>
       <li>
         <p class="step-no">04</p>
-        <h3>过一遍人感</h3>
-        <p>20 条规则只诊断不改写，给 0–100 的人感分。改写发生在合规之后，因为改写最容易删掉声明和图片位。</p>
+        <h3>过语气</h3>
+        <p>20 条规则，给出 0–100 的人感分和问题位置，不改写。改写放在合规之后，因为改写最容易把声明和图片位删掉。</p>
       </li>
       <li>
         <p class="step-no">05</p>
         <h3>出 Word</h3>
-        <p>带 manifest 构建，<code>@id</code> 查不到文件就直接失败，不产出带洞的交付包。图注自动编号 <code>图 1｜…</code>。</p>
+        <p>带 manifest 构建。<code>@id</code> 找不到文件就失败，不出带洞的包。图注自动编号 <code>图 1｜…</code>。</p>
       </li>
     </ol>
   </div>
@@ -210,26 +191,26 @@
   <div class="wrap">
     <div class="sec-head">
       <p class="num">03</p>
-      <h2>两条门禁，各有各的脾气</h2>
-      <p class="sub">Two engines. One decides whether it can go out, the other whether it reads like a person wrote it.</p>
+      <h2>两条检查，各管一件事</h2>
+      <p class="sub">一条决定能不能发，一条决定读起来像不像人写的。</p>
     </div>
     <div class="gate-grid">
       <article class="gate">
         <header><span class="tag">GATE 1</span><h3>合规</h3><p class="en">check_post.py · 73 rules</p></header>
-        <p>字数红线、三类声明、作者身份、图片位密度、化学式下标与单位空格、标点配对、排期撞车、标签重复、目标格式的编辑上限。有 <code>error</code> 就不能按原样发。</p>
+        <p>字数红线、三类声明、作者身份、图片位密度、化学式下标、单位空格、标点配对、排期撞车、标签重复、目标格式的编辑上限。有 <code>error</code> 就不能原样发。</p>
 <pre class="term small"><span class="dim">合规 · wechat · article.md</span>
 2297 字 / 6 段 / 图片位 9 / 声明 3 类
 <span class="ok">结论 PASS（error 0 / warn 2 / info 1）</span></pre>
       </article>
       <article class="gate">
-        <header><span class="tag">GATE 2</span><h3>人感</h3><p class="en">check_tone.py · 20 rules</p></header>
-        <p>抓套话开场、抽象大词、假深刻、强行升华、段落长度过于均匀、通篇没有事实锚点。只诊断，不改写。老师真会用的设问句不算模板。</p>
-<pre class="term small"><span class="dim">人感 · wechat · article.md</span>
-人感分 96/100 · 模板句密度 0.4/100 字
+        <header><span class="tag">GATE 2</span><h3>语气</h3><p class="en">check_tone.py · 20 rules</p></header>
+        <p>抓套话开场、抽象大词、假深刻、强行升华、段落一样长、通篇没有一个具体事实。只诊断，改不改你定。老师真会用的设问句不算模板。</p>
+<pre class="term small"><span class="dim">语气 · wechat · article.md</span>
+人感分 96 / 100 · 模板句 0.4 / 100 字
 <span class="warn">结论 WARN（T-015 全篇无第一人称）</span></pre>
       </article>
     </div>
-    <p class="gate-note">「去 AI 味」这条门禁容易被读反。它只为可读性：删套话、删堆叠的破折号、删长度一律的段落。它不代表内容不是 AI 写的，本项目的 README、文档和大部分代码都明确标注由 AI 起草、人工核对。</p>
+    <p class="gate-note">「去 AI 味」这条要说明白：它冲着可读性去，删套话、删堆在一起的破折号、删一样长的段落。它不能证明内容不是 AI 写的。这个仓库的 README、文档和大半代码都标了 AI 起草、人工核对。</p>
   </div>
 </section>
 
@@ -237,33 +218,33 @@
   <div class="wrap">
     <div class="sec-head">
       <p class="num">04</p>
-      <h2>科学这件事，写在规则里，不写在标语上</h2>
-      <p class="sub">Six details that only make sense if the thing being written is a science lesson.</p>
+      <h2>科学的部分，在规则里</h2>
+      <p class="sub">六件只有科学课才会遇到的事。</p>
     </div>
     <div class="feature-grid">
       <article class="feature">
         <h3>页号就是图号</h3>
-        <p>每张图带来源 ID，<code>p001-1</code> 是第 1 页第 1 张，<code>vd-01f1</code> 是第 1 段视频第 1 帧。三个月后有人问「这张机理图哪来的」，答案是一页课件，不是「大概是我拍的」。</p>
+        <p><code>p001-1</code> 是第 1 页第 1 张，<code>vd-01f1</code> 是第 1 段视频第 1 帧。学期末有人问这张机理图哪来的，答案能指到某一页课件。</p>
       </article>
       <article class="feature">
-        <h3>化学式和单位，是检查项</h3>
-        <p><code>H2O</code> 要下标、<code>25mL</code> 要空格、中英标点不混用，这些都在 73 条里，不在「注意细节」四个字里。<code>--fix</code> 能机械改掉的，就不该让人改第三遍。</p>
+        <h3>化学式、单位要过关</h3>
+        <p><code>H2O</code> 要下标，<code>25mL</code> 要空格，中英标点不能混。这些在 73 条里，不靠一句「注意细节」。<code>--fix</code> 能改的，就不该让人改第三遍。</p>
       </article>
       <article class="feature">
-        <h3>实验总结固定留空</h3>
-        <p>模板里那一栏是空的，带占位符。模型没上过这节课，因此不写「同学们收获很大」。真正做过实验的人填失败原因、合理推论和下次怎么改。</p>
+        <h3>实验总结留空</h3>
+        <p>模板那栏是占位符。模型没上过这节课，所以不写「同学们收获很大」。填的是失败原因、推论和下次怎么改，只有做过的人写得出来。</p>
       </article>
       <article class="feature">
-        <h3>失败也是内容</h3>
-        <p>两次没做出来的滴定、染歪的切片、读数飘移的电压表，都是可写的段落。结构上「操作过程」和「结果」是两个独立位置，失败不会把整篇文章变成一句「本次实验圆满结束」。</p>
+        <h3>失败的那次也留着</h3>
+        <p>两次没做出来的滴定、染歪的切片、读数在飘的电压表，都能写。操作过程和结果是两个位置，失败不会被一句「本次实验圆满结束」盖过去。</p>
       </article>
       <article class="feature">
-        <h3>会议纪要变成记录块</h3>
-        <p>每周四开教研会却不留纪要的科组，学期末拿不出可查的东西。把纪要整理成「做了什么 / 哪里没做好 / 下次怎么改」，是这份工具顺手做掉的第二件事。</p>
+        <h3>教研纪要变成记录</h3>
+        <p>每周四开教研会，学期末要拿得出东西。纪要整理成「做了什么 / 哪里没做好 / 下次怎么改」，顺手就做了第二件事。</p>
       </article>
       <article class="feature">
-        <h3>学科不设门槛</h3>
-        <p>生物、化学、物理、地理、天文、环境、医学、工程与科创社团的材料走同一套规则。没有湿实验的课（物理误差分析、野外调查）同样能过，因为规则只问「这节课发生了什么」。</p>
+        <h3>学科不挑</h3>
+        <p>生物、化学、物理、地理、天文、环境、医学、工程和科创社团的材料走同一套。没有湿实验的课，比如误差分析、野外调查，也能过，规则只问这节课发生了什么。</p>
       </article>
     </div>
   </div>
@@ -274,7 +255,7 @@
     <div class="sec-head">
       <p class="num">05</p>
       <h2>和现成工具比，差在哪</h2>
-      <p class="sub">Star counts observed on 2026-11-28. They describe scale, not quality.</p>
+      <p class="sub">star 数是 2026-11-28 在 GitHub 上看到的，只说明体量。</p>
     </div>
     <div class="table-wrap">
       <table>
@@ -282,14 +263,14 @@
           <tr><th>类型</th><th>代表项目</th><th>擅长</th><th>留给你的</th></tr>
         </thead>
         <tbody>
-          <tr><td>一句话生成</td><td>RedInk ≈5.7k★<br>Video_note_generator ≈1.8k★</td><td>快、画面好看</td><td>科学事实对不对、声明有没有、半年后图从哪来</td></tr>
-          <tr><td>文档转换</td><td>ppt-master ≈80k★</td><td>版式还原</td><td>它产出幻灯片，不是可发布的文字</td></tr>
-          <tr><td>技能合集</td><td>agency-agents 等</td><td>广度</td><td>没有一条垂直方向被从头做到尾</td></tr>
-          <tr class="self"><td>SciPop</td><td>本仓库</td><td>一节课为单位、双引擎、可归档</td><td>图像生成与发布，仍然要你自己来</td></tr>
+          <tr><td>一句话生成</td><td>RedInk ≈5.7k★<br>Video_note_generator ≈1.8k★</td><td>快，画面好看</td><td>科学事实对不对、声明有没有、半年后图从哪来</td></tr>
+          <tr><td>文档转换</td><td>ppt-master ≈80k★</td><td>版式还原</td><td>它产出幻灯片，不是能发的文字</td></tr>
+          <tr><td>技能合集</td><td>agency-agents 等</td><td>范围广</td><td>没有一条垂直方向被从头做到尾</td></tr>
+          <tr class="self"><td>SciPop</td><td>本仓库</td><td>一节课为单位、双检查、可归档</td><td>图像生成和发布，仍然要你自己来</td></tr>
         </tbody>
       </table>
     </div>
-    <p class="fine">它不生成图片，不发布，不谈触达。三件都写进 README 的短板清单，也在 <a href="https://github.com/KettyHu/SciPop/blob/main/DISCLAIMER.md" rel="noopener">DISCLAIMER.md</a> 里再说一遍。</p>
+    <p class="fine">不生成图片，不发布，不谈触达。三条都写在 README 的短板清单里，<a href="https://github.com/KettyHu/SciPop/blob/main/DISCLAIMER.md" rel="noopener">DISCLAIMER.md</a> 里再说了一遍。</p>
   </div>
 </section>
 
@@ -298,13 +279,13 @@
     <div class="sec-head">
       <p class="num">06</p>
       <h2>装起来，两条路</h2>
-      <p class="sub">No install, no API key, no pip for the gates.</p>
+      <p class="sub">两条检查不装第三方包也能跑。</p>
     </div>
     <div class="install-grid">
       <div class="install">
         <h3>A · 当 AI 技能用</h3>
-        <p>到 Releases 下载 <code>scipop-skill-v1.0.0.zip</code>，解压得到一个 <code>scipop/</code> 目录，整个放进技能目录。之后直接说人话：</p>
-        <p class="quote">「这是这节课的课件和照片，出一份公众号＋小红书的发布包。」</p>
+        <p>到 Releases 下载 <code>scipop-skill-v1.0.0.zip</code>，解压得到一个 <code>scipop/</code> 目录，整个放进技能目录。之后直接说人话。</p>
+        <p class="quote">「这是这节课的课件和照片，出一份公众号加小红书的发布包。」</p>
         <a class="btn btn-solid small" href="https://github.com/KettyHu/SciPop/releases/latest">去下载</a>
       </div>
       <div class="install">
@@ -316,40 +297,88 @@ python cli/scipop.py doctor
 python cli/scipop.py selftest</code>
           <button class="copy" data-target="cmd1" type="button">复制</button>
         </div>
-        <p><code>doctor</code> 报 Python 版本、技能目录和可选依赖；<code>selftest</code> 必须以 <code>all green</code> 结束。之后按 <a href="https://github.com/KettyHu/SciPop/blob/main/docs/quickstart.md" rel="noopener">quickstart</a> 走第一份包。</p>
+        <p><code>doctor</code> 报 Python 版本、技能目录和可选依赖。<code>selftest</code> 要以 <code>all green</code> 结束。之后按 <a href="https://github.com/KettyHu/SciPop/blob/main/docs/quickstart.md" rel="noopener">quickstart</a> 走第一份包。</p>
       </div>
     </div>
   </div>
 </section>
 
-<section id="faq" class="section">
-  <div class="wrap narrow">
+<section id="maker" class="section">
+  <div class="wrap">
     <div class="sec-head">
       <p class="num">07</p>
-      <h2>几个常被问到的</h2>
-      <p class="sub">The questions that come up before anyone runs a command.</p>
+      <h2>做这个的人</h2>
+      <p class="sub">GitHub 上叫 KettyHu。</p>
     </div>
-    <div class="faq-wrap">
-    <details>
-      <summary>它会自己编实验数据吗？</summary>
-      <p>不会。浓度、温度、产率、成功率、引语都必须来自课件或任课教师，缺的数字写成空缺，不估算。实验总结那一栏固定留空。</p>
-    </details>
-    <details>
-      <summary>能生成图片吗？公众号里的图怎么出来？</summary>
-      <p>不生成。它从课件抽图、校正照片、抽视频帧，再把你写进稿件里的 <code>@id</code> 换成真实文件，居中、限制栏宽、图注自动编号 <code>图 1｜…</code>，导进编辑器就是图文排好版的样子。封面只给拍摄和生成提示词；你自己做的图放进 <code>media/</code> 带上 id，一样能嵌。</p>
-    </details>
-    <details>
-      <summary>和公众号、小红书官方有关系吗？</summary>
-      <p>没有。这是个人维护的独立开源项目，不登录平台、不存凭据、不调用发布接口、不抓取页面、不读平台数据，也不给任何分发建议。平台名称只用来说明产物用途。</p>
-    </details>
-    <details>
-      <summary>只适用于生物课吗？</summary>
-      <p>不是。规则按「一节课的形状」写成，生物、化学、物理、地理、天文、工程与科创社团的材料走同一套检查。没有湿实验的课一样能过。</p>
-    </details>
-    <details>
-      <summary>它会不会也把我的稿子写得像 AI？</summary>
-      <p>人感门禁抓的就是这个：套话开场、抽象大词、段落一样长、结尾强行升华。它只诊断，改不改由你决定；改两轮为上限，删掉的东西会在报告里写清楚。</p>
-    </details>
+    <div class="maker-grid">
+      <div class="maker-text">
+        <p>我是胡慧心，广州外国语学校 AP&amp;AL 的 EBC 生化社社长，喜欢生物。GitHub 账号是 <a href="https://github.com/KettyHu" rel="noopener">KettyHu</a>，这个项目也放在那里。</p>
+        <p>规则不是坐在这里想出来的。社团每周发公众号和笔记，字数红线、声明、八种标题、抽图配位这些事跑了一整年，才慢慢固定成现在这 73 条加 20 条。</p>
+        <p>代码和文档有 AI 帮忙写。哪部分由 AI 起草、哪些数字是人工核过，README 和页脚都写清楚了。</p>
+      </div>
+      <ul class="maker-facts">
+        <li><b>胡慧心 / KettyHu</b><span>项目作者，GitHub 账号 KettyHu</span></li>
+        <li><b>广州外校 AP&amp;AL</b><span>EBC 生化社（EcoBioChem Alliance）社长</span></li>
+        <li><b>生物爱好者</b><span>平时看论文、做实验，也写科普</span></li>
+        <li><b>2026</b><span>第一次把社团流程做成公开仓库</span></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section id="accounts" class="section section-tint">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="num">08</p>
+      <h2>社团的号，每周都在更</h2>
+      <p class="sub">四个平台，同一个名字。</p>
+    </div>
+    <div class="accounts-grid">
+      <figure class="accounts-figure">
+        <img src="assets/ebc-accounts.jpg" alt="EBC 生化社全平台账号：小红书、微信公众号、B 站、抖音，以及两张关注二维码" loading="lazy">
+        <figcaption>社团的全平台账号和两张二维码，图里是小红书、公众号、B 站和抖音。</figcaption>
+      </figure>
+      <div class="accounts-text">
+        <p>公众号发长文，一次讲完一个实验的前因后果。小红书发短的，两三条拆一节，配课堂照片。B 站和抖音放视频片段。</p>
+        <p>名字都叫「广州外国语EBC社团」或「EcoBioChem Alliance」，扫码能直接找到。</p>
+        <ul class="acct-list">
+          <li><span>小红书</span>广州外国语EBC社团</li>
+          <li><span>公众号</span>EcoBioChem Alliance</li>
+          <li><span>B 站</span>广州外国语EBC社团</li>
+          <li><span>抖音</span>EcoBioChem Alliance</li>
+        </ul>
+        <p class="slogan">「实验不止，热爱不息」<br>「化学与生命共舞，环境与未来同行」</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="projects" class="section section-dark">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="num">09</p>
+      <h2>三个东西，一条线</h2>
+      <p class="sub">社团做内容，SciPop 管流程，ANSAPRA 管读论文。</p>
+    </div>
+    <div class="project-grid">
+      <a class="project" href="./ebc/">
+        <p class="p-kicker">01 · 社团</p>
+        <h3>EBC 生化社</h3>
+        <p>广州外校 AP&amp;AL 的生化社团。每周做实验、留记录，把课堂上真实发生的事发出来。</p>
+        <span class="p-link">进社团页 →</span>
+      </a>
+      <a class="project" href="./ansapra/">
+        <p class="p-kicker">02 · 论文</p>
+        <h3>ANSAPRA</h3>
+        <p>给高中生用的自然科学论文阅读工具。传一份 PDF，左边原文，右边逐段解读。</p>
+        <span class="p-link">进项目页 →</span>
+      </a>
+      <div class="project project-current">
+        <p class="p-kicker">03 · 工具</p>
+        <h3>SciPop</h3>
+        <p>你正在看的这个。把一节课变成能发的稿子，社团的周更就靠它。</p>
+        <span class="p-link">当前页面</span>
+      </div>
     </div>
   </div>
 </section>
@@ -361,7 +390,8 @@ python cli/scipop.py selftest</code>
     <div>
       <p class="foot-brand">SciPop</p>
       <p class="foot-line">科学课堂内容引擎 / science classroom content engine</p>
-      <p class="foot-line dim">任意科学学科的课件、照片、录像、纪要 → 一份能核查的发布包。</p>
+      <p class="foot-line dim">任意科学学科的课件、照片、录像、纪要，做成一份能核查的发布包。</p>
+      <p class="foot-line dim">作者：胡慧心 KettyHu，广州外校 AP&amp;AL EBC 生化社社长。</p>
     </div>
     <div>
       <p class="foot-h">仓库</p>
@@ -371,15 +401,16 @@ python cli/scipop.py selftest</code>
       <a href="https://github.com/KettyHu/SciPop/blob/main/CHANGELOG.md" rel="noopener">CHANGELOG</a>
     </div>
     <div>
-      <p class="foot-h">边界</p>
+      <p class="foot-h">另外两个</p>
+      <a href="./ebc/">EBC 生化社</a>
+      <a href="./ansapra/">ANSAPRA</a>
       <a href="https://github.com/KettyHu/SciPop/blob/main/DISCLAIMER.md" rel="noopener">免责声明</a>
-      <a href="https://github.com/KettyHu/SciPop/blob/main/LICENSE" rel="noopener">授权：MIT / CC BY 4.0</a>
-      <a href="https://github.com/KettyHu/SciPop/issues" rel="noopener">提出问题</a>
+      <a href="https://github.com/KettyHu/SciPop/blob/main/LICENSE" rel="noopener">MIT / CC BY 4.0</a>
     </div>
   </div>
   <div class="wrap foot-fine">
-    <p>本页与仓库的说明文字由 AI 助手起草、维护者逐段核对；页面上的版本号、规则条数、命令与退出码来自仓库内实际脚本。与任何平台、学校、机构无隶属关系。</p>
-    <p class="dim">Page copy drafted with an AI assistant and reviewed by the maintainer; numbers and commands come from the repository's own scripts. No affiliation with any platform or institution. Keywords this page answers: 课件转公众号 · 课件转小红书 · 科学课公众号 · 教研记录转推文。</p>
+    <p>说明文字由 AI 助手起草、作者逐段核对；版本号、规则条数、命令和退出码来自仓库里的实际脚本。与任何平台、学校、机构无隶属关系。</p>
+    <p class="dim">Page copy drafted with an AI assistant and reviewed by the author. Numbers and commands come from the repository's own scripts. No affiliation with any platform or institution.</p>
   </div>
 </footer>
 

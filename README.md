@@ -13,6 +13,8 @@ SciPop 用 AI 把这些文件整理成一份可核查的发布包：一篇公众
 
 **Site · 介绍页：** <https://kettyhu.github.io/SciPop/> — 页面上的版本号、规则条数与命令都取自仓库里的脚本。The page is a static site under `site/`, served by GitHub Pages.
 
+**Two more pages · 另两页：** [EBC 生化社](https://kettyhu.github.io/SciPop/ebc/) · [ANSAPRA](https://kettyhu.github.io/SciPop/ansapra/). The three pages link to each other: the club publishes, SciPop runs the pipeline, ANSAPRA handles paper reading.
+
 ```
 courseware ─┐
 photos     ─┼─► media + manifest ─► draft ─► compliance gate ─► tone gate ─► pack.docx
