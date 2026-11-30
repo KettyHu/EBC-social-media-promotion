@@ -3,6 +3,8 @@
 ### A science lesson, written down properly.
 ### 把一节科学课，写成值得留下的东西。
 
+**科学类社媒创作 · 把一节课变成公众号长文、小红书笔记和短视频脚本。** From one lesson to a WeChat article, Xiaohongshu notes, image prompts and a Word pack.
+
 A science class already contains a publishable story: a demo that worked, a titration that failed twice, a field trip with bad weather, a journal club argument. It rarely gets published, because the material is a 40-page deck, 60 phone photos and a video nobody has time to cut.
 
 SciPop takes those files and produces a checked publishing pack: one WeChat article, two to four Xiaohongshu notes, image prompts, a schedule, a manifest of where every figure came from, and a report from two rule engines. The engines are plain Python with no dependencies, and both return exit codes, so the same draft always gets the same verdict.
