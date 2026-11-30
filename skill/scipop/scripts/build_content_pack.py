@@ -10,7 +10,7 @@ Usage
 -----
     python build_content_pack.py -f pack.md -o 发布包.docx
     python build_content_pack.py -f pack.md -o 发布包.docx --lint lint.txt
-    python build_content_pack.py -f pack.md -o 发布包.docx --author 胡慧心
+    python build_content_pack.py -f pack.md -o 发布包.docx --author KettyHu
 """
 
 from __future__ import annotations
