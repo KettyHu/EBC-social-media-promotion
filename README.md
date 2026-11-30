@@ -13,7 +13,7 @@ SciPop 用 AI 把这些文件整理成一份可核查的发布包：一篇公众
 
 **Site · 介绍页：** <https://kettyhu.github.io/SciPop/> — 页面上的版本号、规则条数与命令都取自仓库里的脚本。The page is a static site under `site/`, served by GitHub Pages.
 
-**Two more pages · 另两页：** [EBC 生化社](https://kettyhu.github.io/SciPop/ebc/) · [ANSAPRA](https://kettyhu.github.io/SciPop/ansapra/). The three pages link to each other: the club publishes, SciPop runs the pipeline, ANSAPRA handles paper reading.
+**Two more pages · 另两页：** [EBC 生化社](https://kettyhu.github.io/SciPop/ebc/) · [ANSAPRA](https://kettyhu.github.io/ANSAPRA/). The three pages link to each other: the club publishes, SciPop runs the pipeline, ANSAPRA handles paper reading.
 
 ```
 courseware ─┐
@@ -334,4 +334,4 @@ SciPop grew out of the publishing standard of a high-school biochemistry club, E
 
 Code (`cli/`, `tools/`, `skill/scipop/scripts/`, workflows) is MIT. Text and rules (`skill/scipop/references/`, `assets/`, `docs/`, prose) are CC BY 4.0 with attribution. Details in [LICENSE](LICENSE).
 
-项目源自广州外国语学校 AP&AL 的 EBC 生化社（EcoBioChem Alliance）内部发布规范（胡慧心，2025 年末起用于每周更新一年）。公开版做了通用化：运行时不带校名，机构名用 `{机构}` 占位，示例覆盖多个学科。代码 MIT，文本与规则 CC BY 4.0，注明出处即可复用，细则见 [LICENSE](LICENSE)。
+项目源自广州外国语学校 AP&AL 的 EBC 生化社（EcoBioChem Alliance）内部发布规范（KettyHu，2025 年末起用于每周更新一年）。公开版做了通用化：运行时不带校名，机构名用 `{机构}` 占位，示例覆盖多个学科。代码 MIT，文本与规则 CC BY 4.0，注明出处即可复用，细则见 [LICENSE](LICENSE)。

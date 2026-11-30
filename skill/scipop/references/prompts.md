@@ -2,7 +2,7 @@
 
 **In English.** The two prompt texts taken verbatim from the original internal guideline, plus two sample outputs generated in 2026 as shape references. It states which steps had no written prompt in the original, so nothing is invented to fill the gap, and closes with the protocol a model should follow when running these prompts.
 
-本文件是《本校课程PBR团队·Science Department社媒运营规范》（胡慧心，2026-11-05）中 AI 提示词的**逐字副本**。改动原文即失效——除非规范作者本人更新规范文件，否则一个字都不许改。
+本文件是《本校课程PBR团队·Science Department社媒运营规范》（KettyHu，2026-11-05）中 AI 提示词的**逐字副本**。改动原文即失效——除非规范作者本人更新规范文件，否则一个字都不许改。
 
 > **使用原则**
 > 1. 命中触发词时，Skill 直接把下面的原文提示词作为本轮执行指令，**用户不需要再复制粘贴**。
