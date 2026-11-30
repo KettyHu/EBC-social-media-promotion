@@ -158,11 +158,12 @@ h1 span{font-size:.52em;display:inline-block;margin-left:.08em;color:var(--lime)
 .account-card{margin:0 0 34px}
 .account-card img{width:100%;display:block;border:1px solid var(--line);background:#fff}
 .account-rows{border-top:1px solid rgba(31,92,61,.3)}
-.account-rows div{display:grid;grid-template-columns:88px 1.1fr 1fr;gap:16px;align-items:baseline;padding:14px 0;border-bottom:1px solid rgba(31,92,61,.24)}
+.account-rows .arow{display:grid;grid-template-columns:88px 1.1fr 1fr;gap:16px;align-items:baseline;padding:14px 0;border-bottom:1px solid rgba(31,92,61,.24);text-decoration:none;color:inherit}
+.account-rows .arow:hover b{color:var(--green)}
 .account-rows span{font-family:var(--mono);font-size:11px;letter-spacing:.12em;color:var(--green)}
 .account-rows b{font-weight:600}
 .account-rows em{font-style:normal;font-size:13.5px;color:var(--dim)}
-@media (max-width:720px){.account-rows div{grid-template-columns:74px 1fr;row-gap:2px}.account-rows em{grid-column:2}}
+@media (max-width:720px){.account-rows .arow{grid-template-columns:74px 1fr;row-gap:2px}.account-rows em{grid-column:2}}
 
 /* cards */
 .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
