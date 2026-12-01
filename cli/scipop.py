@@ -84,6 +84,15 @@ def skill_dir() -> Path:
     )
 
 
+def version() -> str:
+    """Single source of truth: the VERSION file at the repo root."""
+    root = Path(__file__).resolve().parent.parent
+    v = root / "VERSION"
+    if v.exists():
+        return v.read_text(encoding="utf-8").strip()
+    return "0.0.0-dev"
+
+
 def script_path(name: str) -> Path:
     p = skill_dir() / "scripts" / name
     if not p.exists():
@@ -176,7 +185,7 @@ def main(argv: list[str] | None = None) -> int:
         build_parser().print_help()
         return 0
     if argv[0] in {"-v", "--version"}:
-        print("scipop 1.1.0")
+        print(f"scipop {version()}")
         return 0
 
     command, rest = argv[0], argv[1:]

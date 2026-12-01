@@ -299,12 +299,12 @@ python cli/scipop.py demo
 
 ## Releases and updates · 发布与更新
 
-- `VERSION` holds the only version number. `CHANGELOG.md` records every change in Chinese and English.
+- `VERSION` holds the only version number. `CHANGELOG.md` records every change in Chinese and English; the bump-by-magnitude rule and per-change steps live in [docs/versioning.md](docs/versioning.md).
 - A `vX.Y.Z` tag triggers `release.yml`, which rebuilds `scipop-skill-vX.Y.Z.zip` from `skill/scipop/` and attaches it to the release, so a download matches the tagged source.
 - Commit messages follow `type(scope): 中文摘要 / English summary`, with a body listing what changed and which files moved.
 - Before tagging, the maintainer runs `selftest`, `policy_check` and `package_skill --check`.
 
-版本号只写在 `VERSION`，双语改动记录在 `CHANGELOG.md`；打 `vX.Y.Z` 标签会触发 `release.yml` 重建 `scipop-skill-vX.Y.Z.zip` 并挂到 release，保证下载包与标签源码一致；commit 用「类型(scope): 中文 / English」，正文写清改了哪些文件；维护者打标签前先跑三套检查。
+版本号只写在 `VERSION`，双语改动记录在 `CHANGELOG.md`；按改动幅度升 MAJOR / MINOR / PATCH，规则与每次必做步骤见 [docs/versioning.md](docs/versioning.md)。打 `vX.Y.Z` 标签会触发 `release.yml` 重建 `scipop-skill-vX.Y.Z.zip` 并挂到 release，保证下载包与标签源码一致；commit 用「类型(scope): 中文 / English」，正文写清改了哪些文件；维护者打标签前先跑三套检查。
 
 ---
 

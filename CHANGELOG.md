@@ -1,6 +1,24 @@
 # Changelog
 
-Every version ships with a release asset (`scipop-skill-v<version>.zip`). Entries are bilingual so both audiences can read the history.
+Every version ships with a release asset (`scipop-skill-v<version>.zip`). Entries are bilingual so both audiences can read the history. Bump magnitude and per-change steps are defined in `docs/versioning.md`.
+
+## [Unreleased]
+
+- （无） · none
+
+## [1.1.1] — 2026-12-01
+
+### Changed · 变更
+
+- **Versioning policy documented.** `docs/versioning.md` defines the MAJOR / MINOR / PATCH bump magnitude, the required steps per change, and the release-tag flow; the README Releases section links to it.
+  版本制度成文：`docs/versioning.md` 规定 MAJOR / MINOR / PATCH 幅度、每次改动必做步骤与打标签发布流程；README 发布段接入该文档。
+
+### Fixed · 修复
+
+- **CLI version single source.** `cli/scipop.py --version` now reads the `VERSION` file instead of a hardcoded string, so the CLI and the package cannot drift.
+  CLI 版本串改从 `VERSION` 文件读取，不再硬编码，避免命令行与打包版本漂移。
+- **Site version sync.** `site/index.html` schema version and download filename match the current `VERSION`.
+  站点结构化数据版本号与下载文件名与 `VERSION` 同步。
 
 ## [1.1.0] — 2026-12-01
 
