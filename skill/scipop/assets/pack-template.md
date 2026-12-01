@@ -4,7 +4,7 @@
 - 素材：{课件文件名（PDF/PPTX）/ 课堂照片数量}
 - 生成日期：{YYYY-MM-DD}
 - 平台：微信公众号 1 篇 + 小红书 {2–4} 条
-- 自检：check_post.py → {PASS / WARN（error 0，warn N）}
+- 自检：check_post.py → {PASS / WARN（error 0，warn N）}；check_tone.py → {PASS / …}；含科学主张时 check_references.py → {PASS / …}
 
 ## 一、公众号发布包
 
@@ -204,3 +204,14 @@
 - 小红书合集：`check_post.py -p xhs -f xhs_notes.md --collection` → {PASS / …}
 - 未解决项：{无 / 列出}
 - 人工确认项：原创声明已勾、素材版权清楚、肖像已授权
+
+## 六、文献对照清单（含科学主张时必交）
+
+> 随包附 `reference-{主题}.xlsx`；下表为摘要。正文事实句挂 `[R#]`，与编号一一对应。
+
+| 编号 | 平台 / 标题 | 社媒语句 | 匹配论文 | 原文链接 | 原文相符语句 | 核对状态 |
+|---|---|---|---|---|---|---|
+| R1 | {公众号 / 笔记标题} | {被支撑的原句} | {论文标题，年份，期刊} | {PMID/PMC/DOI 链接} | {原文直接引用句} | verified / partial / unverified / conflict |
+
+**发布前核对提醒**：发布前逐条点开链接，把原文相符句与社媒语句逐字对照一致；`unverified` 先补来源或改稿，`conflict` 先改稿，`partial` 确认稿中口径未超出文献支持范围。核对完成后再勾原创声明。
+

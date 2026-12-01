@@ -13,6 +13,8 @@
 | `wechat.md` | 公众号正文单独一份，供 linter 检查 | 工作文件 |
 | `xhs_notes.md` | 小红书笔记包，每条以 `## 笔记 N｜xxx` 开头，供 `--collection` | 工作文件 |
 | `发布包-{主题}.docx` | 最终交付（已嵌图） | **必须** |
+| `reference-{主题}.xlsx` | 文献对照清单（含科学主张时必交）：论文、链接、原文相符句、社媒语句、核对状态 | 科学内容**必须** |
+| `references.json` | reference Excel 的结构化源清单 | 工作文件 |
 | `lint.txt` | linter 原始输出，追加为 Word 附录 | 可选 |
 
 临时稿放工作目录，最终 docx 放主项目目录，文件名用「本课程发布包-{主题}」或 `content-pack-{slug}.docx`。
@@ -26,6 +28,7 @@
 5. **三、图片提示词**：每条笔记封面 / 公众号重点配图，写「实拍怎么拍」＋「AI 生成提示词」（主体、构图、光线、色调、风格、比例、禁止项）。
 6. **四、发布排期**：表格，含日期/平台/内容/时间/备注；小红书每天 1 条、间隔均匀、黄金时段。
 7. **五、合规与人感自检结论**：`check_post.py`（能不能发）与 `check_tone.py`（像不像人写的）两条命令与结果、未解决项、人工确认项、warn 保留理由。
+8. **六、文献对照清单**（含科学主张时必交）：`reference-{主题}.xlsx` 摘要表——编号、对应平台 / 标题、社媒语句、匹配论文、原文链接、原文相符句、支持方式、核对状态；正文 `[R#]` 与清单一一对应；附「发布前逐条核对原文」提醒。
 
 ## 三、图片提示词怎么写
 
@@ -73,6 +76,12 @@ python scripts/check_post.py -p xhs -f xhs_notes.md --collection
 python scripts/check_tone.py -p wechat -f wechat.md
 python scripts/check_tone.py -p xhs --dir ./小红书图文-文案
 
+# 1.6 文献核对（科学内容）：正文 [R#] 与 references.json 一致性门禁
+python scripts/check_references.py -f wechat.md -r references.json
+python scripts/check_references.py -f xhs_notes.md -r references.json --strict
+# 生成 reference 对照表（.xlsx；无 openpyxl 时加 --csv）
+python scripts/build_reference_excel.py -i references.json -o reference-主题.xlsx
+
 # 2. 机械错误自动修（化学式下标、mL、中文标点、图片括号）
 python scripts/check_post.py -p wechat -f wechat.md --fix --out wechat.fixed.md
 
@@ -82,7 +91,7 @@ python scripts/build_content_pack.py -f pack.md -o 发布包-主题.docx \
   --require-media --lint lint.txt
 ```
 
-交付前三件事：`check_post.py` 的 `error` 必须为 0；`check_tone.py` 的 `error` 必须为 0、`warn` 逐条判断并说明留不留；打开 docx 确认封面、目录、表格、图片位都正常（构建日志应为 `images N/N · missing 0`）。
+交付前四件事：`check_post.py` 的 `error` 必须为 0；`check_tone.py` 的 `error` 必须为 0、`warn` 逐条判断并说明留不留；含科学主张时 `check_references.py` 无 error、reference Excel 与 `references.json` 一致，且「发布前逐条核对原文」提醒已写进自检块；打开 docx 确认封面、目录、表格、图片位都正常（构建日志应为 `images N/N · missing 0`）。
 
 ## 六、Markdown 写法约束（build_content_pack.py 的解析规则）
 

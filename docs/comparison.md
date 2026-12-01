@@ -56,6 +56,6 @@ Strong at breadth and discovery. Not their job: owning a vertical end to end. A 
 
 ## What was not found elsewhere · 没在别处找到的组合
 
-A pipeline that (a) extracts figures from courseware with traceable IDs, (b) enforces compliance and tone as two separate machine gates, (c) ships one archival DOCX, and (d) distributes the same engine as both a CLI and a versioned AI skill. Any single item exists somewhere. The four together did not, as of 2026-11-28.
+A pipeline that (a) extracts figures from courseware with traceable IDs, (b) enforces compliance, tone and reference consistency as three separate machine gates, (c) ships one archival DOCX, and (d) distributes the same engine as both a CLI and a versioned AI skill. Any single item exists somewhere. The four together did not, as of 2026-12-01.
 
-从课件里抽图并带可追溯 ID、把合规与人感做成两条独立机器门禁、产出一份可归档 DOCX、同一套引擎同时以 CLI 与按版本发布的技能分发。单看每一条别处都有，四条一起没有，截至 2026-11-28。
+从课件里抽图并带可追溯 ID、把合规、人感与文献一致性做成三条独立机器门禁、产出一份可归档 DOCX、同一套引擎同时以 CLI 与按版本发布的技能分发。单看每一条别处都有，四条一起没有，截至 2026-12-01。

@@ -59,7 +59,20 @@ Rules:
 
 按设计只诊断：检查器不会改写，调用方最多改两轮；强度 1（轻）与 2（中）常用，3（重）只在全篇没有事实锚点时允许；受保护内容（问好、声明、作者行、图片位、留空的总结、标签、排期）任何一轮都不能删。
 
-## Stage 5 · Build (`build_content_pack.py` / `build_article_docx.py`)
+## Stage 5 · Reference gate (`check_references.py`, `build_reference_excel.py`)
+
+**In:** draft markdown, `references.json` manifest (rows per `science-track.md` §5.1).
+**Out:** consistency verdict; `reference-{topic}.xlsx` (CSV fallback without openpyxl).
+
+- Every in-text `[R#]` resolves to a row; each row has paper, link, original sentence, social-media claim and status.
+- `unverified` / `conflict` unresolved → error; `partial` warns to keep the draft wording within what the source supports.
+- Literature comes from a real PubMed MCP search or a first-hand courseware / textbook source; no fabricated titles, links, identifiers or quotes.
+- Pre-publish reminder: the author opens each source URL and compares the original sentence against the draft claim word by word before ticking originality.
+
+**输入**：成稿 markdown、`references.json` 清单；**输出**：一致性结论与 `reference-{主题}.xlsx`（无 openpyxl 降级 CSV）。
+正文 `[R#]` 都能解析到行；每行有论文、链接、原文相符句、社媒语句、状态；`unverified` / `conflict` 未处置报 error，`partial` 提示口径不得超出文献支持；文献必须来自真实 PubMed 检索或一手课件 / 教材来源，禁止编造标题、链接、标识符或引文；发布前作者逐条点开链接逐字核对，再勾原创声明。
+
+## Stage 6 · Build (`build_content_pack.py` / `build_article_docx.py`)
 
 **In:** `pack.md` or `article.md`, plus optional `--manifest`, `--require-media`, `--lint`, `--author`.
 **Out:** `.docx` with cover, contents, page breaks, captions numbered `图 N｜…`, gate-report appendix, page numbers.
@@ -72,13 +85,13 @@ Rules:
 
 `--require-media` 遇到查不到的 `@id` 以 2 退出，不写半成品；有图注没 id、或有 id 没图注，构建时提示成对缺项；图片保持比例、限制在正文栏宽，小图不做放大；不画图也不生成图，画面像素全部来自 id 指向的那个文件。
 
-## Stage 6 · Verify (`selftest`, `policy_check`, `package_skill --check`)
+## Stage 7 · Verify (`selftest`, `policy_check`, `package_skill --check`)
 
 - `selftest`: 7 cases / 28 assertions for compliance, 13 assertions for tone. Any rule change must keep both green.
 - `policy_check`: skill shape plus content policy. Adding a rule means adding a case; adding a term means updating the policy list.
-- `package_skill --check`: the release zip must contain `SKILL.md`, both linters and the full reference set.
+- `package_skill --check`: the release zip must contain `SKILL.md`, the linters, the reference gate scripts and the full reference set.
 
-**校验**：`selftest` 合规 7 个用例 / 28 条断言、人感 13 条断言，改规则后必须仍然全绿；`policy_check` 校验技能结构与内容政策，加规则要加用例，加词要更新清单；`package_skill --check` 确认 zip 内含 `SKILL.md`、两个检查器与全部参考文件。
+**校验**：`selftest` 合规 7 个用例 / 28 条断言、人感 13 条断言，改规则后必须仍然全绿；`policy_check` 校验技能结构与内容政策，加规则要加用例，加词要更新清单；`package_skill --check` 确认 zip 内含 `SKILL.md`、各检查器、文献门禁脚本与全部参考文件。
 
 ## Why this order · 为什么是这个顺序
 

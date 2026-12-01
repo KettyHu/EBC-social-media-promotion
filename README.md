@@ -7,11 +7,11 @@
 
 A science class already contains a publishable story: a demo that worked, a titration that failed twice, a field trip with bad weather, a journal club argument. It rarely gets published, because the material is a 40-page deck, 60 phone photos and a video nobody has time to cut.
 
-SciPop takes those files and produces a checked publishing pack: one WeChat article, two to four Xiaohongshu notes, image prompts, a schedule, a manifest of where every figure came from, and a report from two rule engines. The engines are plain Python with no dependencies, and both return exit codes, so the same draft always gets the same verdict.
+SciPop takes those files and produces a checked publishing pack: one WeChat article, two to four Xiaohongshu notes, image prompts, a schedule, a manifest of where every figure came from, and a report from three rule engines. The engines are plain Python with no dependencies, and all return exit codes, so the same draft always gets the same verdict.
 
 一节科学课里本来就有可以写的东西：成功了的演示、失败了两次的滴定、下雨的野外考察、吵起来的文献讨论。它们很少被写出来，因为手头的材料是 40 页课件、60 张手机照片和一段没人有空剪的视频。
 
-SciPop 用 AI 把这些文件整理成一份可核查的发布包：一篇公众号长文、二到四篇小红书笔记（含图文位与图片提示词）、排期、记录每张图出处的素材清单，以及两条规则引擎给出的结论。两个引擎都是纯标准库 Python，都返回退出码，同一份稿子永远得到同一个判定。
+SciPop 用 AI 把这些文件整理成一份可核查的发布包：一篇公众号长文、二到四篇小红书笔记（含图文位与图片提示词）、排期、记录每张图出处的素材清单，以及三道规则引擎给出的结论。三个引擎都是纯标准库 Python，都返回退出码，同一份稿子永远得到同一个判定。
 
 **Site · 介绍页：** <https://kettyhu.github.io/SciPop/> — 页面上的版本号、规则条数与命令都取自仓库里的脚本。The page is a static site under `site/`, served by GitHub Pages.
 
@@ -19,8 +19,8 @@ SciPop 用 AI 把这些文件整理成一份可核查的发布包：一篇公众
 
 ```
 courseware ─┐
-photos     ─┼─► media + manifest ─► draft ─► compliance gate ─► tone gate ─► pack.docx
-video      ─┘                                    73 rules         20 rules
+photos     ─┼─► media + manifest ─► draft ─► compliance gate ─► tone gate ─► reference gate ─► pack.docx
+video      ─┘                                    73 rules         20 rules        citation check
 ```
 
 **Contents · 目录**
@@ -28,7 +28,7 @@ video      ─┘                                    73 rules         20 rules
 - [Who this is for · 适用对象](#who-this-is-for--适用对象)
 - [What one run gives you · 一次运行得到什么](#what-one-run-gives-you--一次运行得到什么)
 - [Two ways to run it · 两种用法](#two-ways-to-run-it--两种用法)
-- [The two gates · 两条门禁](#the-two-gates--两条门禁)
+- [The three gates · 三道门禁](#the-three-gates--三道门禁)
 - [Any science subject · 适用于所有科学学科](#any-science-subject--适用于所有科学学科)
 - [How it differs · 与同类项目的差别](#how-it-differs--与同类项目的差别)
 - [What it refuses to do · 它拒绝做的事](#what-it-refuses-to-do--它拒绝做的事)
@@ -150,9 +150,9 @@ Flags after the verb are forwarded to the underlying script, so `python cli/scip
 
 ---
 
-## The two gates · 两条门禁
+## The three gates · 三道门禁
 
-Both are standard library only, deterministic, and callable from CI or a shell script.
+All three are standard library only, deterministic, and callable from CI or a shell script.
 
 **Gate 1: compliance** (`check_post.py`, 73 rules). Groups: `TXT` 24, `W` 19, `X` 18, `V` 4, `COL` 3. It checks title and body length red lines, declaration blocks, author identity, image-slot density, chemical subscripts and unit spacing, punctuation pairing, schedule collisions, duplicate tags, and the editing limits of the target format. `--fix` repairs mechanical problems only (subscripts, `mL`, punctuation, image brackets). `--report` writes a readable file. `--ignore CODE` suppresses one rule, and the reason belongs in the pack.
 
@@ -161,6 +161,10 @@ Both are standard library only, deterministic, and callable from CI or a shell s
 **门禁一：合规**（`check_post.py`，73 条）。分组为 `TXT` 24、`W` 19、`X` 18、`V` 4、`COL` 3，管标题与正文字数红线、声明块、作者身份、图片位密度、化学式下标与单位空格、标点配对、排期撞车、标签重复、目标格式的编辑上限。`--fix` 只修机械错误，`--report` 出人读的报告，`--ignore CODE` 定点忽略一条并在报告里写理由。
 
 **门禁二：人感**（`check_tone.py`，20 条，`T-001`…`T-020`）。只诊断，不改写。它抓模板开场、拿抽象大词充内容、假深刻、强行升华、装饰性比喻、段落长度过于均匀、通篇没有事实锚点。输出是 0–100 的人感分与模板句密度。老师真会用的设问句不算模板。
+
+**Gate 3: references** (`check_references.py`; workbook by `build_reference_excel.py`). For drafts carrying scientific claims, it checks that every in-text `[R#]` resolves to a reference row, each row has paper, source link, original matching sentence and social-media claim, and no `unverified` / `conflict` row ships unresolved. Literature comes from a real PubMed MCP search or a first-hand courseware / textbook source; titles, links, identifiers and quotes are never fabricated. The pack ships a `reference-{topic}.xlsx`, and the author must reopen each source link and match it against the draft word by word before ticking originality.
+
+**门禁三：文献**（`check_references.py`；对照表由 `build_reference_excel.py` 生成）。含科学主张的稿件，正文 `[R#]` 都能解析到清单行；每行有论文、原文链接、原文相符句与社媒语句；`unverified` / `conflict` 未处置不能发布。文献必须来自真实 PubMed 检索或一手课件 / 教材来源，标题、链接、标识符、引文一律不得编造。随包交 `reference-{主题}.xlsx`；发布前作者逐条点开链接，与稿件逐字核对一致，再勾原创声明。
 
 A run on a real draft looks like this:
 
@@ -178,7 +182,7 @@ Order matters. Tone rewriting runs after compliance, because rewriting for style
 
 One thing the tone gate is not: a claim that the text was written without a model. It exists so a reader can get through the paragraph without tripping over stock phrasing, four-item lists and a closing uplift. Every draft in this repository is still AI-drafted and labelled that way further down.
 
-顺序是有原因的。去 AI 味放在合规之后，因为「为了不像模板」而改写时，最先丢的往往是声明、作者身份和图片位。改写完再跑一遍两条门禁。打包时，manifest 里查不到的图直接报错，而不是留一个空位。
+顺序是有原因的。去 AI 味放在合规之后，因为「为了不像模板」而改写时，最先丢的往往是声明、作者身份和图片位。改写完再跑一遍三道门禁。打包时，manifest 里查不到的图直接报错，而不是留一个空位。
 
 顺带说清一件容易被误读的事：这条门禁不是为了证明「不是 AI 写的」，它只为可读性——把套话、堆叠的破折号、每段一样长这些读着累的东西拿掉。本仓库的稿子仍然由 AI 起草，并且在下文明确标注。
 
@@ -287,9 +291,9 @@ python cli/scipop.py doctor
 python cli/scipop.py demo
 ```
 
-`doctor` reports the skill folder, the five scripts and optional imports. `demo` runs both gates on a bundled sample. Then `docs/quickstart.md` walks through the first full pack.
+`doctor` reports the skill folder, the seven scripts and optional imports. `demo` runs the compliance and tone gates on a bundled sample. Then `docs/quickstart.md` walks through the first full pack.
 
-`doctor` 检查技能目录、五个脚本和可选依赖；`demo` 用内置样稿跑完两条门禁；之后按 `docs/quickstart.md` 走第一份完整发布包。
+`doctor` 检查技能目录、七个脚本和可选依赖；`demo` 用内置样稿跑合规与人感两道门禁；之后按 `docs/quickstart.md` 走第一份完整发布包。
 
 ---
 
@@ -332,7 +336,7 @@ SciPop 是独立的非官方项目，与腾讯／微信公众号、小红书、�
 
 ## Credit and license · 来源与授权
 
-SciPop grew out of the publishing standard of a high-school biochemistry club, EBC · EcoBioChem Alliance at Guangzhou Foreign Language School AP&AL, written by Hu Huixin in late 2025 and used for a year of weekly posts. The public edition generalises it: no school name in the runtime, institutional strings are `{机构}` placeholders, examples cover several subjects.
+SciPop grew out of the publishing standard of a high-school biochemistry club, EBC · EcoBioChem Alliance at Guangzhou Foreign Language School AP&AL, written by KettyHu in late 2025 and used for a year of weekly posts. The public edition generalises it: no school name in the runtime, institutional strings are `{机构}` placeholders, examples cover several subjects.
 
 Code (`cli/`, `tools/`, `skill/scipop/scripts/`, workflows) is MIT. Text and rules (`skill/scipop/references/`, `assets/`, `docs/`, prose) are CC BY 4.0 with attribution. Details in [LICENSE](LICENSE).
 

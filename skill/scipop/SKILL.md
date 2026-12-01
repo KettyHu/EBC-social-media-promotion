@@ -2,7 +2,7 @@
 name: scipop
 metadata:
   display_name: "SciPop 科学课堂内容引擎"
-description: 把任意科学学科（生物 / 化学 / 物理 / 地理 / 天文 / 环境 / 医学 / 工程等）的课件、实验照片、课堂录像、教研会议记录，一次生成「公众号长文 + 小红书笔记包 + 图片提示词 + 发布排期 + 双自检」的 Word 发布包；并从 PDF/PPTX 逐页抽图、把照片与视频帧落到「（图片：…）」位置直接嵌进 Word。内置两道机器门禁：合规 73 条（check_post.py）＋去 AI 味 20 条（check_tone.py），只改说法、不动科学事实。也用于单平台改写、只起标题、发布前双检、把一节课整理成可复用的教学记录。触发词：社媒创作、做一期内容、出推文、公众号/微信推文/群发/长文、小红书/笔记/笔记包/起个标题/拆小红书、封面/标签/图片提示词、课件抽图/配图/素材对应、课堂记录/教研记录/会议记录转内容、能不能发/过一下规范、去AI味/太像AI/太空泛/不像老师写的。规范原文提示词已内嵌，直接执行、不要求粘贴；要 Word 交付用 build_content_pack.py，单篇公众号用 build_article_docx.py，命令行统一入口见仓库根目录 cli/scipop.py。
+description: 把任意科学学科（生物 / 化学 / 物理 / 地理 / 天文 / 环境 / 医学 / 工程等）的课件、实验照片、课堂录像、教研会议记录，一次生成「公众号长文 + 小红书笔记包 + 图片提示词 + 发布排期 + 双自检」的 Word 发布包；并从 PDF/PPTX 逐页抽图、把照片与视频帧落到「（图片：…）」位置直接嵌进 Word。内置两道机器门禁：合规 73 条（check_post.py）＋去 AI 味 20 条（check_tone.py），只改说法、不动科学事实。内容按双轨分流：科学轨（生物/化学/医学方向）做多轮概念检测、PubMed 文献核对并随包交付 reference Excel，发布前强制逐条核对原文与稿件一致；文学轨专注语言流畅性与诗意表达。课堂录像可按短视频流水线粗剪成竖屏短片（模板卡点、授权曲库、每条 BGM 不同）。也用于单平台改写、只起标题、发布前双检、把一节课整理成可复用的教学记录。触发词：社媒创作、做一期内容、出推文、公众号/微信推文/群发/长文、小红书/笔记/笔记包/起个标题/拆小红书、封面/标签/图片提示词、课件抽图/配图/素材对应、课堂记录/教研记录/会议记录转内容、能不能发/过一下规范、去AI味/太像AI/太空泛/不像老师写的、文献核对/reference/引用核对、短视频/剪短片/卡点/BGM、文学/诗意/文风。规范原文提示词已内嵌，直接执行、不要求粘贴；要 Word 交付用 build_content_pack.py，单篇公众号用 build_article_docx.py，命令行统一入口见仓库根目录 cli/scipop.py。
 ---
 
 # SciPop 科学课堂内容引擎
@@ -13,15 +13,16 @@ description: 把任意科学学科（生物 / 化学 / 物理 / 地理 / 天文 
 
 ## English overview
 
-SciPop turns the raw material of one science class into a publishable pack: a WeChat long-form article, two to four Xiaohongshu notes, image prompts, a publishing schedule, and a report from two rule engines. Input can be any subject (biology, chemistry, physics, earth science, astronomy, environment, medicine, engineering) and any shape of material: courseware, lab photos, a classroom video, or a teaching-research meeting record.
+SciPop turns the raw material of one science class into a publishable pack: a WeChat long-form article, two to four Xiaohongshu notes, image prompts, a publishing schedule, and a report from three rule engines. Input can be any subject (biology, chemistry, physics, earth science, astronomy, environment, medicine, engineering) and any shape of material: courseware, lab photos, a classroom video, or a teaching-research meeting record.
 
 Triggers: "make a post for this lesson", "turn these slides into an article", "split this into Xiaohongshu notes", "check this before publishing", "does this read like AI", "turn the meeting minutes into a record".
 
 Fixed structure: for WeChat, greeting → topic summary → theory by chapter → experiment (procedure, cautions, results with figures, lab summary) → closing. The lab summary stays empty for the person who ran the experiment to write.
 
-Two machine gates:
+Three machine gates:
 - `scripts/check_post.py`, 73 compliance rules, exit 0/1/2 (length red lines, declarations, author identity, image slots, chemistry subscripts, units, punctuation, schedule, tags).
 - `scripts/check_tone.py`, 20 tone rules `T-001`…`T-020`, diagnose only, 0–100 human score.
+- `scripts/check_references.py`, reference gate: every in-text `[R#]` resolves to a manifest row; unresolved `unverified` / `conflict` rows block delivery until handled.
 
 Deliverables are written into `assets/pack-template.md` and built with `scripts/build_content_pack.py` (full pack) or `scripts/build_article_docx.py` (single article). The repo-level entry point is `cli/scipop.py`.
 
@@ -35,6 +36,18 @@ Chinese output is the default because the target formats are Chinese-language. T
 1. **平台**：小红书 / 微信公众号 / 视频号·抖音 / 哔哩哔哩。用户没说就默认公众号 + 小红书双平台，并说明假设。
 2. **素材**：课堂 PPT/PDF、实验照片、往期推文、口述要点。没素材时先列需要用户补的清单，不要凭空编实验数据。
 3. **任务**：从零写 / 把公众号拆成小红书 / 只起标题 / 发布前合规检查。
+
+## 双轨分流：科学轨 / 文学轨
+
+成稿前先判内容取向，两条轨可以在同一篇里协作：
+
+| 轨道 | 适用 | 方法文件 | 准出 |
+|---|---|---|---|
+| **科学轨** | 一切可被论文 / 课件 / 实验记录证实或证伪的主张：机理、数值、物质、检测、安全、案例 | `references/science-track.md` | 四轮检测完成；文献清单齐全；`unverified` / `conflict` 已处置；发布前作者逐条核对原文 |
+| **文学轨** | 叙事、回忆、团队文化、审美描写、诗意标题与结语、人文选题 | `references/literature-track.md` | 朗读流畅、句长交替、意象具体；装饰比喻与升华清零；不改科学事实 |
+
+- 碰到科学主张的抒情稿，该主张单独回科学轨过检；抒情段让步于科学事实。
+- 模型选择观察（文科同学反馈切换模型后文风更通畅）记录在文学轨 §4：作为个案待验证，技能规则不依赖任何厂商模型。
 
 ## 硬约束速查
 
@@ -62,7 +75,8 @@ Chinese output is the default because the target formats are Chinese-language. T
 | 二、小红书笔记包 | 2–4 条，每条：推荐标题 + 8 风格标题表（≤20 字）+ 推荐理由 + 正文 200–800 字 + 封面 + 配图顺序 + 标签 3–6 + 作者与声明 + 建议发布 |
 | 三、图片提示词 | 每条笔记封面 / 公众号重点配图：实拍怎么拍 + AI 生成提示词（主体、构图、光线、色调、比例、无文字） |
 | 四、发布排期 | 日期 / 平台 / 内容 / 时间 / 备注，小红书每天 1 条、间隔均匀、19:00–23:00 或 8:00–9:30 |
-| 五、合规自检 | 合规（`check_post.py`）＋人感（`check_tone.py`）两条命令与结果、未解决项、人工确认项 |
+| 五、合规与人感自检 | 合规（`check_post.py`）＋人感（`check_tone.py`）两条命令与结果、未解决项、人工确认项 |
+| 六、文献对照清单（含科学主张时必交） | `reference-{主题}.xlsx`：匹配论文、原文链接、原文相符语句、对应社媒语句、核对状态；正文挂 `[R#]` 编号；附发布前核对提醒 |
 
 构建方式（源稿按 `assets/pack-template.md` 写；下文命令用 `python`，macOS/Linux 上写作 `python3`，同一套脚本）：
 
@@ -144,6 +158,7 @@ python scripts/check_tone.py -p wechat -f 推文.md --json --strict
 5. **写标题**：小红书按 X-01 原文＋附件 1 的八种风格各给 1 条（≤20 字）并推荐一个；公众号给 2–3 条概括可搜标题（≤64 字）。
 6. **去 AI 味**：先按 `references/human-signal.md` 的六层诊断定档（1 轻改 / 2 中改），只改「真模板」类命中；跑 `python scripts/check_tone.py -p <平台> -f 成稿.md`，error 必须 0，warn 逐条判断并记录保留理由。事实、数字、术语、图片位、声明、留空总结不动。
 7. **过合规**：套 `references/compliance.md` 的声明模板，逐项过 `references/checklist.md`。
+7b. **文献核对（科学轨，含科学主张时必做）**：按 `references/science-track.md` 做四轮概念检测；经 PubMed MCP 检索匹配论文，落 `references.json`，跑 `python scripts/check_references.py -f 成稿.md -r references.json`；用 `build_reference_excel.py` 出 reference Excel。**发布前必须提醒作者**：逐条点开链接，把原文相符句与社媒语句逐字核对一致，再勾原创声明。文学性表达走 `references/literature-track.md`。
 8. **机器双检**（合规 `check_post.py` v2.1：纯标准库、**73 条规则**、退出码 0/1/2、支持 --fix；人感 `check_tone.py` v1.0：**20 条规则**）：
 
    ```bash
@@ -181,7 +196,7 @@ python scripts/check_tone.py -p wechat -f 推文.md --json --strict
 
 - **小红书**：封面优先艺术感/滤镜/精美海报，少用纯文字封面；多图时把最抓眼的成果图单独做封面引流（例：讲扎染污水，就用团队扎染成品图当封面）。标签从 `#科普 #实验 #手工 #教程 #生活` 里挑 3–6 个，再加平台推荐标签。可用定时发布；发布后修改宽松，可补改文案。
 - **公众号**：标题兼顾搜索，例「香水的原理与制作」「鲁米诺实验预告」；正文从课件提炼，不整段照搬。发布后标题最多改 3 次、累计 9 个字符，正文一般不超过 120 字符改动，所以发布前把错别字和数字核完。
-- **视频号/抖音**：账号未与公众号绑定，用成员个人号发，标题或评论区注明「本课程课上拍摄」；封面用第一帧，模糊就截清晰帧，要好看；标题可以有梗、追热点；BGM 和标签自选。
+- **视频号/抖音**：账号未与公众号绑定，用成员个人号发，标题或评论区注明「本课程课上拍摄」；封面用第一帧，模糊就截清晰帧，要好看；标题可以有梗；BGM 和标签自选。课堂录像批量出竖屏短片的完整流水线（盘点素材、3 秒钩子、模板卡点、授权曲库、每条 BGM 不同、剪映 MCP 交接与自检）见 `references/short-video-editing.md`。
 - **B站**：现阶段同步公众号内容，图文转动态、视频转视频。
 
 ## 合规底线
@@ -211,8 +226,15 @@ python scripts/check_tone.py -p wechat -f 推文.md --json --strict
 - `scripts/check_post.py`：v2.1 自检脚本，**73 条规则**（TXT 24／W 19／X 18／V 4／COL 3），支持单篇、合集、目录批量、JSON、严格模式、`--fix` 机械自动修。
 - `scripts/check_tone.py`：v1.0 去 AI 味自检，**20 条规则**（T-001…T-020），查套话开场、抽象大词、假深刻、强行升华、结构过匀、缺事实锚点等；只诊断不改写，退出码 0/1/2，支持 `--dir`、`--json`、`--strict`、`--selftest`。
 - `references/check-post-api.md`：给其他 AI / CI 的完整调用契约（参数表、JSON schema、退出码、规则分组、推荐姿势）。
+- `references/science-track.md`：**科学轨**——生物/化学/医学方向多轮概念检测、PubMed 检索流程、引用落点、reference Excel 列定义、发布前原文核对强制提醒、生物高危清单。
+- `references/literature-track.md`：**文学轨**——流畅性与诗意检查、句长交替与意象分寸；记录「切换模型后文风更通畅」个案观察及不依赖厂商模型的对策。
+- `references/short-video-editing.md`：**短视频流水线**——素材盘点、3 秒钩子结构、模板卡点、授权曲库与每条不同 BGM、剪映 MCP 交接流程与成片自检。
+- `scripts/build_reference_excel.py`：由 `references.json` 生成 reference 对照表（.xlsx，无 openpyxl 降级 .csv）。
+- `scripts/check_references.py`：文献引用门禁 v1.0，核对正文 `[R#]` 与清单一致性、字段齐全、未处置状态；退出码 0/1/2，支持 `--json --strict --allow-pending --selftest`。
 
 ## 变更记录
+
+- **2026-12-01（双轨分流 + 文献门禁 + 短视频流水线）**：新增科学轨 `references/science-track.md`（四轮概念检测、PubMed MCP 检索与纳入标准、引用落点、reference Excel 列定义、发布前逐条核对原文强制提醒、生物高危清单）与文学轨 `references/literature-track.md`（流畅性/诗意检查、模型文风观察记录与不依赖厂商模型的对策）；新增短视频流水线 `references/short-video-editing.md`（素材盘点、钩子结构、模板卡点、授权曲库、每条 BGM 不同、剪映 MCP 交接与自检）。脚本新增 `build_reference_excel.py`（reference 对照表生成）与 `check_references.py`（引用门禁，独立于 73 条合规与 20 条人感规则）；交付包新增「六、文献对照清单」，流程插入 7b 文献核对步。check_post.py 仍为 73 条、check_tone.py 仍为 20 条，条数未改。
 
 - **2026-11-28（SciPop 1.0.0 · 公开通用版）**：把原 EBC 内部技能改造为面向所有科学学科的公开项目版——技能改名 `scipop`、机构与校名统一为 `{机构}` 占位、作者身份放宽到「任课教师/助教/学生作者」、示例不再默认生物化学；新增统一命令行 `cli/scipop.py`（doctor/demo/selftest/lint/tone/pack/article/media）与 release 打包脚本；清理所有平台分发技巧类表述，并由 `tools/policy_check.py` 长期拦截；规则自测全绿。
 - **2026-11-28（去 AI 味内嵌）**：并入 Human Signal 与 avoid-ai-writing 的方法，新增 `references/human-signal.md`（六层诊断、本课程高危清单、三档强度、平台口径、五维准出与一票否决）与 `scripts/check_tone.py`（20 条 T-* 规则、稳定性证据/改法、`--dir` 批量、JSON schema、selftest）；SKILL.md 增加「去 AI 味」章节、生成流程第 6 步与「合规 + 人感」双检；硬约束速查补平台口径；发布包「五、合规自检」改为双检结论。

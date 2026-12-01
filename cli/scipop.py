@@ -36,6 +36,7 @@ SKILL_DIR_ENV = "SCIPOP_HOME"
 COMMANDS = {
     "lint": ("check_post.py", "pre-publish compliance linter (73 rules)"),
     "tone": ("check_tone.py", "de-AI-tone linter (20 rules, diagnose only)"),
+    "refs": ("check_references.py", "reference gate: draft citations vs reference manifest"),
     "pack": ("build_content_pack.py", "Markdown pack -> multi-section DOCX"),
     "article": ("build_article_docx.py", "single WeChat article -> DOCX with figures"),
     "media": ("extract_media.py", "courseware pages / photos / video frames -> media/ + manifest"),
@@ -131,7 +132,8 @@ def cmd_doctor() -> int:
 def cmd_selftest() -> int:
     rc_lint = run_script("check_post.py", ["--selftest"])
     rc_tone = run_script("check_tone.py", ["--selftest"])
-    ok = rc_lint == 0 and rc_tone == 0
+    rc_refs = run_script("check_references.py", ["--selftest"])
+    ok = rc_lint == 0 and rc_tone == 0 and rc_refs == 0
     print("\nselftest: " + ("all green" if ok else "FAILED"))
     return 0 if ok else 2
 
@@ -158,7 +160,7 @@ def build_parser() -> argparse.ArgumentParser:
     sub = parser.add_subparsers(dest="command")
 
     sub.add_parser("doctor", help="check python, skill folder and scripts")
-    sub.add_parser("selftest", help="run both linter selftests")
+    sub.add_parser("selftest", help="run all script selftests")
     sub.add_parser("demo", help="lint a bundled sample article (no files needed)")
 
     for name, (_, desc) in COMMANDS.items():
@@ -174,7 +176,7 @@ def main(argv: list[str] | None = None) -> int:
         build_parser().print_help()
         return 0
     if argv[0] in {"-v", "--version"}:
-        print("scipop 1.0.0")
+        print("scipop 1.1.0")
         return 0
 
     command, rest = argv[0], argv[1:]

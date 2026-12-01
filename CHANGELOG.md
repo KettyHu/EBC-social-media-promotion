@@ -2,6 +2,24 @@
 
 Every version ships with a release asset (`scipop-skill-v<version>.zip`). Entries are bilingual so both audiences can read the history.
 
+## [1.1.0] — 2026-12-01
+
+### Added · 新增
+
+- **Two-track routing.** Content splits into a science track (`references/science-track.md`) and a literature track (`references/literature-track.md`). The science track runs four-round concept checks, PubMed MCP literature matching, citation placement and a pre-publish original-text verification reminder; the literature track focuses on fluency, sentence rhythm and restrained poetic imagery.
+  双轨分流：科学轨做多轮概念检测、PubMed 文献匹配、引用落点与发布前原文核对提醒；文学轨专注流畅性、句长节奏与克制的诗意表达。
+- **Reference gate.** `scripts/check_references.py` checks every in-text `[R#]` against the reference manifest (resolved rows, required fields, unresolved `unverified` / `conflict` statuses); `scripts/build_reference_excel.py` builds the `reference-{topic}.xlsx` workbook (CSV fallback).
+  文献门禁：`check_references.py` 核对正文编号与清单一致性；`build_reference_excel.py` 生成对照 Excel（无 openpyxl 降级 CSV）。
+- **Short-video pipeline.** `references/short-video-editing.md` documents the raw-footage to vertical-clip workflow: inventory, 3-second hook, beat-matched templates, licensed BGM that differs per clip in a batch, 剪映 MCP handoff and cut self-check.
+  短视频流水线：素材盘点、3 秒钩子、卡点模板、授权曲库且同批每条 BGM 不同、剪映 MCP 交接与成片自检。
+- **Docs and guard.** `docs/pipeline.md` adds the reference gate stage; README and the guide page carry the pre-publish reference verification reminder; `policy_check.py` lists the new scripts and track references; CLI gains a `refs` verb and runs the reference selftest.
+  文档与检查：流水线新增文献门禁阶段；README 与指南页写入发布前核对提醒；政策检查补齐新文件；CLI 新增 `refs` 动词并跑文献门禁自测。
+
+### Unchanged · 未改
+
+- `check_post.py` stays at 73 compliance rules; `check_tone.py` stays at 20 tone rules. The reference gate is an independent third gate and does not change either linter's rule count.
+  `check_post.py` 仍为 73 条合规规则，`check_tone.py` 仍为 20 条人感规则；文献门禁是独立第三道，不改动两条既有规则条数。
+
 ## [1.0.0] — 2026-11-28
 
 ### Added · 新增
