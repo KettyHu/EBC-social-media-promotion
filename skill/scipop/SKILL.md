@@ -158,7 +158,7 @@ python scripts/check_tone.py -p wechat -f 推文.md --json --strict
 5. **写标题**：小红书按 X-01 原文＋附件 1 的八种风格各给 1 条（≤20 字）并推荐一个；公众号给 2–3 条概括可搜标题（≤64 字）。
 6. **去 AI 味**：先按 `references/human-signal.md` 的六层诊断定档（1 轻改 / 2 中改），只改「真模板」类命中；跑 `python scripts/check_tone.py -p <平台> -f 成稿.md`，error 必须 0，warn 逐条判断并记录保留理由。事实、数字、术语、图片位、声明、留空总结不动。
 7. **过合规**：套 `references/compliance.md` 的声明模板，逐项过 `references/checklist.md`。
-7b. **文献核对（科学轨，含科学主张时必做）**：按 `references/science-track.md` 做四轮概念检测；经 PubMed MCP 检索匹配论文，落 `references.json`，跑 `python scripts/check_references.py -f 成稿.md -r references.json`；用 `build_reference_excel.py` 出 reference Excel。**发布前必须提醒作者**：逐条点开链接，把原文相符句与社媒语句逐字核对一致，再勾原创声明。文学性表达走 `references/literature-track.md`。
+7b. **文献核对（科学轨，含科学主张时必做）**：按 `references/science-track.md` 做四轮概念检测；先完成主张抽取、缺参考标记与候选方向脚手架，再**询问作者是否开启 PubMed 检索**——同意且连接器可用才走 MCP 检索匹配；拒绝或连接器不可用则留 `unverified` 走手动自查。落 `references.json`，跑 `python scripts/check_references.py -f 成稿.md -r references.json`；用 `build_reference_excel.py` 出 reference Excel。存疑表述进「作者待确认清单」，技能侧不改写事实层；类比 / 概念讲解句按 `references/concept-analogy-map.md` 过四问，配图按图片准确性清单核对。**发布前必须提醒作者**：逐条点开链接，把原文相符句与社媒语句逐字核对一致，再勾原创声明。文学性表达走 `references/literature-track.md`。
 8. **机器双检**（合规 `check_post.py` v2.1：纯标准库、**73 条规则**、退出码 0/1/2、支持 --fix；人感 `check_tone.py` v1.0：**20 条规则**）：
 
    ```bash
@@ -226,13 +226,16 @@ python scripts/check_tone.py -p wechat -f 推文.md --json --strict
 - `scripts/check_post.py`：v2.1 自检脚本，**73 条规则**（TXT 24／W 19／X 18／V 4／COL 3），支持单篇、合集、目录批量、JSON、严格模式、`--fix` 机械自动修。
 - `scripts/check_tone.py`：v1.0 去 AI 味自检，**20 条规则**（T-001…T-020），查套话开场、抽象大词、假深刻、强行升华、结构过匀、缺事实锚点等；只诊断不改写，退出码 0/1/2，支持 `--dir`、`--json`、`--strict`、`--selftest`。
 - `references/check-post-api.md`：给其他 AI / CI 的完整调用契约（参数表、JSON schema、退出码、规则分组、推荐姿势）。
-- `references/science-track.md`：**科学轨**——生物/化学/医学方向多轮概念检测、PubMed 检索流程、引用落点、reference Excel 列定义、发布前原文核对强制提醒、生物高危清单。
+- `references/science-track.md`：**科学轨**——生物/化学/医学方向多轮概念检测、PubMed 检索流程、引用落点、reference Excel 列定义、发布前原文核对强制提醒、生物高危清单；核查分工硬规则（只标记不改写事实）、类比复核、图片准确性核查、常见研究误区。
+- `references/concept-analogy-map.md`：**概念与类比复核**——类比触发定位、追问式核查四问、高频概念 ↔ 常见误解 ↔ 科学修正对照表、类比使用规则。
 - `references/literature-track.md`：**文学轨**——流畅性与诗意检查、句长交替与意象分寸；记录「切换模型后文风更通畅」个案观察及不依赖厂商模型的对策。
 - `references/short-video-editing.md`：**短视频流水线**——素材盘点、3 秒钩子结构、模板卡点、授权曲库与每条不同 BGM、剪映 MCP 交接流程与成片自检。
 - `scripts/build_reference_excel.py`：由 `references.json` 生成 reference 对照表（.xlsx，无 openpyxl 降级 .csv）。
 - `scripts/check_references.py`：文献引用门禁 v1.0，核对正文 `[R#]` 与清单一致性、字段齐全、未处置状态；退出码 0/1/2，支持 `--json --strict --allow-pending --selftest`。
 
 ## 变更记录
+
+- **2026-12-01（生物准确性核查增强：分工硬规则 + 类比复核 + 图片核查 + 检索闸门）**：科学轨新增 §1.1 核查分工硬规则——技能侧只定位、分级、标记、给候选方向与保守口径建议，事实层不自动改写，存疑项全部进「作者待确认清单」由作者核实处置；§3.1 加交互闸门——先备脚手架再询问作者是否开启 PubMed 检索，拒绝或连接器不可用走手动自查；新增 §8 概念讲解与类比复核、§9 图片准确性核查、§10 常见生物研究误区指导。新文件 `references/concept-analogy-map.md`：类比触发定位、追问式核查四问、高频概念 ↔ 常见误解 ↔ 科学修正对照表。检查表补类比四问、图片清单、待确认清单、检索闸门与误区排查项。合规 73 条、人感 20 条口径未改动。
 
 - **2026-12-01（SciPop 1.2.0 · 缺参考检测 + 文学补句建议）**：门禁新增 REF-008，对「研究表明 / 证明 / 数据显示」等引出结论却无引用的句子告警；对照表与清单新增 `suggested_reference` 候选参考方向；文学轨补「位置 + 缺什么 + 可加哪类句子」的补句建议；科学轨明确逐句覆盖全稿，技能侧检查不代替作者发布前复核。
 

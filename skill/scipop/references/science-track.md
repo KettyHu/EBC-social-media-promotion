@@ -20,6 +20,17 @@ Go through the draft sentence by sentence. Every sentence of the following kinds
 
 **Coverage**: after courseware, lab notes or interviews are turned into social copy, every factual sentence passes this track; do not stop at obvious mechanism and number sentences. When unsure whether something is a claim, treat it as one.
 
+## 1.1 Hard division rule (before any check)
+
+The checker / skill only locates, grades, flags, gives candidate directions and suggests conservative wording; **the factual layer is never rewritten automatically**.
+
+| Layer | The skill may | The skill must not |
+|---|---|---|
+| Factual (mechanism, numbers, substance names, causal conclusions, safety / health statements, historical facts) | Locate the spot, classify the issue, give a search direction and conservative wording; list it in the pending-author-confirmation sheet | Rewrite the mechanism, change numbers, replace conclusions, or write a doubtful statement as an established fact |
+| Non-factual (typos, punctuation, unit format, layout, image slots) | Apply mechanical fixes within the `check_post.py --fix` boundary | Change facts or wording under the cover of a fix |
+
+**Doubtful-item handling**: every statement that looks inaccurate, lacks a source, or may cross an analogy boundary goes into an "author pending-confirmation sheet": location, original sentence, issue type, open question, suggested direction, candidate reference. The sheet goes to the author, who verifies and then edits, adds a source, or keeps it; the skill does not decide for them.
+
 ## 2. Multi-round concept check (four rounds, no skipping)
 
 ### R1 · Extract claims
@@ -44,7 +55,10 @@ Go through the draft sentence by sentence. Every sentence of the following kinds
 
 ## 3. PubMed literature search workflow
 
-### 3.1 Prerequisites
+### 3.1 Prerequisites and interaction gate
+- **Scaffold first, then ask about search**: finish R1 claim extraction, missing-reference flags and candidate directions first; then ask the author whether to enable a real PubMed search. Do not default to running a web search.
+- If the author agrees and the connector is available, run the R3 search loop below; if they decline, take the manual path, leave rows `unverified`, and the author self-checks per §6 before publishing.
+- If the author wants search but the current runtime has no connector, explain that the PubMed connector must be installed and authorized in the runtime; the skill does not connect on their behalf, does not bypass via GUI / browser / CLI, and does not substitute shell, HTTP or another source.
 - Use the `pubmed-medical-literature` MCP. **Re-read that skill's `SKILL.md` before calling**, and follow the real tool names and arguments returned; do not reconstruct parameters from memory.
 - If the connector is unavailable, report "PubMed search tools are not available in this runtime"; do not substitute shell, HTTP or another source.
 
@@ -156,7 +170,47 @@ The following statements are checked strictly and routed back to R2–R4:
 - Human experiments, health advice, skin / wound / medication handling.
 - School lab safety: carry "do not try this yourself / professional supervision required"; a classroom demo must not read as medical advice.
 
-## 8. Division with the other gates
+## 8. Concept explanation and analogy review
+
+Popular-science analogies most often drop conditions or swap concepts while simplifying. Rules and the mapping table are in `concept-analogy-map.md`; this track's operating rules:
+
+1. **Locate**: scan analogy connectors (就像 / 好比 / 相当于 / 类似 / 如同 / 仿佛 / 比作 / …一样 / 可以理解为) and sentences that directly explain mechanisms, structures or processes; put them in the author close-review zone.
+2. **Question**: run the four questions on each analogy / concept sentence — mapping, real features, boundary and counter-examples, accurate fallback. If an answer cannot be given, narrow the analogy, add conditions, or drop it.
+3. **No automatic overstatement call**: the checker does not judge whether an analogy overstates on its own; write location, open question and suggested direction into the pending-author sheet, and the author decides to keep, narrow or delete it.
+4. **Pairing**: an analogy must be followed by an accurate fallback statement; where specificity, conditions, exceptions or safety boundaries matter, add one boundary sentence.
+
+## 9. Figure accuracy check
+
+Figures can be inaccurate too. Beyond copyright and portrait rights, check each image against this list:
+
+| Item | Check point |
+|---|---|
+| Labels and terms | Structure names, symbols, formulas and abbreviations in the image match the body copy; no common-name / scientific-name mixing |
+| Structure and proportions | Molecule / cell / device / flow structures have no obvious mismatch; a schematic is not drawn as a photo, and the caption says "schematic" |
+| Colour coding | Colour does not carry the only information (colour-blind readable); the legend is clear, colours are not chosen at random |
+| Scale and units | Micrographs and diagrams carry a scale bar or scale reference; numeric units match the body copy |
+| Before / after | Before-after and control groups are labelled clearly; no scenes from different conditions or times are stitched together as a comparison |
+| Source and licence | Web images are credited; third-party courseware images are licensed or replaced; AI-generated images are noted in the caption or body |
+| Caption wording | The caption does not claim more than the body copy and existing evidence; an image does not carry an unsourced number or conclusion |
+| Portrait privacy | Recognizable people have consented; no unauthorized personal information shows |
+
+**Capability boundary**: when the runtime has no deep image-reading tool, walk the list item by item and prompt the author to check manually; when a vision capability is available, pass it first, then hand to the author for confirmation. The skill does not edit images automatically or judge the scientific correctness of a picture for the author.
+
+## 10. Common biology-research pitfalls
+
+Check the draft and review against these high-frequency pitfalls:
+
+- **Correlation ≠ causation**: two phenomena appearing together does not mean one causes the other; without an experimental design, do not write a causal sentence.
+- **In vitro / classroom results do not extrapolate to humans**: test-tube or classroom demo results are not written as conclusions about the human body, skin or disease.
+- **Sensitivity / specificity not mixed up**: detection rate, false positives and false negatives each have their own wording; "detectable" is not written as "never missed".
+- **Dose and concentration wording**: concentration, volume, temperature and duration match the courseware / record; dilution is not written as a safety conclusion.
+- **Enzyme and pathway direction**: an enzyme's role, pathway upstream / downstream, and promotion / inhibition direction are not reversed.
+- **Terms and common names**: scientific names, common names and abbreviations are not mixed; give the standard name on first use.
+- **Single case ≠ general conclusion**: one classroom observation or single case is not extrapolated into a general rule.
+- **Safety conclusions do not extrapolate**: a demo experiment is not written as something repeatable at home; health / medication / wound handling is not written as advice.
+- **Sample size and replication**: results without replication or controls keep cautious wording.
+
+## 11. Division with the other gates
 
 | Gate | Checks | Does not check |
 |---|---|---|

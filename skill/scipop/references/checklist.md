@@ -15,6 +15,11 @@
 - [ ] **发布前逐条核对**：点开原文链接，把原文相符句与社媒语句逐字对照一致；`unverified` / `conflict` 已处置，`partial` 口径已降级
 - [ ] 没有编造论文标题、链接、标识符（PMID/PMCID/DOI）或原文语句
 - [ ] 没有编造未在课件或实验中出现的结论、数据、引文
+- [ ] Doubtful scientific statements are in the "author pending-confirmation sheet" (location / original sentence / issue type / open question / suggested direction / candidate reference); the skill did not rewrite the factual layer directly
+- [ ] Analogy and concept-explanation sentences passed the four questions (mapping / real features / boundary and counter-examples / accurate fallback); an accurate statement and boundary note follow the analogy
+- [ ] Figures checked against the figure-accuracy list: labels and terms, structure and proportions, colour coding, scale and units, before-after, source and licence, caption wording, portrait privacy
+- [ ] The author was asked whether to enable PubMed search; rows not enabled or without a connector stay `unverified` and are self-checked by the author before publishing
+- [ ] Common pitfalls checked: correlation-as-causation, in-vitro extrapolation to humans, sensitivity / specificity mixing, dose wording, enzyme and pathway direction, single-case extrapolation, safety-conclusion extrapolation
 - [ ] 图片版权清楚：网络图注来源，他人课件图已获授权或已替换
 - [ ] 涉及他人肖像的照片已征得同意
 - [ ] 涉及危险操作已加「请勿自行模仿/需专业指导」

@@ -68,9 +68,12 @@ Rules:
 - `unverified` / `conflict` unresolved → error; `partial` warns to keep the draft wording within what the source supports.
 - Literature comes from a real PubMed MCP search or a first-hand courseware / textbook source; no fabricated titles, links, identifiers or quotes.
 - Pre-publish reminder: the author opens each source URL and compares the original sentence against the draft claim word by word before ticking originality.
+- Scaffold first, then ask the author whether to enable a real PubMed search; a decline or missing connector leaves rows `unverified` for manual self-check. Doubtful facts go to an author pending-confirmation sheet; the checker never rewrites the factual layer.
+- Analogy / concept sentences pass the four-question protocol (`concept-analogy-map.md`); figures follow the figure-accuracy checklist in `science-track.md` §9.
 
 **输入**：成稿 markdown、`references.json` 清单；**输出**：一致性结论与 `reference-{主题}.xlsx`（无 openpyxl 降级 CSV）。
 正文 `[R#]` 都能解析到行；每行有论文、链接、原文相符句、社媒语句、状态；`unverified` / `conflict` 未处置报 error，`partial` 提示口径不得超出文献支持；文献必须来自真实 PubMed 检索或一手课件 / 教材来源，禁止编造标题、链接、标识符或引文；发布前作者逐条点开链接逐字核对，再勾原创声明。
+先备脚手架再询问作者是否开启 PubMed 检索；拒绝或连接器不可用留 `unverified` 走手动自查。存疑事实进作者待确认清单；检查器不改写事实层。类比 / 概念讲解句过四问（`concept-analogy-map.md`）；配图按 `science-track.md` §9 图片准确性清单核对。
 
 ## Stage 6 · Build (`build_content_pack.py` / `build_article_docx.py`)
 

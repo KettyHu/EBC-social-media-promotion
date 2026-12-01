@@ -6,6 +6,26 @@ Every version ships with a release asset (`scipop-skill-v<version>.zip`). Entrie
 
 - （无） · none
 
+## [1.3.0] — 2026-12-01
+
+### Added · 新增
+
+- **Author-confirmation division rule.** The skill-side checker only locates, grades, flags and suggests candidate directions / conservative wording; the factual layer is never rewritten automatically. Doubtful items go to an author pending-confirmation sheet (location, sentence, issue type, open question, suggested direction, candidate reference) and are resolved by the author, not by the skill.
+  核查分工硬规则：技能侧只定位、分级、标记、给候选方向与保守口径建议，事实层不自动改写；存疑项全部进「作者待确认清单」，由作者核实处置，技能不替作者拍板。
+- **PubMed interaction gate.** The scaffold (claim extraction, missing-reference flags, candidate directions) is prepared first, then the author is asked whether to enable a real PubMed search; a decline or a missing connector takes the manual path with rows left `unverified` for pre-publish self-check.
+  PubMed 交互闸门：先完成主张抽取、缺参考标记与候选方向脚手架，再询问作者是否开启真实检索；拒绝或连接器不可用走手动自查，条目留 `unverified`。
+- **Concept and analogy review.** New reference `concept-analogy-map.md`: analogy-trigger location, four-question protocol (mapping / real features / boundary and counter-examples / accurate fallback), concept ↔ common misconception ↔ scientific correction mapping, and analogy usage rules.
+  概念与类比复核：新参考文件 `concept-analogy-map.md`，含类比触发定位、追问式核查四问、高频概念 ↔ 常见误解 ↔ 科学修正对照表与类比使用规则。
+- **Figure accuracy checklist and common biology-research pitfalls.** The science track adds a figure-by-figure check list (labels, structure, colour, scale, before-after, source, caption, portrait) and a pitfall list (correlation-as-causation, in-vitro extrapolation, sensitivity/specificity mixing, dose wording, pathway direction, single-case extrapolation, safety extrapolation).
+  图片准确性核查与常见误区：科学轨新增逐图核查清单（标注、结构、颜色、尺度、前后对照、来源、图注、肖像）与高频误区排查清单（相关当因果、体外外推、灵敏度特异性混用、剂量口径、通路方向、个案外推、安全结论外推）。
+
+### Changed · 变更
+
+- **Checklist extended.** The pre-publish checklist adds the analogy four-question review, figure list, pending-confirmation sheet, search gate and pitfall checks.
+  检查表扩充：补类比四问、图片清单、待确认清单、检索闸门与误区排查项。
+- **Gate counts unchanged.** The 73-rule compliance gate and 20-rule tone gate keep their existing scope and counts.
+  门禁条数未改：合规 73 条、人感 20 条口径不变。
+
 ## [1.2.0] — 2026-12-01
 
 ### Added · 新增
