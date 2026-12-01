@@ -18,6 +18,8 @@ Go through the draft sentence by sentence. Every sentence of the following kinds
 
 **Boundary**: the literature track (`literature-track.md`) falls back to this track for any scientific claim it touches. Rewriting lyrical passages never touches facts, numbers, terms or quotations.
 
+**Coverage**: after courseware, lab notes or interviews are turned into social copy, every factual sentence passes this track; do not stop at obvious mechanism and number sentences. When unsure whether something is a claim, treat it as one.
+
 ## 2. Multi-round concept check (four rounds, no skipping)
 
 ### R1 · Extract claims
@@ -78,6 +80,16 @@ Go through the draft sentence by sentence. Every sentence of the following kinds
 - **Video**: attach citation numbers to key terms and conclusions in captions or the description.
 - A claim without literature support must not be written as a settled conclusion; turn it into a classroom observation or delete it.
 
+### 4.1 Claims without a citation
+
+When a conclusion is introduced by phrases such as 研究表明 / 根据研究 / 文献显示 / 有证据 / 已知 / 证明 / 数据显示 / 报告指出 / 科学家发现 / 研究发现 / 据统计, and the sentence carries no `[R#]`, treat it as a **missing reference**:
+
+1. Flag the spot in the draft: mark the sentence `[缺参考]` in the self-check block; do not present it as a cited conclusion.
+2. Add an `unverified` row to `references.json`: `claim` is the sentence, `search_query` the query, `suggested_reference` the candidate direction.
+3. Candidate references must come from a real search; when search is unavailable, leave only the query and direction — **never fabricate a record, link, identifier or quote**.
+
+The gate reports such sentences as REF-008 warn: either attach a real source, or downgrade the sentence to a classroom observation.
+
 ## 5. Reference Excel deliverable
 
 Every pack containing scientific claims ships a `reference-{topic}.xlsx` alongside the pack.
@@ -97,6 +109,7 @@ Every pack containing scientific claims ships a `reference-{topic}.xlsx` alongsi
 | `source_url` | PubMed / PMC / DOI accessible link |
 | `original_sentence` | Original sentence matching the social-media sentence (direct quote, unchanged) |
 | `match_note` | Support type: direct / indirect / background |
+| `suggested_reference` | Candidate reference direction / search query (filled when a reference is missing; candidates must come from a real search, no fabricated record) |
 | `verification_status` | `verified` / `partial` / `unverified` / `conflict` |
 
 ### 5.2 Build commands
@@ -119,6 +132,8 @@ Checks: every in-text `[R#]` resolves to a row; each row has link, original sent
 ## 6. Mandatory pre-publish verification reminder (do not skip)
 
 > **Reminder locations**: this file §6, `references/checklist.md`, `references/compliance.md`, `references/content-pack.md`, and the pack's self-check block — consistent in all five places.
+
+A skill-side check does **not** mean the pack may be submitted: this track prepares lists, locates gaps and gives prompts; whether it can publish is decided only after the author's own review. Unreviewed, unresolved drafts must not tick originality or be published.
 
 Before publishing, the author must complete the following before ticking the originality declaration:
 

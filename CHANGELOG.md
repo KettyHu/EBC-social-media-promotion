@@ -6,6 +6,22 @@ Every version ships with a release asset (`scipop-skill-v<version>.zip`). Entrie
 
 - （无） · none
 
+## [1.2.0] — 2026-12-01
+
+### Added · 新增
+
+- **Missing-reference detection.** The reference gate flags sentences that introduce a conclusion ("研究表明 / 证明 / 数据显示"…) without an in-text citation (REF-008 warn); the pack self-check marks the spot `[缺参考]`, and a manifest row records the query and candidate direction.
+  缺参考检测：门禁对「研究表明 / 证明 / 数据显示」等引出结论却无引用的句子报 REF-008 warn；自检块标 `[缺参考]`，清单行记录检索式与候选方向。
+- **Candidate reference field.** The reference workbook and manifest add `suggested_reference` for a candidate reference direction; candidates must come from a real search, no fabricated record.
+  候选参考列：对照表与清单新增 `suggested_reference` 候选参考方向；候选须来自真实检索，不得编造题录。
+- **Literature add-sentence guidance.** The literature track maps where a sentence can be added: location + what is missing + the kind of sentence to add; the author decides whether to add it.
+  文学补句建议：文学轨标出可补句的位置——位置 + 缺什么 + 可加哪类句子；加不加由作者决定。
+
+### Changed · 变更
+
+- **Coverage and review boundary stated.** The science track passes every factual sentence in the draft, not only obvious claims; a skill-side check never substitutes the author's own pre-publish verification, and unresolved drafts must not tick originality.
+  覆盖与复核边界：科学轨逐句过全稿；技能侧检查不代替作者发布前复核，未处置完的稿件不能勾原创声明。
+
 ## [1.1.2] — 2026-12-01
 
 ### Changed · 变更

@@ -34,6 +34,19 @@ Read the draft aloud; where it trips, that is what to revise.
 - No forced elevation at paragraph ends (未来可期 / 无限可能 / 让我们… / 意义所在).
 - No hollow praise (令人惊叹 / 震撼人心 / 不得不说).
 
+### 2.4 Where a sentence can be added
+
+After the read-aloud pass, also mark spots where one sentence could be added. Each suggestion states **location + what is missing + the kind of sentence to add**; the author decides whether to add it. The skill does not invent experiences or sensory details for them.
+
+| Location | What is missing | Kind of sentence to add |
+| --- | --- | --- |
+| After a long procedure / step list | A sensory landing | One concrete detail: light, sound, action or the state at the time |
+| After a run of facts | A first-person reaction | One "I / we" judgment or on-the-spot reaction; no pile-up of praise words |
+| Where a paragraph transition feels stiff | A natural bridge | One short bridging line; no "next / let us now" cliché |
+| After facts land | A restrained close | One image-driven short line; no forced elevation or meaning-boosting |
+
+Add only what really happened or what the author can confirm; when real details are thin, keep it plain instead of filling with imagined detail.
+
 ## 3. Poetic expression, kept in proportion
 
 ### 3.1 Concrete images first

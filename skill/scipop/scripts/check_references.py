@@ -20,6 +20,7 @@ Reference gate linter / 文献引用核对门禁  v1.0
   REF-005 warn   清单行在正文里从未被引用
   REF-006 error  链接不是 http(s)，且无 PMID / PMCID / DOI
   REF-007 warn   partial（间接支持），确认稿中口径已降级
+  REF-008 warn   引出结论的说法（研究表明 / 证明 / 数据显示…）所在句没有引用编号
 
 用法
 ----
@@ -40,6 +41,9 @@ import sys
 from pathlib import Path
 
 MARKER_RE = re.compile(r"\[R(\d+)\]")
+CLAIM_PHRASE_RE = re.compile(
+    r"研究表明|根据研究|文献显示|有证据|已知|证明|数据显示|报告指出|科学家发现|研究发现|据统计"
+)
 REQUIRED_CORE = ["ref_id", "claim", "verification_status"]
 REQUIRED_RESOLVED = ["matched_paper", "source_url", "original_sentence"]
 VALID_STATUS = {"verified", "partial", "unverified", "conflict"}
@@ -52,6 +56,7 @@ RULES = {
     "REF-005": ("warn", "reference row is never cited in the draft"),
     "REF-006": ("error", "no http(s) URL and no PMID/PMCID/DOI"),
     "REF-007": ("warn", "partial match: draft wording must stay within what the source supports"),
+    "REF-008": ("warn", "claiming phrase in a sentence with no reference marker"),
 }
 
 
@@ -129,6 +134,13 @@ def check(draft: str, rows: list[dict], allow_pending: bool) -> list[dict]:
             issues.append({"code": "REF-005", "level": "warn",
                            "message": f"{rid}: defined but never cited in draft", "evidence": rid})
 
+    for sentence in re.split(r"[。！？\n]+", draft):
+        if CLAIM_PHRASE_RE.search(sentence) and not MARKER_RE.search(sentence):
+            excerpt = sentence.strip()[:40]
+            issues.append({"code": "REF-008", "level": "warn",
+                           "message": f"claiming phrase without reference: {excerpt}",
+                           "evidence": excerpt})
+
     return issues
 
 
@@ -157,7 +169,11 @@ def selftest() -> int:
     issues_m = check("见 [R3]。", rows_missing, allow_pending=False)
     codes_m = {i["code"] for i in issues_m}
     assert {"REF-002", "REF-006"} <= codes_m, codes_m
-    print("selftest OK — check_references v1.0")
+
+    issues_claim = check("研究表明该反应会放热。", [], allow_pending=True)
+    assert any(i["code"] == "REF-008" for i in issues_claim), issues_claim
+
+    print("selftest OK — check_references v1.1")
     return 0
 
 
@@ -189,7 +205,7 @@ def main() -> int:
 
     report = {
         "tool": "check_references",
-        "version": "1.0",
+        "version": "1.1",
         "source": args.draft,
         "summary": {"error": n_error, "warn": n_warn, "info": n_info,
                     "verdict": verdict, "strict": args.strict,

@@ -35,6 +35,7 @@ JSON 结构
           "source_url": "https://pubmed.ncbi.nlm.nih.gov/...",
           "original_sentence": "原文相符句子（直接引用）",
           "match_note": "直接支持 / 间接支持 / 背景来源",
+          "suggested_reference": "候选参考方向 / 检索式（缺参考时填写）",
           "verification_status": "verified"
         }
       ]
@@ -66,6 +67,7 @@ COLUMNS = [
     ("source_url", "原文链接"),
     ("original_sentence", "原文相符语句"),
     ("match_note", "支持方式"),
+    ("suggested_reference", "候选参考方向"),
     ("verification_status", "核对状态"),
 ]
 
@@ -138,7 +140,7 @@ def write_xlsx(rows: list[dict], out: Path) -> None:
         cell.font = header_font
         cell.alignment = Alignment(vertical="center", wrap_text=True)
 
-    widths = [8, 10, 18, 34, 30, 18, 7, 18, 12, 12, 16, 30, 40, 12, 12]
+    widths = [8, 10, 18, 34, 30, 18, 7, 18, 12, 12, 16, 30, 40, 12, 24, 12]
     for idx, width in enumerate(widths, start=1):
         ws.column_dimensions[chr(64 + idx) if idx <= 26 else "A"].width = width
 
