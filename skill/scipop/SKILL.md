@@ -234,6 +234,8 @@ python scripts/check_tone.py -p wechat -f 推文.md --json --strict
 
 ## 变更记录
 
+- **2026-12-01（SciPop 1.1.1 · 版本制度）**：新增 `docs/versioning.md`，规定 MAJOR / MINOR / PATCH 版本幅度、每次改动必做步骤与打标签发布流程；CLI `--version` 改读 `VERSION` 文件，不再硬编码；站点版本号与下载文件名与 `VERSION` 同步；CHANGELOG 增加 1.1.1 条目与 `Unreleased` 占位。
+
 - **2026-12-01（双轨分流 + 文献门禁 + 短视频流水线）**：新增科学轨 `references/science-track.md`（四轮概念检测、PubMed MCP 检索与纳入标准、引用落点、reference Excel 列定义、发布前逐条核对原文强制提醒、生物高危清单）与文学轨 `references/literature-track.md`（流畅性/诗意检查、模型文风观察记录与不依赖厂商模型的对策）；新增短视频流水线 `references/short-video-editing.md`（素材盘点、钩子结构、模板卡点、授权曲库、每条 BGM 不同、剪映 MCP 交接与自检）。脚本新增 `build_reference_excel.py`（reference 对照表生成）与 `check_references.py`（引用门禁，独立于 73 条合规与 20 条人感规则）；交付包新增「六、文献对照清单」，流程插入 7b 文献核对步。check_post.py 仍为 73 条、check_tone.py 仍为 20 条，条数未改。
 
 - **2026-11-28（SciPop 1.0.0 · 公开通用版）**：把原 EBC 内部技能改造为面向所有科学学科的公开项目版——技能改名 `scipop`、机构与校名统一为 `{机构}` 占位、作者身份放宽到「任课教师/助教/学生作者」、示例不再默认生物化学；新增统一命令行 `cli/scipop.py`（doctor/demo/selftest/lint/tone/pack/article/media）与 release 打包脚本；清理所有平台分发技巧类表述，并由 `tools/policy_check.py` 长期拦截；规则自测全绿。

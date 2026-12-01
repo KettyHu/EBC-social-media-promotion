@@ -6,6 +6,13 @@ Every version ships with a release asset (`scipop-skill-v<version>.zip`). Entrie
 
 - （无） · none
 
+## [1.1.2] — 2026-12-01
+
+### Changed · 变更
+
+- **Skill change log synced.** `skill/scipop/SKILL.md` records the 1.1.1 versioning-policy entry alongside the earlier dual-track and reference-gate history.
+  技能变更记录补齐：`skill/scipop/SKILL.md` 记入 1.1.1 版本制度条目，与双轨分流、文献门禁历史并列。
+
 ## [1.1.1] — 2026-12-01
 
 ### Changed · 变更
